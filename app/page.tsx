@@ -10,21 +10,31 @@ export default function HomePage() {
   return (
     <>
       <section className="hero" style={{ padding: 0, background: 'none', border: 'none', boxShadow: 'none' }}>
-        {/* Capa oficial: arte EXATA enviada pelo Waldir, arquivo intacto
-            (public/capa-poster.png) — nao recriar nenhum elemento por cima. */}
-        <img
-          src="/capa-poster.png"
-          alt="Puro Sangue — Haras & Corridas de Cavalos"
-          style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 12 }}
-        />
-        <p style={{ marginTop: 16 }}>
-          <Link className="btn" href="/cadastro">
-            Fundar meu haras
-          </Link>{' '}
-          <Link className="btn secondary" href="/loja">
-            Conhecer a Loja
-          </Link>
-        </p>
+        {/* CAPA OFICIAL: a foto EXATA do Waldir, intacta. Os icones e botoes
+            ja estao desenhados nela — por cima vao apenas AREAS DE TOQUE
+            invisiveis, cada uma sobre o desenho correspondente. */}
+        <div style={{ position: 'relative', width: '100%' }}>
+          <img
+            src="/capa-poster.png"
+            alt="Puro Sangue — Haras & Corridas de Cavalos"
+            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 12 }}
+          />
+          <Link key={'Criação de Cavalos'} href="/loja" aria-label="Criação de Cavalos" style={{ position: 'absolute', left: '5.1%', top: '63.7%', width: '13.8%', height: '12.6%' }} />
+          <Link key={'Corridas Oficiais'} href="/haras" aria-label="Corridas Oficiais" style={{ position: 'absolute', left: '20.5%', top: '63.7%', width: '13.8%', height: '12.6%' }} />
+          <Link key={'Reprodução e Genética'} href="/haras" aria-label="Reprodução e Genética" style={{ position: 'absolute', left: '35.9%', top: '63.7%', width: '16.5%', height: '12.6%' }} />
+          <Link key={'Mercado de Cavalos'} href="/haras" aria-label="Mercado de Cavalos" style={{ position: 'absolute', left: '54.0%', top: '63.7%', width: '16.5%', height: '12.6%' }} />
+          <Link key={'Loja Oficial'} href="/loja" aria-label="Loja Oficial" style={{ position: 'absolute', left: '72.0%', top: '63.7%', width: '22.9%', height: '12.6%' }} />
+          <Link key={'Conheça nosso Haras'} href="/cadastro" aria-label="Conheça nosso Haras" style={{ position: 'absolute', left: '13.3%', top: '77.8%', width: '73.3%', height: '5.4%' }} />
+          <Link key={'Assista às corridas'} href="/haras" aria-label="Assista às corridas" style={{ position: 'absolute', left: '17.5%', top: '84.4%', width: '64.9%', height: '5.1%' }} />
+          <Link key={'Início'} href="/" aria-label="Início" style={{ position: 'absolute', left: '3.2%', top: '91.0%', width: '9.0%', height: '3.8%' }} />
+          <Link key={'Meu Haras'} href="/haras" aria-label="Meu Haras" style={{ position: 'absolute', left: '14.3%', top: '91.0%', width: '11.7%', height: '3.8%' }} />
+          <Link key={'Reprodução'} href="/haras" aria-label="Reprodução" style={{ position: 'absolute', left: '28.7%', top: '91.0%', width: '12.2%', height: '3.8%' }} />
+          <Link key={'Corridas'} href="/haras" aria-label="Corridas" style={{ position: 'absolute', left: '43.0%', top: '91.0%', width: '9.0%', height: '3.8%' }} />
+          <Link key={'Mercado'} href="/haras" aria-label="Mercado" style={{ position: 'absolute', left: '54.7%', top: '91.0%', width: '9.1%', height: '3.8%' }} />
+          <Link key={'Loja'} href="/loja" aria-label="Loja" style={{ position: 'absolute', left: '66.4%', top: '91.0%', width: '4.3%', height: '3.8%' }} />
+          <Link key={'Minha Conta'} href="/entrar" aria-label="Minha Conta" style={{ position: 'absolute', left: '73.9%', top: '91.0%', width: '10.0%', height: '3.8%' }} />
+          <Link key={'Carrinho'} href="/loja" aria-label="Carrinho" style={{ position: 'absolute', left: '86.6%', top: '91.0%', width: '5.3%', height: '3.8%' }} />
+        </div>
       </section>
 
       <h2>Como funciona</h2>

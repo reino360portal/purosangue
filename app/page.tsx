@@ -9,7 +9,7 @@ import { formatBRL, formatG } from '../lib/catalogo';
 export default function HomePage() {
   return (
     <>
-      <section className="hero" style={{ padding: 0, background: 'none', border: 'none', boxShadow: 'none' }}>
+      <section className="hero hero-capa" style={{ padding: 0, background: 'none', border: 'none', boxShadow: 'none' }}>
         {/* CAPA OFICIAL: a foto EXATA do Waldir, intacta. Os icones e botoes
             ja estao desenhados nela — por cima vao apenas AREAS DE TOQUE
             invisiveis, cada uma sobre o desenho correspondente. */}
@@ -17,7 +17,7 @@ export default function HomePage() {
           <img
             src="/capa-poster.png"
             alt="Puro Sangue — Haras & Corridas de Cavalos"
-            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 12 }}
+            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 0 }}
           />
           <Link key={'Criação de Cavalos'} href="/loja" aria-label="Criação de Cavalos" style={{ position: 'absolute', left: '5.1%', top: '63.7%', width: '13.8%', height: '12.6%' }} />
           <Link key={'Corridas Oficiais'} href="/haras" aria-label="Corridas Oficiais" style={{ position: 'absolute', left: '20.5%', top: '63.7%', width: '13.8%', height: '12.6%' }} />
@@ -36,6 +36,7 @@ export default function HomePage() {
           <Link key={'Carrinho'} href="/loja" aria-label="Carrinho" style={{ position: 'absolute', left: '86.6%', top: '91.0%', width: '5.3%', height: '3.8%' }} />
         </div>
       </section>
+      <div className="conteudo">
 
       <h2>Como funciona</h2>
       <div className="grid">
@@ -132,6 +133,7 @@ export default function HomePage() {
         Negociações entre jogadores acontecem somente em G$, e as corridas
         não são aposta em dinheiro.
       </p>
+      </div>
     </>
   );
 }

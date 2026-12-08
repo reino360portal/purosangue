@@ -225,6 +225,31 @@ th { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
   border: 1px solid var(--border);
   background: var(--bg-2);
 }
+.campo-senha { position: relative; display: block; }
+.campo-senha input { width: 100%; padding-right: 3rem; }
+.btn-ver-senha {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.3rem 0.45rem;
+  line-height: 1;
+}
+.product-sem-foto {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
 .product-card h3 { margin: 0.2rem 0 0; font-size: 1.05rem; }
 .product-card .btn { margin-top: auto; text-align: center; }
 .product-price { margin: 0; color: var(--muted); }

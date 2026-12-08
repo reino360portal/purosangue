@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
+import CampoSenha from '../../components/CampoSenha';
 
 // Cadastro: cria a conta no Supabase Auth informando o nome do haras
 // (gravado em raw_user_meta_data; o gatilho handle_new_user cria o
@@ -82,12 +83,11 @@ export default function CadastroPage() {
         </label>
         <label>
           Senha
-          <input
-            type="password"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
+          <CampoSenha
+            valor={senha}
+            onChange={setSenha}
             minLength={6}
-            required
+            autoComplete="new-password"
           />
         </label>
         {erro && <p className="error">{erro}</p>}

@@ -62,7 +62,13 @@ export default function ProdutosReaisPage() {
         <div className="products-grid">
           {produtos.map((p) => (
             <article className="product-card" key={p.id}>
-              <img src={p.imagem} alt={p.nome} loading="lazy" />
+              {p.imagem ? (
+                <img src={p.imagem} alt={p.nome} loading="lazy" />
+              ) : (
+                <div className="product-sem-foto" aria-hidden="true">
+                  🐴
+                </div>
+              )}
               <h3>{p.nome}</h3>
               {p.preco ? (
                 <p className="product-price">

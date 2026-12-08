@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
+import CampoSenha from '../../components/CampoSenha';
 
 export default function EntrarPage() {
   const router = useRouter();
@@ -51,11 +52,10 @@ export default function EntrarPage() {
         </label>
         <label>
           Senha
-          <input
-            type="password"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-            required
+          <CampoSenha
+            valor={senha}
+            onChange={setSenha}
+            autoComplete="current-password"
           />
         </label>
         {erro && <p className="error">{erro}</p>}

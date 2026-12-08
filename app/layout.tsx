@@ -27,6 +27,7 @@ export default function RootLayout({
             <nav className="menu">
               <Link href="/">Início</Link>
               <Link href="/loja">Loja</Link>
+              <Link href="/produtos-reais">Produtos Reais</Link>
               <Link href="/haras">Meu Haras</Link>
               <Link href="/entrar">Entrar</Link>
               <Link href="/cadastro">Criar conta</Link>

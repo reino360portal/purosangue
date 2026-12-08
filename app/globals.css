@@ -182,6 +182,55 @@ th { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
 .stats .stat b { display: block; font-size: 1.25rem; color: var(--gold-2); }
 .stats .stat span { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 
+/* Produtos reais (afiliados) — abas e cartões, padrão da Loja do Reino360 */
+.tabs {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin: 1.1rem 0 0.4rem;
+}
+.tabs button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-2);
+  border-radius: 999px;
+  padding: 0.45rem 1.05rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tabs button:hover { background: rgba(201, 162, 39, 0.12); }
+.tabs button.active { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #1d1605; }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+}
+.product-card h3 { margin: 0.2rem 0 0; font-size: 1.05rem; }
+.product-card .btn { margin-top: auto; text-align: center; }
+.product-price { margin: 0; color: var(--muted); }
+.product-price strong { color: var(--gold-2); font-size: 1.25rem; }
+.product-price-old { text-decoration: line-through; font-size: 0.9rem; }
+
 .pix-codigo {
   word-break: break-all;
   background: var(--bg-2);

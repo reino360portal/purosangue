@@ -33,6 +33,7 @@ integração Asaas dormente em `lib/asaas.ts` + `app/api/asaas/`.
 app/
   page.tsx                 Home: apresentação, vitrine de raças e da Loja
   loja/page.tsx            Loja oficial (Pix, gated) + catálogo em G$
+  produtos-reais/page.tsx  Vitrine de produtos REAIS afiliados (AgroShop/TikTok)
   cadastro/page.tsx        Supabase Auth — signUp com nome do haras
   entrar/page.tsx          Supabase Auth — signIn
   haras/page.tsx           Painel do jogador: saldo G$, plantel, inventário,
@@ -48,11 +49,46 @@ lib/
   produtos-reais.ts        Catálogo de dinheiro real (preços SÓ no servidor)
   racas.ts                 10 raças: preços em G$ e bônus por vitória
   catalogo.ts              Espelho do catálogo em G$ semeado no banco
+  afiliados.ts             Catálogo de produtos REAIS afiliados (editável à mão)
   types.ts                 Tipos do domínio
 supabase/
   schema.sql               Schema completo (rode no SQL Editor)
   migrations/001_base.sql  Mesma base, no padrão de migrations do Reino360
 ```
+
+## Produtos reais (afiliados) — seção `/produtos-reais`
+
+Espelha a Loja de produtos do **Reino360**: uma vitrine de produtos
+**de verdade** (para cavalos, haras e campo) vendidos pelo **TikTok
+Shop da AgroShop (@agroshop22)** por links de afiliado. A compra
+acontece no TikTok, no link de cada produto (botão **"APERTE AQUI
+PARA COMPRAR"**) — o Puro Sangue não processa esse pagamento; é outro
+fluxo, separado da Loja oficial em Pix/G$.
+
+- **Onde editar**: `lib/afiliados.ts` (tipo `AfiliadoProduto`, lista
+  `CATEGORIAS_AFILIADOS` e o catálogo `AFILIADOS`). A página
+  `app/produtos-reais/page.tsx` lê dessa lib e filtra por categoria;
+  o link "Produtos Reais" está no header e há um bloco na home.
+- **Categorias**: Rações e Suplementos · Selas e Arreios ·
+  Equipamentos de Haras · Cuidados e Veterinário · Vestuário Country ·
+  Ferramentas e Campo.
+- **Como os produtos entram** (mesmo fluxo da Loja do Reino360):
+  1. O Waldir envia os links de afiliado `vt.tiktok.com` da AgroShop
+     (em lote, como faz para o Reino360);
+  2. Cada link é resolvido (o redirect leva à página do produto no
+     TikTok Shop) e dele são extraídos **título, imagem, preço e o ID
+     do produto** (`/view/product/<id>`);
+  3. **Deduplicação pelo ID do produto**: ID repetido não entra duas
+     vezes (o mesmo produto pode aparecer com vendedores diferentes —
+     nesse caso, avisar o Waldir antes de decidir);
+  4. A entrada é adicionada em `AFILIADOS` com `preco`/`precoAntigo`
+     conferidos no TikTok naquele momento (os preços podem mudar na
+     loja depois).
+- O catálogo **começa vazio** de propósito (estado "Catálogo em
+  preparação" na página): nenhum produto nem link é inventado. O fluxo
+  operacional detalhado é o da skill `reino360_store_intake`
+  (`~/workspace/custom-skills/reino360_store_intake/SKILL.md`, do
+  projeto Reino360).
 
 ## Segurança do saldo (importante)
 
@@ -117,6 +153,9 @@ dinheiro real.
       (este repositório local ainda não tem remoto — nenhum push foi feito).
 - [ ] Decidir se o checkout vai **exigir CPF** do pagador (o Asaas pode
       exigir para Pix; o campo já existe na página da Loja, opcional).
+- [ ] **Enviar os primeiros links de afiliado da AgroShop**
+      (`vt.tiktok.com`) para popular a seção `/produtos-reais`
+      (ver "Produtos reais (afiliados)" acima).
 
 ### Depende do desenvolvimento (pós-chaves)
 

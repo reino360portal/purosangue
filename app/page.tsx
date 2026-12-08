@@ -102,6 +102,21 @@ export default function HomePage() {
         ))}
       </div>
 
+      <h2>Produtos reais para o seu haras</h2>
+      <div className="card">
+        <h3>
+          Da tela para o campo <span className="badge">AgroShop</span>
+        </h3>
+        <p>
+          Rações, selas, equipamentos e cuidados de verdade para cavalos,
+          selecionados pela AgroShop e vendidos no TikTok Shop. Veja a
+          vitrine completa na seção de produtos reais.
+        </p>
+        <Link className="btn secondary" href="/produtos-reais">
+          Ver Produtos Reais
+        </Link>
+      </div>
+
       <h2>Transparência</h2>
       <p className="notice">
         Dinheiro real só entra pela <strong>Loja oficial</strong> (Pix),

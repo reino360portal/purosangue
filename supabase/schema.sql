@@ -468,9 +468,10 @@ begin
   v_base := (v_horse.velocidade * 0.4 + v_horse.resistencia * 0.3 + v_horse.arranque * 0.3);
   v_score := v_base * (0.85 + random() * 0.30);
 
-  -- 5 rivais com força parecida (±18) — corrida sempre disputada
+  -- 5 rivais da LIGA (força 55..95, independente do jogador):
+  -- cavalo forte vence mais, cavalo fraco sofre — atributo importa!
   for v_i in 1..5 loop
-    v_rbase := v_base + (random() * 36 - 18);
+    v_rbase := 55 + random() * 40;
     v_rscore := v_rbase * (0.85 + random() * 0.30);
     if v_rscore > v_score then v_pos := v_pos + 1; end if;
     loop

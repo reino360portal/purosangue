@@ -171,6 +171,19 @@ insert into catalog_horses (id, nome, breed, sire_name, dam_name, idade_meses, s
   ('00000000-0000-0000-0000-000000000009', 'Noite da Frísia', 'frisio', 'Imperador Negro', 'Noite de Leeuwarden', 70, 'F', 'Negro', 77, 86, 83, 89, 23500),
   ('00000000-0000-0000-0000-000000000010', 'Ouro de Karakum', 'akhal-teke', 'Sol de Ashgabat', 'Lua do Deserto', 56, 'M', 'Dourado metálico', 89, 96, 84, 73, 26000)
 on conflict (id) do update set nome = excluded.nome, preco_g = excluded.preco_g, ativo = true;
+insert into catalog_horses (id, nome, breed, sire_name, dam_name, idade_meses, sexo, pelagem, velocidade, resistencia, arranque, temperamento, preco_g) values
+  ('00000000-0000-0000-0000-000000000011', 'Chimarrão do Sul', 'crioulo', 'Chimarrão Velho', 'Querência do Sul', 48, 'M', 'Zaino', 78, 86, 74, 78, 8900),
+  ('00000000-0000-0000-0000-000000000012', 'Estrela da Serra', 'mangalarga-marchador', 'Sereno da Serra', 'Estrela Guia', 50, 'F', 'Alazã', 79, 82, 75, 88, 10900),
+  ('00000000-0000-0000-0000-000000000013', 'Flecha Dourada', 'quarto-de-milha', 'Flecha de Oklahoma', 'Dourada do Texas', 42, 'F', 'Palomino', 91, 72, 93, 76, 12800),
+  ('00000000-0000-0000-0000-000000000014', 'Vento de Bagdá', 'puro-sangue-arabe', 'Vento do Saara', 'Rainha de Bagdá', 60, 'M', 'Tordilho', 86, 92, 82, 80, 15200),
+  ('00000000-0000-0000-0000-000000000015', 'Duquesa de Jerez', 'andaluz', 'Duque de Jerez', 'Andaluza Real', 64, 'F', 'Baia', 76, 83, 80, 90, 16900),
+  ('00000000-0000-0000-0000-000000000016', 'Falcão do Tejo', 'lusitano', 'Falcão de Alter', 'Tejo Dourado', 55, 'M', 'Castanho', 82, 80, 86, 84, 17800),
+  ('00000000-0000-0000-0000-000000000017', 'Condessa de Hamburgo', 'hanoveriano', 'Conde de Hamburgo', 'Baronesa de Celle', 58, 'F', 'Negra', 84, 82, 81, 82, 20400),
+  ('00000000-0000-0000-0000-000000000018', 'Relâmpago de Epsom', 'puro-sangue-ingles', 'Relâmpago de Newmarket', 'Dama de Epsom', 40, 'M', 'Castanho', 95, 86, 93, 70, 23500),
+  ('00000000-0000-0000-0000-000000000019', 'Sombra de Utrecht', 'frisio', 'Sombra de Friesland', 'Utrecht Negra', 66, 'M', 'Negro', 79, 88, 81, 87, 24900),
+  ('00000000-0000-0000-0000-000000000020', 'Brilho de Ashgabat', 'akhal-teke', 'Brilho de Karakum', 'Estrela do Turcomenistão', 52, 'F', 'Dourado metálico', 91, 94, 86, 75, 28500)
+on conflict (id) do update set nome = excluded.nome, preco_g = excluded.preco_g, ativo = true;
+
 
 -- ---------------------------------------------------------------------
 -- Perfil automático ao criar a conta (Supabase Auth)

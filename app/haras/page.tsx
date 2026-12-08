@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
 import { CAVALOS_LOJA_G, ITENS_G, formatG } from '../../lib/catalogo';
 import { nomeRaca, winBonusDaRaca } from '../../lib/racas';
+import { fotoRaca } from '../../lib/fotos-racas';
 import type {
   CatalogHorse,
   Horse,
@@ -30,6 +31,9 @@ export default function HarasPage() {
   const [catalogo, setCatalogo] = useState<CatalogHorse[]>([]);
   const [itens, setItens] = useState<Item[]>(ITENS_G);
   const [listings, setListings] = useState<ListingComCavalo[]>([]);
+  const [cuidadores, setCuidadores] = useState<
+    { nome: string; funcao: string; nivel: string; descricao: string | null }[]
+  >([]);
   const [precos, setPrecos] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState('');
   const [erro, setErro] = useState('');
@@ -47,14 +51,16 @@ export default function HarasPage() {
     setLogado(true);
     setUserId(uid);
 
-    const [prof, hs, inv, cat, its, lts] = await Promise.all([
+    const [prof, hs, inv, cat, its, lts, cuid] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', uid).single(),
       supabase.from('horses').select('*').eq('owner_id', uid).order('valor_mercado_g', { ascending: false }),
       supabase.from('inventory').select('*').eq('profile_id', uid),
       supabase.from('catalog_horses').select('*').eq('ativo', true),
       supabase.from('items').select('*'),
       supabase.from('market_listings').select('*').order('created_at', { ascending: false }),
+      supabase.from('cuidadores').select('*').eq('owner_id', uid),
     ]);
+    if (cuid.data) setCuidadores(cuid.data as typeof cuidadores);
     if (prof.data) setProfile(prof.data as Profile);
     if (hs.data) setHorses(hs.data as Horse[]);
     const itensDb = (its.data as Item[]) || [];
@@ -173,8 +179,31 @@ export default function HarasPage() {
       <p>
         <button className="btn secondary" onClick={sair}>
           Sair da conta
-        </button>
+        </button>{' '}
+        <Link className="btn secondary" href={`/visitar/${userId}`}>
+          👀 Ver meu haras como visita
+        </Link>
       </p>
+
+      <h2>Equipe do haras</h2>
+      {cuidadores.length === 0 ? (
+        <p className="muted">
+          Nenhum cuidador contratado ainda. Em breve: contrate tratadores e
+          treinadores para cuidar do seu plantel.
+        </p>
+      ) : (
+        <div className="grid">
+          {cuidadores.map((c, i) => (
+            <div className="card" key={`${c.nome}-${i}`}>
+              <h3>
+                {c.nome} <span className="badge vip">{c.nivel}</span>
+              </h3>
+              <p className="small muted">{c.funcao}</p>
+              {c.descricao ? <p className="small">{c.descricao}</p> : null}
+            </div>
+          ))}
+        </div>
+      )}
       {msg && <p className="ok">{msg}</p>}
       {erro && <p className="error">{erro}</p>}
 
@@ -185,8 +214,17 @@ export default function HarasPage() {
         <div className="grid">
           {horses.map((h) => (
             <div className="card" key={h.id}>
+              {fotoRaca(h.breed) ? (
+                <img
+                  className="foto-cavalo"
+                  src={fotoRaca(h.breed)}
+                  alt={`${h.nome} — ${nomeRaca(h.breed)}`}
+                  loading="lazy"
+                />
+              ) : null}
               <h3>
                 {h.nome}{' '}
+                {h.idade_meses < 12 && <span className="badge">Potro</span>}{' '}
                 {h.wins >= 3 && <span className="badge vip">Cavalo de Ouro</span>}
               </h3>
               <p className="small muted">

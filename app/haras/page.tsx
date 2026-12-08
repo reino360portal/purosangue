@@ -1,0 +1,380 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
+import { CAVALOS_LOJA_G, ITENS_G, formatG } from '../../lib/catalogo';
+import { nomeRaca, winBonusDaRaca } from '../../lib/racas';
+import type {
+  CatalogHorse,
+  Horse,
+  Item,
+  MarketListing,
+  Profile,
+} from '../../lib/types';
+
+interface ListingComCavalo extends MarketListing {
+  cavalo?: Horse | null;
+  vendedor?: string | null;
+}
+
+export default function HarasPage() {
+  const router = useRouter();
+  const [carregando, setCarregando] = useState(true);
+  const [logado, setLogado] = useState(false);
+  const [userId, setUserId] = useState<string>('');
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [horses, setHorses] = useState<Horse[]>([]);
+  const [inventario, setInventario] = useState<{ item: Item; quantidade: number }[]>([]);
+  const [catalogo, setCatalogo] = useState<CatalogHorse[]>([]);
+  const [itens, setItens] = useState<Item[]>(ITENS_G);
+  const [listings, setListings] = useState<ListingComCavalo[]>([]);
+  const [precos, setPrecos] = useState<Record<string, string>>({});
+  const [msg, setMsg] = useState('');
+  const [erro, setErro] = useState('');
+  const [ocupado, setOcupado] = useState(false);
+
+  const carregar = useCallback(async () => {
+    const supabase = getSupabase();
+    const { data: sess } = await supabase.auth.getSession();
+    if (!sess.session) {
+      setLogado(false);
+      setCarregando(false);
+      return;
+    }
+    const uid = sess.session.user.id;
+    setLogado(true);
+    setUserId(uid);
+
+    const [prof, hs, inv, cat, its, lts] = await Promise.all([
+      supabase.from('profiles').select('*').eq('id', uid).single(),
+      supabase.from('horses').select('*').eq('owner_id', uid).order('valor_mercado_g', { ascending: false }),
+      supabase.from('inventory').select('*').eq('profile_id', uid),
+      supabase.from('catalog_horses').select('*').eq('ativo', true),
+      supabase.from('items').select('*'),
+      supabase.from('market_listings').select('*').order('created_at', { ascending: false }),
+    ]);
+    if (prof.data) setProfile(prof.data as Profile);
+    if (hs.data) setHorses(hs.data as Horse[]);
+    const itensDb = (its.data as Item[]) || [];
+    if (itensDb.length) setItens(itensDb);
+    const mapaItens = new Map(itensDb.map((i) => [i.id, i]));
+    if (inv.data) {
+      setInventario(
+        (inv.data as { item_id: string; quantidade: number }[])
+          .map((e) => ({ item: mapaItens.get(e.item_id), quantidade: e.quantidade }))
+          .filter((e) => e.item) as { item: Item; quantidade: number }[],
+      );
+    }
+    if (cat.data && cat.data.length) {
+      setCatalogo(cat.data as CatalogHorse[]);
+    } else {
+      // Sem banco semeado: mostra o espelho da lib (compra exige o banco)
+      setCatalogo(CAVALOS_LOJA_G.map((c, i) => ({ ...c, id: `lib-${i}` })));
+    }
+    // Enriquece os anúncios com o cavalo e o nome do haras vendedor
+    const lista = (lts.data as MarketListing[]) || [];
+    const enriquecidos: ListingComCavalo[] = [];
+    for (const l of lista) {
+      const { data: cavalo } = await supabase
+        .from('horses')
+        .select('*')
+        .eq('id', l.horse_id)
+        .maybeSingle();
+      enriquecidos.push({ ...l, cavalo: (cavalo as Horse) || null });
+    }
+    setListings(enriquecidos);
+    setCarregando(false);
+  }, []);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) {
+      setCarregando(false);
+      return;
+    }
+    carregar();
+  }, [carregar]);
+
+  async function acao(fn: () => PromiseLike<{ error: { message: string } | null }>, sucesso: string) {
+    setErro('');
+    setMsg('');
+    setOcupado(true);
+    const { error } = await fn();
+    setOcupado(false);
+    if (error) {
+      setErro(error.message.replace(/^.*?:\s*/, '') || 'Não foi possível concluir.');
+      return;
+    }
+    setMsg(sucesso);
+    carregar();
+  }
+
+  async function sair() {
+    await getSupabase().auth.signOut();
+    router.push('/');
+  }
+
+  if (!isSupabaseConfigured()) {
+    return (
+      <>
+        <h1>Meu Haras</h1>
+        <p className="notice">
+          O painel será ativado quando o banco de dados do Puro Sangue for
+          configurado (ver README — checklist de go-live).
+        </p>
+      </>
+    );
+  }
+  if (carregando) return <p className="muted">Carregando seu haras...</p>;
+  if (!logado) {
+    return (
+      <>
+        <h1>Meu Haras</h1>
+        <p className="notice">
+          Você precisa entrar para ver seu haras. <Link href="/entrar">Entrar</Link> ou{' '}
+          <Link href="/cadastro">criar conta</Link>.
+        </p>
+      </>
+    );
+  }
+
+  const vipAtivo = profile?.vip_ate ? new Date(profile.vip_ate) > new Date() : false;
+  const meusAnuncios = listings.filter((l) => l.seller_id === userId);
+  const mercado = listings.filter((l) => l.status === 'ativo' && l.seller_id !== userId);
+  const anunciados = new Set(
+    listings.filter((l) => l.status === 'ativo').map((l) => l.horse_id),
+  );
+
+  return (
+    <>
+      <h1>
+        {profile?.haras_nome || 'Meu Haras'}{' '}
+        {vipAtivo && <span className="badge vip">VIP</span>}
+      </h1>
+      <div className="stats">
+        <div className="stat">
+          <b>{formatG(profile?.saldo_g ?? 0)}</b>
+          <span>Saldo (moeda do jogo)</span>
+        </div>
+        <div className="stat">
+          <b>{horses.length}</b>
+          <span>Cavalos no plantel</span>
+        </div>
+        <div className="stat">
+          <b>{horses.reduce((s, h) => s + h.wins, 0)}</b>
+          <span>Vitórias do haras</span>
+        </div>
+        <div className="stat">
+          <b>{vipAtivo ? new Date(profile!.vip_ate!).toLocaleDateString('pt-BR') : '—'}</b>
+          <span>VIP até</span>
+        </div>
+      </div>
+      <p>
+        <button className="btn secondary" onClick={sair}>
+          Sair da conta
+        </button>
+      </p>
+      {msg && <p className="ok">{msg}</p>}
+      {erro && <p className="error">{erro}</p>}
+
+      <h2>Meu plantel</h2>
+      {horses.length === 0 ? (
+        <p className="muted">Nenhum cavalo ainda. Compre o primeiro exemplar na Loja abaixo.</p>
+      ) : (
+        <div className="grid">
+          {horses.map((h) => (
+            <div className="card" key={h.id}>
+              <h3>
+                {h.nome}{' '}
+                {h.wins >= 3 && <span className="badge vip">Cavalo de Ouro</span>}
+              </h3>
+              <p className="small muted">
+                {nomeRaca(h.breed)} — {h.pelagem} — {h.sexo === 'M' ? 'Garanhão' : 'Égua'} —{' '}
+                {Math.floor(h.idade_meses / 12)} anos
+              </p>
+              <p className="small">
+                Pai: {h.sire_name || '—'} · Mãe: {h.dam_name || '—'}
+                <br />
+                Vel. {h.velocidade} · Res. {h.resistencia} · Arr. {h.arranque} · Temp.{' '}
+                {h.temperamento}
+                <br />
+                Vitórias: {h.wins} (+{formatG(winBonusDaRaca(h.breed))} por vitória)
+              </p>
+              <p>
+                Valor de mercado: <span className="preco-g">{formatG(h.valor_mercado_g)}</span>
+              </p>
+              {anunciados.has(h.id) ? (
+                <p className="small muted">Anunciado no Mercado</p>
+              ) : (
+                <p>
+                  <input
+                    type="number"
+                    min={1}
+                    placeholder="Preço em G$"
+                    value={precos[h.id] || ''}
+                    onChange={(e) => setPrecos({ ...precos, [h.id]: e.target.value })}
+                    style={{ width: 130, padding: '0.45rem', marginRight: 8, background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)' }}
+                  />
+                  <button
+                    className="btn secondary"
+                    disabled={ocupado}
+                    onClick={() =>
+                      acao(
+                        () =>
+                          getSupabase().rpc('anunciar_cavalo', {
+                            p_horse_id: h.id,
+                            p_preco_g: Number(precos[h.id] || 0),
+                          }),
+                        'Cavalo anunciado no Mercado.',
+                      )
+                    }
+                  >
+                    Anunciar
+                  </button>
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <h2>Inventário</h2>
+      {inventario.length === 0 ? (
+        <p className="muted">Nenhum item ainda.</p>
+      ) : (
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Quantidade</th></tr>
+          </thead>
+          <tbody>
+            {inventario.map((e) => (
+              <tr key={e.item.id}>
+                <td>{e.item.nome}</td>
+                <td>{e.quantidade}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      <h2>Loja em G$ — cavalos</h2>
+      <div className="grid">
+        {catalogo.map((c) => (
+          <div className="card" key={c.id}>
+            <h3>{c.nome}</h3>
+            <p className="small muted">
+              {nomeRaca(c.breed)} — {c.pelagem} — Pai: {c.sire_name} · Mãe: {c.dam_name}
+            </p>
+            <p className="small">
+              Vel. {c.velocidade} · Res. {c.resistencia} · Arr. {c.arranque} · Temp. {c.temperamento}
+            </p>
+            <p className="preco">{formatG(c.preco_g)}</p>
+            <button
+              className="btn"
+              disabled={ocupado || c.id.startsWith('lib-')}
+              onClick={() =>
+                acao(
+                  () => getSupabase().rpc('comprar_cavalo_g', { p_catalog_id: c.id }),
+                  `${c.nome} agora é do seu haras!`,
+                )
+              }
+            >
+              Comprar com G$
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <h2>Loja em G$ — itens</h2>
+      <div className="grid">
+        {itens.map((item) => (
+          <div className="card" key={item.id}>
+            <h3>{item.nome}</h3>
+            <p>{item.descricao}</p>
+            <p className="preco">{formatG(item.preco_g)}</p>
+            <button
+              className="btn"
+              disabled={ocupado}
+              onClick={() =>
+                acao(
+                  () => getSupabase().rpc('comprar_item_g', { p_item_id: item.id }),
+                  `${item.nome} adicionado ao inventário.`,
+                )
+              }
+            >
+              Comprar com G$
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <h2>Mercado entre jogadores (G$)</h2>
+      <p className="muted small">
+        Comissão do Mercado: 5% em G$ sobre a venda (queimada — não é
+        dinheiro real). Negociações são somente em G$.
+      </p>
+      {mercado.length === 0 ? (
+        <p className="muted">Nenhum cavalo de outros criadores à venda no momento.</p>
+      ) : (
+        <div className="grid">
+          {mercado.map((l) => (
+            <div className="card" key={l.id}>
+              <h3>{l.cavalo?.nome || 'Cavalo'}</h3>
+              <p className="small muted">
+                {l.cavalo ? `${nomeRaca(l.cavalo.breed)} — ${l.cavalo.pelagem} — ${l.cavalo.wins} vitórias` : ''}
+              </p>
+              <p className="preco">{formatG(l.preco_g)}</p>
+              <button
+                className="btn"
+                disabled={ocupado}
+                onClick={() =>
+                  acao(
+                    () => getSupabase().rpc('comprar_anuncio', { p_listing_id: l.id }),
+                    'Compra concluída no Mercado!',
+                  )
+                }
+              >
+                Comprar
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+      {meusAnuncios.filter((l) => l.status === 'ativo').length > 0 && (
+        <>
+          <h3>Meus anúncios ativos</h3>
+          <table>
+            <thead>
+              <tr><th>Cavalo</th><th>Preço</th><th></th></tr>
+            </thead>
+            <tbody>
+              {meusAnuncios
+                .filter((l) => l.status === 'ativo')
+                .map((l) => (
+                  <tr key={l.id}>
+                    <td>{l.cavalo?.nome || l.horse_id}</td>
+                    <td>{formatG(l.preco_g)}</td>
+                    <td>
+                      <button
+                        className="btn secondary"
+                        disabled={ocupado}
+                        onClick={() =>
+                          acao(
+                            () => getSupabase().rpc('cancelar_anuncio', { p_listing_id: l.id }),
+                            'Anúncio cancelado.',
+                          )
+                        }
+                      >
+                        Cancelar
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </>
+      )}
+    </>
+  );
+}

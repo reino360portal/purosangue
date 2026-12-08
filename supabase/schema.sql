@@ -413,3 +413,14 @@ grant execute on function public.comprar_cavalo_g(uuid) to authenticated;
 grant execute on function public.anunciar_cavalo(uuid, bigint) to authenticated;
 grant execute on function public.cancelar_anuncio(uuid) to authenticated;
 grant execute on function public.comprar_anuncio(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------
+-- Grants da Data API (projetos novos do Supabase exigem grants
+-- explícitos; sem eles a API retorna "permission denied" mesmo com RLS)
+-- Aplicado em produção em 2026-12-08.
+-- ---------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select on public.catalog_horses, public.items, public.market_listings to anon, authenticated;
+grant select, insert on public.profiles to authenticated;
+grant update (haras_nome, updated_at) on public.profiles to authenticated;
+grant select on public.profiles, public.horses, public.inventory, public.orders, public.race_results to authenticated;

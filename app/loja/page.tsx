@@ -12,6 +12,7 @@ import {
 } from '../../lib/produtos-reais';
 import { CAVALOS_LOJA_G, ITENS_G, formatBRL, formatG } from '../../lib/catalogo';
 import { nomeRaca } from '../../lib/racas';
+import { fotoRaca } from '../../lib/fotos-racas';
 import type { CatalogHorse, Item } from '../../lib/types';
 
 interface PixState {
@@ -202,6 +203,14 @@ export default function LojaPage() {
       <div className="grid">
         {CAVALOS_ELITE.map((p) => (
           <div className="card destaque" key={p.id}>
+            {fotoRaca(p.cavalo.breed) ? (
+              <img
+                className="foto-cavalo"
+                src={fotoRaca(p.cavalo.breed)}
+                alt={`${p.cavalo.nome} — ${nomeRaca(p.cavalo.breed)}`}
+                loading="lazy"
+              />
+            ) : null}
             <h3>
               {p.cavalo.nome} <span className="badge vip">Edição limitada</span>
             </h3>
@@ -247,6 +256,14 @@ export default function LojaPage() {
       <div className="grid">
         {cavalosG.map((c, i) => (
           <div className="card" key={`${c.nome}-${i}`}>
+            {fotoRaca(c.breed) ? (
+              <img
+                className="foto-cavalo"
+                src={fotoRaca(c.breed)}
+                alt={`${c.nome} — ${nomeRaca(c.breed)}`}
+                loading="lazy"
+              />
+            ) : null}
             <h3>{c.nome}</h3>
             <p className="small muted">
               {nomeRaca(c.breed)} — {c.pelagem} — {c.sexo === 'M' ? 'Garanhão' : 'Égua'} —{' '}

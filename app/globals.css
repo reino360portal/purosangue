@@ -225,6 +225,15 @@ th { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
   border: 1px solid var(--border);
   background: var(--bg-2);
 }
+.foto-cavalo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  margin-bottom: 0.5rem;
+}
 .campo-senha { position: relative; display: block; }
 .campo-senha input { width: 100%; padding-right: 3rem; }
 .btn-ver-senha {

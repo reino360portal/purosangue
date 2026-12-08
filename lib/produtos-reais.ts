@@ -62,31 +62,74 @@ export interface ItemPremium {
 
 export type ProdutoReal = PacoteG | CavaloElite | ProdutoVip | ItemPremium;
 
-// --- Pacotes de G$ (valores aprovados pelo Waldir) ---------------------
+// --- Pacotes de G$ ------------------------------------------------------
+// Tabela aprovada pelo Waldir em 2026-12-08: escada de 1.000 a 100.000
+// G$, com desconto progressivo de 0% a 40% conforme o tamanho do pacote
+// (base: G$ 1.000 = R$ 7,90). Público-alvo: classe média-alta.
 export const PACOTES_G: PacoteG[] = [
   {
     tipo: 'pacote_g',
-    id: 'pacote-essencial',
-    nome: 'Pacote Essencial',
-    descricao: 'G$ 1.200 para começar: rações, cuidados e os primeiros itens do haras.',
-    valor_brl: 9.9,
-    creditos_g: 1200,
+    id: 'pacote-1000',
+    nome: 'Pacote Partida',
+    descricao: 'G$ 1.000 para a primeira compra: rações, cuidados e os itens iniciais do haras.',
+    valor_brl: 7.9,
+    creditos_g: 1000,
   },
   {
     tipo: 'pacote_g',
-    id: 'pacote-criador',
+    id: 'pacote-2000',
+    nome: 'Pacote Tropeiro',
+    descricao: 'G$ 2.000 com 6% de desconto sobre o pacote inicial.',
+    valor_brl: 14.9,
+    creditos_g: 2000,
+  },
+  {
+    tipo: 'pacote_g',
+    id: 'pacote-3000',
     nome: 'Pacote Criador',
-    descricao: 'G$ 4.200 para investir em plantel, itens premium e mercado.',
-    valor_brl: 29.9,
-    creditos_g: 4200,
+    descricao: 'G$ 3.000 com 12% de desconto para investir no plantel.',
+    valor_brl: 20.9,
+    creditos_g: 3000,
   },
   {
     tipo: 'pacote_g',
-    id: 'pacote-magnata',
+    id: 'pacote-5000',
+    nome: 'Pacote Fazendeiro',
+    descricao: 'G$ 5.000 com 19% de desconto: o primeiro cavalo da Loja fica ao alcance.',
+    valor_brl: 31.9,
+    creditos_g: 5000,
+  },
+  {
+    tipo: 'pacote_g',
+    id: 'pacote-10000',
+    nome: 'Pacote Coronel',
+    descricao: 'G$ 10.000 com 24% de desconto para montar um plantel competitivo.',
+    valor_brl: 59.9,
+    creditos_g: 10000,
+  },
+  {
+    tipo: 'pacote_g',
+    id: 'pacote-25000',
     nome: 'Pacote Magnata',
-    descricao: 'G$ 16.000 para disputar os exemplares mais raros da Loja e do Mercado.',
-    valor_brl: 99.9,
-    creditos_g: 16000,
+    descricao: 'G$ 25.000 com 29% de desconto: compra um exemplar de elite da Loja.',
+    valor_brl: 139.9,
+    creditos_g: 25000,
+  },
+  {
+    tipo: 'pacote_g',
+    id: 'pacote-50000',
+    nome: 'Pacote Lenda',
+    descricao: 'G$ 50.000 com 34% de desconto para disputar o Mercado e as corridas.',
+    valor_brl: 259.9,
+    creditos_g: 50000,
+  },
+  {
+    tipo: 'pacote_g',
+    id: 'pacote-100000',
+    nome: 'Pacote Cavalo de Ouro',
+    descricao: 'G$ 100.000 com 40% de desconto: o pacote máximo, para quem quer o título.',
+    valor_brl: 474.9,
+    creditos_g: 100000,
   },
 ];
 

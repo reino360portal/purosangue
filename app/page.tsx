@@ -9,18 +9,15 @@ import { formatBRL, formatG } from '../lib/catalogo';
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
-        <span className="selo">Jogo de criação e corridas de cavalos</span>
-        <h1>
-          Puro <em>Sangue</em>
-        </h1>
-        <p>
-          Monte um haras de elite, adquira exemplares das raças mais nobres
-          do mundo, negocie no mercado com outros criadores e leve seus
-          cavalos ao topo das corridas. O melhor animal da temporada recebe
-          o título de <strong>Cavalo de Ouro</strong>.
-        </p>
-        <p>
+      <section className="hero" style={{ padding: 0, background: 'none', border: 'none', boxShadow: 'none' }}>
+        {/* Capa oficial: arte EXATA enviada pelo Waldir, arquivo intacto
+            (public/capa-poster.png) — nao recriar nenhum elemento por cima. */}
+        <img
+          src="/capa-poster.png"
+          alt="Puro Sangue — Haras & Corridas de Cavalos"
+          style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 12 }}
+        />
+        <p style={{ marginTop: 16 }}>
           <Link className="btn" href="/cadastro">
             Fundar meu haras
           </Link>{' '}

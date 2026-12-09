@@ -28,6 +28,11 @@ export default function HarasPage() {
   const [logado, setLogado] = useState(false);
   const [userId, setUserId] = useState<string>('');
   const [convidados, setConvidados] = useState(0);
+  const [progressoDiv, setProgressoDiv] = useState<{
+    total: number;
+    proximo_marco: number | null;
+    faltam: number;
+  } | null>(null);
   const [totalJogadores, setTotalJogadores] = useState<number | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [horses, setHorses] = useState<Horse[]>([]);
@@ -77,6 +82,14 @@ export default function HarasPage() {
         .eq('convidado_por', uid),
     ]);
     if (typeof conv.count === 'number') setConvidados(conv.count);
+    // Progresso no Programa de Divulgadores (RPC da migration
+    // divulgadores.sql; se ainda não aplicada, fica sem a barra).
+    const prog = await supabase.rpc('meu_progresso_divulgador');
+    if (prog.data && (prog.data as { ok?: boolean }).ok) {
+      setProgressoDiv(
+        prog.data as { total: number; proximo_marco: number | null; faltam: number },
+      );
+    }
     if (cuid.data) setCuidadores(cuid.data as typeof cuidadores);
     if (prof.data) setProfile(prof.data as Profile);
     if (hs.data) setHorses(hs.data as Horse[]);
@@ -279,6 +292,55 @@ export default function HarasPage() {
           <button className="btn" onClick={copiarConvite}>
             🔗 Copiar meu link de convite
           </button>
+          {progressoDiv && (
+            <div style={{ marginTop: '1rem' }}>
+              {progressoDiv.proximo_marco != null ? (
+                <p className="small" style={{ margin: '0 0 4px' }}>
+                  📣 Próximo marco: <b>{progressoDiv.proximo_marco} convidados</b>{' '}
+                  — faltam <b>{progressoDiv.faltam}</b>. Você também ganha{' '}
+                  <b>10% de comissão</b> sobre os pacotes de G$ dos seus
+                  convidados!
+                </p>
+              ) : (
+                <p className="small" style={{ margin: '0 0 4px' }}>
+                  👑 Você atingiu <b>todos os marcos</b> do Programa de
+                  Divulgadores!
+                </p>
+              )}
+              <div
+                style={{
+                  background: '#14210f',
+                  border: '1px solid #3a4a2a',
+                  borderRadius: 8,
+                  height: 12,
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    height: '100%',
+                    width: `${
+                      progressoDiv.proximo_marco == null
+                        ? 100
+                        : Math.min(
+                            100,
+                            Math.round(
+                              (progressoDiv.total / progressoDiv.proximo_marco) * 100,
+                            ),
+                          )
+                    }%`,
+                    background: 'linear-gradient(90deg,#b8860b,#f7c54a)',
+                    transition: 'width 0.4s',
+                  }}
+                />
+              </div>
+              <p style={{ marginTop: 8 }}>
+                <Link className="btn secondary" href="/divulgue">
+                  📣 Ver o Programa de Divulgadores
+                </Link>
+              </p>
+            </div>
+          )}
         </div>
       )}
 

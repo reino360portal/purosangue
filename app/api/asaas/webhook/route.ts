@@ -25,6 +25,10 @@ export const dynamic = 'force-dynamic';
 //   item_premium -> adiciona o item em inventory
 // A entrega é idempotente: o pedido só é creditado na transição
 // pendente -> pago; eventos repetidos do Asaas não duplicam o crédito.
+// Programa de Divulgadores: na compra de um PACOTE DE G$, quem convidou
+// o comprador (profiles.convidado_por) recebe comissão de 10% dos G$ do
+// pacote, via RPC creditar_comissao_divulgador (idempotente por
+// payment_id — ver supabase/divulgadores.sql).
 
 interface AsaasWebhookPayment {
   id?: string;
@@ -144,7 +148,12 @@ export async function POST(request: Request) {
   }
 
   try {
-    await entregarProduto(order.profile_id, order.produto_id, order.creditos_g);
+    await entregarProduto(
+      order.profile_id,
+      order.produto_id,
+      order.creditos_g,
+      payment.id || order.asaas_payment_id || null,
+    );
   } catch (err) {
     // Desfaz a reivindicação para o Asaas tentar entregar de novo depois.
     await supabase
@@ -170,6 +179,7 @@ async function entregarProduto(
   profileId: string,
   produtoId: string,
   creditosGDaOrder: number,
+  paymentId?: string | null,
 ): Promise<void> {
   const produto = getProdutoReal(produtoId);
   if (!produto) {
@@ -179,6 +189,18 @@ async function entregarProduto(
 
   if (produto.tipo === 'pacote_g') {
     const creditos = creditosGDaOrder || produto.creditos_g;
+    // Comissão do divulgador ANTES de creditar o comprador: a RPC é
+    // atômica e idempotente por payment_id, então uma nova tentativa de
+    // entrega (se o crédito do comprador falhar adiante) não paga a
+    // comissão duas vezes. É best-effort: um erro aqui nunca pode
+    // bloquear a entrega do pacote ao comprador.
+    await creditarComissaoDivulgador(
+      supabase,
+      profileId,
+      produto.id,
+      creditos,
+      paymentId ?? null,
+    );
     const { data: profile, error } = await supabase
       .from('profiles')
       .select('saldo_g')
@@ -259,6 +281,50 @@ async function entregarProduto(
       quantidade: 1,
     });
     if (error) throw new Error(error.message);
+  }
+}
+
+// Programa de Divulgadores: paga 10% dos G$ de um pacote ao jogador que
+// convidou o comprador. Vale SÓ para pacotes de G$ — esta função só é
+// chamada no ramo pacote_g de entregarProduto. Best-effort: qualquer
+// falha é registrada no log do servidor, nunca lançada, para não
+// bloquear a entrega ao comprador. A idempotência (uma comissão por
+// pagamento) é garantida no banco: divulgador_comissoes.payment_id é
+// UNIQUE e a RPC creditar_comissao_divulgador ignora repetições.
+async function creditarComissaoDivulgador(
+  supabase: ReturnType<typeof getSupabaseServer>,
+  compradorId: string,
+  pacoteId: string,
+  creditosG: number,
+  paymentId: string | null,
+): Promise<void> {
+  try {
+    if (!paymentId) return; // sem id do pagamento, sem trava de idempotência
+    const comissao = Math.floor(creditosG * 0.1);
+    if (comissao <= 0) return;
+
+    const { data: comprador } = await supabase
+      .from('profiles')
+      .select('convidado_por')
+      .eq('id', compradorId)
+      .single();
+    const indicadorId = (comprador?.convidado_por as string | null) ?? null;
+    if (!indicadorId || indicadorId === compradorId) return;
+
+    const { error } = await supabase.rpc('creditar_comissao_divulgador', {
+      p_indicador: indicadorId,
+      p_comprador: compradorId,
+      p_pacote: pacoteId,
+      p_g: comissao,
+      p_payment_id: paymentId,
+    });
+    if (error) {
+      console.error(
+        `Comissão de divulgador não creditada (pagamento ${paymentId}): ${error.message}`,
+      );
+    }
+  } catch (err) {
+    console.error('Falha ao processar comissão de divulgador:', err);
   }
 }
 

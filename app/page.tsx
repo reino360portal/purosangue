@@ -167,6 +167,22 @@ export default function HomePage() {
         </Link>
       </div>
 
+      <h2>Divulgue e Ganhe</h2>
+      <div className="card destaque">
+        <h3>
+          Quem divulga, ganha <span className="badge vip">Novo</span>
+        </h3>
+        <p>
+          Convide amigos com o seu link: {formatG(200)} por cadastro,{' '}
+          <b>10% de comissão</b> em G$ sobre os pacotes que seus convidados
+          comprarem e prêmios em marcos de 5, 10, 25 e 50 convidados — até
+          VIP Ouro grátis. Veja seu progresso e o ranking de divulgadores.
+        </p>
+        <Link className="btn secondary" href="/divulgue">
+          Ver o Programa de Divulgadores
+        </Link>
+      </div>
+
       <h2>Anuncie no Puro Sangue</h2>
       <div className="card">
         <h3>

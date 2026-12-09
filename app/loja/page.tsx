@@ -7,7 +7,7 @@ import {
   CAVALOS_ELITE,
   ITENS_PREMIUM,
   PACOTES_G,
-  PRODUTOS_VIP,
+  PLANOS_ASSINATURA,
   ROTULO_TIPO,
 } from '../../lib/produtos-reais';
 import { CAVALOS_LOJA_G, ITENS_G, formatBRL, formatG } from '../../lib/catalogo';
@@ -21,6 +21,13 @@ interface PixState {
   qrCodeImagem: string;
 }
 
+interface MinhaAssinatura {
+  id: string;
+  plano: string;
+  nivel: string;
+  status: string;
+}
+
 export default function LojaPage() {
   const [asaasDisponivel, setAsaasDisponivel] = useState<boolean | null>(null);
   const [logado, setLogado] = useState(false);
@@ -31,6 +38,8 @@ export default function LojaPage() {
   const [copiado, setCopiado] = useState(false);
   const [cavalosG, setCavalosG] = useState<Omit<CatalogHorse, 'id'>[]>(CAVALOS_LOJA_G);
   const [itensG, setItensG] = useState<Item[]>(ITENS_G);
+  const [assinando, setAssinando] = useState<string | null>(null);
+  const [minhaAssinatura, setMinhaAssinatura] = useState<MinhaAssinatura | null>(null);
 
   useEffect(() => {
     fetch('/api/asaas/status')
@@ -39,7 +48,18 @@ export default function LojaPage() {
       .catch(() => setAsaasDisponivel(false));
     if (!isSupabaseConfigured()) return;
     const supabase = getSupabase();
-    supabase.auth.getSession().then(({ data }) => setLogado(Boolean(data.session)));
+    supabase.auth.getSession().then(async ({ data }) => {
+      setLogado(Boolean(data.session));
+      if (data.session) {
+        const { data: rows } = await supabase
+          .from('assinaturas')
+          .select('id, plano, nivel, status')
+          .eq('profile_id', data.session.user.id)
+          .order('created_at', { ascending: false });
+        const viva = (rows ?? []).find((r) => r.status !== 'cancelada');
+        if (viva) setMinhaAssinatura(viva as MinhaAssinatura);
+      }
+    });
     // Catálogo em G$: prefere o banco (fonte oficial); cai para a lib.
     supabase
       .from('catalog_horses')
@@ -90,6 +110,72 @@ export default function LojaPage() {
       setErro(err instanceof Error ? err.message : 'Falha na compra.');
     } finally {
       setComprando(null);
+    }
+  }
+
+  async function assinar(planoId: string, nomePlano: string) {
+    setErro('');
+    setPix(null);
+    setCopiado(false);
+    const { data } = await getSupabase().auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) {
+      setErro('Faça login para assinar.');
+      return;
+    }
+    setAssinando(planoId);
+    try {
+      const res = await fetch('/api/asaas/assinar', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+Authorization: 'Bearer ' + token,
+        },
+        body: JSON.stringify({
+          planoId,
+          cpfCnpj: cpf.replace(/\D/g, '') || undefined,
+        }),
+      });
+      const dataRes = await res.json();
+      if (!res.ok) throw new Error(dataRes.error || 'Falha na assinatura.');
+      if (dataRes.pix) {
+        setPix({
+          produto: nomePlano,
+          copiaECola: dataRes.pix.copiaECola,
+          qrCodeImagem: dataRes.pix.qrCodeImagem,
+        });
+      } else if (dataRes.aviso) {
+        setErro(dataRes.aviso);
+      }
+    } catch (err) {
+      setErro(err instanceof Error ? err.message : 'Falha na assinatura.');
+    } finally {
+      setAssinando(null);
+    }
+  }
+
+  async function cancelarAssinatura() {
+    if (!minhaAssinatura) return;
+    const { data } = await getSupabase().auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) return;
+    setAssinando('cancelar');
+    try {
+      const res = await fetch('/api/asaas/assinar', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+Authorization: 'Bearer ' + token,
+        },
+        body: JSON.stringify({ assinaturaId: minhaAssinatura.id }),
+      });
+      const dataRes = await res.json();
+      if (!res.ok) throw new Error(dataRes.error || 'Falha ao cancelar.');
+      setMinhaAssinatura(null);
+    } catch (err) {
+      setErro(err instanceof Error ? err.message : 'Falha ao cancelar.');
+    } finally {
+      setAssinando(null);
     }
   }
 
@@ -226,18 +312,67 @@ export default function LojaPage() {
         ))}
       </div>
 
-      <h3>{ROTULO_TIPO.vip} e {ROTULO_TIPO.item_premium}</h3>
+      <h3>{ROTULO_TIPO.vip} (mensal, renova no Pix)</h3>
+      {minhaAssinatura ? (
+        <div className="card destaque" style={{ maxWidth: 480, margin: '0.6rem 0' }}>
+          <h3>
+            Sua assinatura:{' '}
+            {PLANOS_ASSINATURA.find((p) => p.id === minhaAssinatura.plano)?.nome ??
+              minhaAssinatura.plano}{' '}
+            <span className="badge vip">
+              {minhaAssinatura.status === 'ativa'
+                ? 'Ativa'
+                : minhaAssinatura.status === 'inadimplente'
+                  ? 'Pagamento pendente'
+                  : 'Aguardando 1º pagamento'}
+            </span>
+          </h3>
+          <p className="muted">
+            {minhaAssinatura.status === 'ativa'
+              ? 'Sua próxima mensalidade será gerada automaticamente no Pix. Cancele quando quiser — o VIP vale até o fim do período já pago.'
+              : 'Pague o Pix gerado na assinatura para ativar seus benefícios.'}
+          </p>
+          <button
+            className="btn secondary"
+            onClick={cancelarAssinatura}
+            disabled={assinando === 'cancelar'}
+          >
+            {assinando === 'cancelar' ? 'Cancelando...' : 'Cancelar assinatura'}
+          </button>
+        </div>
+      ) : (
+        <div className="grid">
+          {PLANOS_ASSINATURA.map((p) => (
+            <div className="card" key={p.id}>
+              <h3>
+                {p.nome}{' '}
+                <span className="badge vip">{p.nivel === 'ouro' ? '👑 Ouro' : 'VIP'}</span>
+              </h3>
+              <p>{p.descricao}</p>
+              <p>
+                <span className="preco">{formatBRL(p.valor_brl)}</span>{' '}
+                <span className="muted">/mês</span>
+              </p>
+              {!logado ? (
+                <Link className="btn" href="/entrar">
+                  Entrar para assinar
+                </Link>
+              ) : (
+                <button
+                  className="btn"
+                  onClick={() => assinar(p.id, p.nome)}
+                  disabled={assinando === p.id || !asaasDisponivel}
+                >
+                  {assinando === p.id ? 'Gerando Pix...' : 'Assinar com Pix'}
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <h3>{ROTULO_TIPO.item_premium}</h3>
       <div className="grid">
-        {PRODUTOS_VIP.map((p) => (
-          <div className="card" key={p.id}>
-            <h3>
-              {p.nome} <span className="badge vip">VIP</span>
-            </h3>
-            <p>{p.descricao}</p>
-            <p className="preco">{formatBRL(p.valor_brl)}</p>
-            {botaoCompra(p.id, p.nome)}
-          </div>
-        ))}
         {ITENS_PREMIUM.map((p) => (
           <div className="card" key={p.id}>
             <h3>{p.nome}</h3>

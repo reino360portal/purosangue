@@ -146,6 +146,35 @@ export default function HarasPage() {
   }
 
   const vipAtivo = profile?.vip_ate ? new Date(profile.vip_ate) > new Date() : false;
+  const vipOuro = vipAtivo && profile?.vip_nivel === 'ouro';
+  const descPct = vipAtivo ? (vipOuro ? 20 : 10) : 0;
+  const precoG = (p: number) => Math.floor((p * (100 - descPct)) / 100);
+  const mesadaValor = vipOuro ? 250 : 100;
+  const mesadaHoje =
+    vipAtivo &&
+    profile?.mesada_em &&
+    new Date(profile.mesada_em).toDateString() === new Date().toDateString();
+
+  async function resgatarMesada() {
+    setErro('');
+    setMsg('');
+    setOcupado(true);
+    const { data, error } = await getSupabase().rpc('resgatar_mesada');
+    setOcupado(false);
+    if (error) {
+      setErro(error.message.replace(/^.*?:\s*/, '') || 'Não foi possível resgatar.');
+      return;
+    }
+    const res = data as { ok: boolean; valor_g?: number; motivo?: string };
+    if (res.ok) {
+      setMsg(`🎁 Mesada resgatada: +${formatG(res.valor_g ?? 0)} no seu saldo!`);
+    } else if (res.motivo === 'ja_resgatou') {
+      setErro('Você já resgatou a mesada de hoje. Volte amanhã!');
+    } else {
+      setErro('Mesada disponível apenas para assinantes VIP.');
+    }
+    carregar();
+  }
   const meusAnuncios = listings.filter((l) => l.seller_id === userId);
   const mercado = listings.filter((l) => l.status === 'ativo' && l.seller_id !== userId);
   const anunciados = new Set(
@@ -156,7 +185,9 @@ export default function HarasPage() {
     <>
       <h1>
         {profile?.haras_nome || 'Meu Haras'}{' '}
-        {vipAtivo && <span className="badge vip">VIP</span>}
+        {vipAtivo && (
+          <span className="badge vip">{vipOuro ? '👑 VIP OURO' : 'VIP'}</span>
+        )}
       </h1>
       <div className="stats">
         <div className="stat">
@@ -184,6 +215,19 @@ export default function HarasPage() {
           👀 Ver meu haras como visita
         </Link>
       </p>
+      {vipAtivo && (
+        <p>
+          <button className="btn" onClick={resgatarMesada} disabled={ocupado || Boolean(mesadaHoje)}>
+            {mesadaHoje
+              ? '🎁 Mesada de hoje já resgatada'
+              : `🎁 Resgatar mesada do dia (${formatG(mesadaValor)})`}
+          </button>{' '}
+          <span className="muted small">
+            Assinante {vipOuro ? 'VIP Ouro' : 'VIP'}: {descPct}% de desconto já aplicado
+            nos preços da Loja em G$.
+          </span>
+        </p>
+      )}
 
       {profile?.video_url ? (
         <>
@@ -333,7 +377,7 @@ export default function HarasPage() {
             <p className="small">
               Vel. {c.velocidade} · Res. {c.resistencia} · Arr. {c.arranque} · Temp. {c.temperamento}
             </p>
-            <p className="preco">{formatG(c.preco_g)}</p>
+            <p className="preco">{formatG(precoG(c.preco_g))}</p>
             <button
               className="btn"
               disabled={ocupado || c.id.startsWith('lib-')}
@@ -356,7 +400,7 @@ export default function HarasPage() {
           <div className="card" key={item.id}>
             <h3>{item.nome}</h3>
             <p>{item.descricao}</p>
-            <p className="preco">{formatG(item.preco_g)}</p>
+            <p className="preco">{formatG(precoG(item.preco_g))}</p>
             <button
               className="btn"
               disabled={ocupado}

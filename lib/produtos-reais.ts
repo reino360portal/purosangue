@@ -192,6 +192,49 @@ export const PRODUTOS_VIP: ProdutoVip[] = [
   },
 ];
 
+// --- Planos de assinatura (recorrência mensal via Asaas) -----------------
+// Melhoria aprovada pelo Waldir em 2026-12-09, no molde das plataformas
+// internacionais (Howrse: Pegasus/VIP; Horse Reality: Premium): sem taxa
+// de adesão — a arrecadação vem da assinatura recorrente + pacotes.
+// Benefícios: mesada diária em G$ (resgate no painel do haras) e desconto
+// nas compras em G$ da Loja (aplicado dentro das RPCs comprar_*).
+export interface PlanoAssinatura {
+  id: string; // 'assinatura-vip' | 'assinatura-ouro'
+  nivel: 'vip' | 'ouro';
+  nome: string;
+  descricao: string;
+  valor_brl: number; // mensalidade
+  mesada_g_dia: number; // G$ por dia, resgatável no painel
+  desconto_loja_pct: number; // % de desconto nas compras em G$
+}
+
+export const PLANOS_ASSINATURA: PlanoAssinatura[] = [
+  {
+    id: 'assinatura-vip',
+    nivel: 'vip',
+    nome: 'Assinatura VIP',
+    descricao:
+      'Renova todo mês no Pix. Mesada de G$ 100 por dia, 10% de desconto em tudo da Loja em G$ e selo VIP no seu haras.',
+    valor_brl: 19.9,
+    mesada_g_dia: 100,
+    desconto_loja_pct: 10,
+  },
+  {
+    id: 'assinatura-ouro',
+    nivel: 'ouro',
+    nome: 'Assinatura VIP Ouro',
+    descricao:
+      'Para quem quer disputar o Cavalo de Ouro. Renova todo mês no Pix. Mesada de G$ 250 por dia, 20% de desconto em tudo da Loja em G$ e selo VIP Ouro no seu haras.',
+    valor_brl: 39.9,
+    mesada_g_dia: 250,
+    desconto_loja_pct: 20,
+  },
+];
+
+export function getPlanoAssinatura(id: string): PlanoAssinatura | undefined {
+  return PLANOS_ASSINATURA.find((p) => p.id === id);
+}
+
 // --- Itens premium --------------------------------------------------------
 export const ITENS_PREMIUM: ItemPremium[] = [
   {

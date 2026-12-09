@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { consultarCobrancaAsaas } from '../../../../lib/asaas';
-import { getProdutoReal } from '../../../../lib/produtos-reais';
+import {
+  getPlanoAssinatura,
+  getProdutoReal,
+} from '../../../../lib/produtos-reais';
 import { getRaca } from '../../../../lib/racas';
 import { getSupabaseServer } from '../../../../lib/supabase-server';
 
@@ -28,6 +31,7 @@ interface AsaasWebhookPayment {
   externalReference?: string;
   value?: number;
   status?: string;
+  subscription?: string; // preenchido quando a cobrança é de uma assinatura
 }
 
 interface AsaasWebhookBody {
@@ -58,7 +62,36 @@ export async function POST(request: Request) {
   }
 
   const payment = body.payment;
-  if (!body.event || !EVENTOS_DE_PAGAMENTO.has(body.event) || !payment) {
+  if (!body.event || !payment) {
+    return NextResponse.json({ received: true });
+  }
+
+  // Cobrança de ASSINATURA (VIP mensal): renova o VIP do jogador.
+  if (payment.subscription) {
+    const supabaseSub = getSupabaseServer();
+    if (EVENTOS_DE_PAGAMENTO.has(body.event)) {
+      try {
+        const renovou = await renovarAssinatura(supabaseSub, payment);
+        return NextResponse.json({ received: true, subscription: renovou });
+      } catch {
+        // 500 faz o Asaas tentar de novo depois.
+        return NextResponse.json(
+          { error: 'Falha ao renovar a assinatura.' },
+          { status: 500 },
+        );
+      }
+    }
+    if (body.event === 'PAYMENT_OVERDUE') {
+      await supabaseSub
+        .from('assinaturas')
+        .update({ status: 'inadimplente', updated_at: new Date().toISOString() })
+        .eq('asaas_subscription_id', payment.subscription)
+        .eq('status', 'ativa');
+    }
+    return NextResponse.json({ received: true });
+  }
+
+  if (!EVENTOS_DE_PAGAMENTO.has(body.event)) {
     return NextResponse.json({ received: true });
   }
 
@@ -227,4 +260,74 @@ async function entregarProduto(
     });
     if (error) throw new Error(error.message);
   }
+}
+
+// Renova o VIP de um pagamento de assinatura (service role).
+// Idempotente: cada cobrança (payment.id) gera no máximo UM pedido pago
+// na tabela orders — eventos repetidos do Asaas não renovam duas vezes.
+// Retorna true quando renovou (ou já estava renovado).
+async function renovarAssinatura(
+  supabase: ReturnType<typeof getSupabaseServer>,
+  payment: AsaasWebhookPayment,
+): Promise<boolean> {
+  const { data: assinatura } = await supabase
+    .from('assinaturas')
+    .select('*')
+    .eq('asaas_subscription_id', payment.subscription as string)
+    .single();
+  if (!assinatura) return false; // assinatura de outra origem: ignora
+
+  const plano = getPlanoAssinatura(assinatura.plano);
+  if (!plano) return false;
+
+  if (payment.id) {
+    const { data: jaPago } = await supabase
+      .from('orders')
+      .select('id')
+      .eq('asaas_payment_id', payment.id)
+      .eq('status', 'pago')
+      .limit(1);
+    if (jaPago && jaPago.length > 0) return true; // já renovado
+  }
+
+  const agora = new Date();
+  await supabase.from('orders').insert({
+    profile_id: assinatura.profile_id,
+    produto_id: assinatura.plano,
+    produto_tipo: 'vip',
+    descricao: `Puro Sangue — ${plano.nome} (mensalidade)`,
+    valor_brl: assinatura.valor_brl,
+    creditos_g: 0,
+    status: 'pago',
+    paid_at: agora.toISOString(),
+    asaas_payment_id: payment.id ?? null,
+    asaas_customer_id: assinatura.asaas_customer_id,
+  });
+
+  const { data: profile, error } = await supabase
+    .from('profiles')
+    .select('vip_ate')
+    .eq('id', assinatura.profile_id)
+    .single();
+  if (error || !profile) throw new Error('Perfil do assinante não encontrado.');
+  const base =
+    profile.vip_ate && new Date(profile.vip_ate) > agora
+      ? new Date(profile.vip_ate)
+      : agora;
+  base.setDate(base.getDate() + 30);
+  const { error: updError } = await supabase
+    .from('profiles')
+    .update({
+      vip_ate: base.toISOString(),
+      vip_nivel: plano.nivel,
+      updated_at: agora.toISOString(),
+    })
+    .eq('id', assinatura.profile_id);
+  if (updError) throw new Error(updError.message);
+
+  await supabase
+    .from('assinaturas')
+    .update({ status: 'ativa', updated_at: agora.toISOString() })
+    .eq('id', assinatura.id);
+  return true;
 }

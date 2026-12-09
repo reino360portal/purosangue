@@ -131,3 +131,57 @@ export async function obterPixDaCobranca(
 ): Promise<AsaasPixQrCode> {
   return asaasFetch<AsaasPixQrCode>(`/payments/${paymentId}/pixQrCode`);
 }
+
+// ---------------------------------------------------------------------------
+// Assinaturas (recorrência mensal) — planos VIP do Puro Sangue.
+// O Asaas gera uma cobrança Pix por mês; cada pagamento confirmado chega
+// pelo MESMO webhook das compras avulsas, com payment.subscription
+// preenchido — é assim que a rota do webhook renova o VIP do jogador.
+// ---------------------------------------------------------------------------
+
+export interface AsaasSubscription {
+  id: string;
+  customer?: string;
+  status?: string;
+  externalReference?: string;
+}
+
+// Cria a assinatura mensal em Pix. O externalReference é o id da linha na
+// tabela `assinaturas` (criada antes, no nosso banco).
+export async function criarAssinaturaPixAsaas(input: {
+  customerId: string;
+  valorBrl: number;
+  descricao: string;
+  externalReference: string;
+}): Promise<AsaasSubscription> {
+  const hoje = new Date().toISOString().slice(0, 10); // AAAA-MM-DD
+  return asaasFetch<AsaasSubscription>('/subscriptions', {
+    method: 'POST',
+    body: JSON.stringify({
+      customer: input.customerId,
+      billingType: 'PIX',
+      value: input.valorBrl,
+      cycle: 'MONTHLY',
+      nextDueDate: hoje,
+      description: input.descricao,
+      externalReference: input.externalReference,
+    }),
+  });
+}
+
+// Lista as cobranças geradas por uma assinatura (a primeira é a do ato).
+export async function listarCobrancasDaAssinatura(
+  subscriptionId: string,
+): Promise<AsaasPayment[]> {
+  const data = await asaasFetch<{ data?: AsaasPayment[] }>(
+    `/subscriptions/${subscriptionId}/payments`,
+  );
+  return data.data ?? [];
+}
+
+// Cancela a assinatura no Asaas (o VIP já pago vale até o fim do período).
+export async function cancelarAssinaturaAsaas(
+  subscriptionId: string,
+): Promise<void> {
+  await asaasFetch(`/subscriptions/${subscriptionId}`, { method: 'DELETE' });
+}

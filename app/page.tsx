@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import InstalarApp from '../components/InstalarApp';
 import { RACAS } from '../lib/racas';
 import { PACOTES_G, CAVALOS_ELITE } from '../lib/produtos-reais';
 import { formatBRL, formatG } from '../lib/catalogo';
@@ -35,6 +36,8 @@ export default function HomePage() {
         </div>
       </section>
       <div className="conteudo">
+
+      <InstalarApp />
 
       <h2>Como funciona</h2>
       <div className="grid">

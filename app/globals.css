@@ -359,62 +359,15 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
 }
 .capa-viva-pista {
   position: relative;
-  height: 172px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 70% 90% at 50% 62%, rgba(240, 205, 106, 0.14), rgba(240, 205, 106, 0) 70%),
-    linear-gradient(180deg, #0d2417 0%, #0b1f14 62%, #07130b 100%);
+  background: #07130b;
+  line-height: 0;
 }
-/* Cerca: postes (gradiente repetido) que se deslocam = sensação de velocidade */
-.capa-viva-cerca {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 62px;
-  height: 58px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(242, 234, 216, 0.5) 0 5px,
-    transparent 5px 46px
-  );
-  animation: capa-viva-cenario 0.55s linear infinite;
-}
-.capa-viva-cerca::before,
-.capa-viva-cerca::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: rgba(242, 234, 216, 0.55);
-}
-.capa-viva-cerca::before { top: 5px; }
-.capa-viva-cerca::after { top: 31px; }
-/* O galope: sprite fotográfica de Muybridge (11 quadros de 260x146) */
-.capa-viva-galope {
-  position: absolute;
-  left: 50%;
-  bottom: 15px;
-  transform: translateX(-50%);
-  width: 260px;
-  height: 146px;
-  background-image: url('/galope-sprite.png');
-  background-repeat: no-repeat;
-  background-size: 2860px 146px;
-  animation: capa-viva-galope 0.66s steps(11) infinite;
-}
-/* Chão da pista: faixa dourada tracejada em movimento */
-.capa-viva-chao {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 15px;
-  border-top: 2px solid rgba(201, 162, 39, 0.65);
-  background:
-    repeating-linear-gradient(90deg, rgba(201, 162, 39, 0.45) 0 26px, transparent 26px 52px),
-    #050d07;
-  animation: capa-viva-cenario-chao 0.5s linear infinite;
+/* Filmagem real de corrida em loop (public/galope.mp4) */
+.capa-viva-video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .capa-viva-ticker {
   margin: 0;
@@ -425,29 +378,11 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   font-size: 0.85rem;
   color: var(--text);
 }
-@keyframes capa-viva-galope {
-  from { background-position: 0 0; }
-  to { background-position: -2860px 0; }
-}
-@keyframes capa-viva-cenario {
-  from { background-position: 0 0; }
-  to { background-position: -46px 0; }
-}
-@keyframes capa-viva-cenario-chao {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: -52px 0, 0 0; }
-}
 @keyframes capa-viva-pulso {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.3; }
 }
-@media (max-width: 360px) {
-  .capa-viva-galope { transform: translateX(-50%) scale(0.85); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .capa-viva-galope,
-  .capa-viva-cerca,
-  .capa-viva-chao,
   .capa-viva-ponto {
     animation: none !important;
   }

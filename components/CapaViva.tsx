@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react';
 import { getSupabase, isSupabaseConfigured } from '../lib/supabase';
 
 // CAPA VIVA — faixa de "transmissão" logo após o cartão de instalação.
-// O galope é FOTOGRAFIA de verdade: a sequência clássica de Eadweard
-// Muybridge (1878, domínio público), animada por CSS (steps) a partir
-// da sprite /galope-sprite.png. Nada de desenho ou 3D.
+// O vídeo é FILMAGEM REAL de corrida (Pexels, vídeo 37819431, de Dawid
+// Tkocz): três cavalos disputando e o cavalo preto — o "Trovão Azul" —
+// assumindo a ponta no fim do trecho, em loop contínuo (xfade).
 
 // Próximo domingo às 19:00 em America/Campo_Grande (UTC-4, sem horário
 // de verão) como instante absoluto — mesmo padrão do /hall.
@@ -107,9 +107,16 @@ export default function CapaViva() {
         </span>
       </div>
       <div className="capa-viva-pista" aria-hidden="true">
-        <div className="capa-viva-cerca" />
-        <div className="capa-viva-galope" />
-        <div className="capa-viva-chao" />
+        <video
+          className="capa-viva-video"
+          src="/galope.mp4"
+          poster="/galope-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        />
       </div>
       <p className="capa-viva-ticker">
         🏇 Corridas todos os dias · Grande Prêmio domingo às 19h

@@ -1,7 +1,7 @@
 // Puro Sangue — service worker mínimo (habilita instalação do app).
 // Estratégia segura: rede primeiro para páginas; cache para arquivos estáticos.
-const CACHE = 'purosangue-v3';
-const CORE = ['/', '/capa-poster.png', '/galope-sprite.png', '/icon-192.png', '/icon-512.png', '/manifest.json'];
+const CACHE = 'purosangue-v4';
+const CORE = ['/', '/capa-poster.png', '/icon-192.png', '/icon-512.png', '/manifest.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

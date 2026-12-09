@@ -9,6 +9,8 @@ export interface Profile {
   vip_nivel?: string | null; // 'vip' | 'ouro' | null (nível da assinatura)
   mesada_em?: string | null; // ISO do último resgate da mesada VIP
   video_url?: string | null; // vídeo do haras (cartão de entrada); null = sem vídeo
+  convite_codigo?: string | null; // código de convite do jogador (sistema de convites)
+  convidado_por?: string | null; // id de quem convidou; null = veio sem convite
   created_at: string;
   updated_at: string;
 }

@@ -25,6 +25,7 @@ export default function HarasPage() {
   const [carregando, setCarregando] = useState(true);
   const [logado, setLogado] = useState(false);
   const [userId, setUserId] = useState<string>('');
+  const [convidados, setConvidados] = useState(0);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [horses, setHorses] = useState<Horse[]>([]);
   const [inventario, setInventario] = useState<{ item: Item; quantidade: number }[]>([]);
@@ -51,7 +52,7 @@ export default function HarasPage() {
     setLogado(true);
     setUserId(uid);
 
-    const [prof, hs, inv, cat, its, lts, cuid] = await Promise.all([
+    const [prof, hs, inv, cat, its, lts, cuid, conv] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', uid).single(),
       supabase.from('horses').select('*').eq('owner_id', uid).order('valor_mercado_g', { ascending: false }),
       supabase.from('inventory').select('*').eq('profile_id', uid),
@@ -59,7 +60,12 @@ export default function HarasPage() {
       supabase.from('items').select('*'),
       supabase.from('market_listings').select('*').order('created_at', { ascending: false }),
       supabase.from('cuidadores').select('*').eq('owner_id', uid),
+      supabase
+        .from('profiles')
+        .select('id', { count: 'exact', head: true })
+        .eq('convidado_por', uid),
     ]);
+    if (typeof conv.count === 'number') setConvidados(conv.count);
     if (cuid.data) setCuidadores(cuid.data as typeof cuidadores);
     if (prof.data) setProfile(prof.data as Profile);
     if (hs.data) setHorses(hs.data as Horse[]);
@@ -175,6 +181,16 @@ export default function HarasPage() {
     }
     carregar();
   }
+
+  async function copiarConvite() {
+    const link = `https://www.purosangueharas.com.br/cadastro?convite=${profile?.convite_codigo ?? ''}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      setMsg('🔗 Link de convite copiado! Mande para seus amigos.');
+    } catch {
+      setMsg(`Seu link de convite: ${link}`);
+    }
+  }
   const meusAnuncios = listings.filter((l) => l.seller_id === userId);
   const mercado = listings.filter((l) => l.status === 'ativo' && l.seller_id !== userId);
   const anunciados = new Set(
@@ -227,6 +243,26 @@ export default function HarasPage() {
             nos preços da Loja em G$.
           </span>
         </p>
+      )}
+
+      {profile?.convite_codigo && (
+        <div className="card destaque" style={{ margin: '1rem 0' }}>
+          <h2 style={{ marginTop: 0 }}>🎁 Convide e ganhe {formatG(200)}</h2>
+          <p>
+            Para cada amigo que se cadastrar com o seu link, você ganha{' '}
+            <b>{formatG(200)}</b> na hora. Você já trouxe <b>{convidados}</b>{' '}
+            {convidados === 1 ? 'jogador' : 'jogadores'} para o Puro Sangue.
+          </p>
+          <p style={{ wordBreak: 'break-all' }}>
+            <b>
+              www.purosangueharas.com.br/cadastro?convite=
+              {profile.convite_codigo}
+            </b>
+          </p>
+          <button className="btn" onClick={copiarConvite}>
+            🔗 Copiar meu link de convite
+          </button>
+        </div>
       )}
 
       {profile?.video_url ? (

@@ -16,6 +16,14 @@ import {
   treinosHoje,
   TREINOS_MAX_DIA,
 } from '../../lib/treino';
+import {
+  CUSTO_COBERTURA_G,
+  idadeEfetivaMeses,
+  motivoMae,
+  motivoPai,
+  temCobertura,
+  textoIdade,
+} from '../../lib/cobertura';
 import { refPreco } from '../../lib/mercado';
 import { nomeRaca, winBonusDaRaca } from '../../lib/racas';
 import { fotoRaca } from '../../lib/fotos-racas';
@@ -54,6 +62,9 @@ export default function HarasPage() {
     { nome: string; funcao: string; nivel: string; descricao: string | null }[]
   >([]);
   const [precos, setPrecos] = useState<Record<string, string>>({});
+  const [paiSel, setPaiSel] = useState('');
+  const [maeSel, setMaeSel] = useState('');
+  const [nomePotro, setNomePotro] = useState('');
   const [msg, setMsg] = useState('');
   const [erro, setErro] = useState('');
   const [ocupado, setOcupado] = useState(false);
@@ -156,6 +167,36 @@ export default function HarasPage() {
     carregar();
   }
 
+  async function cruzar() {
+    setErro('');
+    setMsg('');
+    setOcupado(true);
+    const { data, error } = await getSupabase().rpc('cruzar_cavalos', {
+      p_pai_id: paiSel,
+      p_mae_id: maeSel,
+      p_nome: nomePotro.trim(),
+    });
+    setOcupado(false);
+    if (error) {
+      setErro(error.message.replace(/^.*?:\s*/, '') || 'Não foi possível cruzar.');
+      return;
+    }
+    const potro = (
+      data as {
+        potro?: { nome: string; sexo: string; velocidade: number; resistencia: number; arranque: number };
+      }
+    )?.potro;
+    setMsg(
+      potro
+        ? `🐴 Nasceu ${potro.sexo === 'M' ? 'o potro' : 'a potra'} ${potro.nome}! Vel. ${potro.velocidade} · Res. ${potro.resistencia} · Arr. ${potro.arranque} — estreia nas pistas aos 12 meses.`
+        : '🐴 O potro nasceu! Veja no plantel abaixo.',
+    );
+    setPaiSel('');
+    setMaeSel('');
+    setNomePotro('');
+    carregar();
+  }
+
   async function sair() {
     await getSupabase().auth.signOut();
     router.push('/');
@@ -230,6 +271,17 @@ export default function HarasPage() {
   const anunciados = new Set(
     listings.filter((l) => l.status === 'ativo').map((l) => l.horse_id),
   );
+  // Cobertura (Fase 3): a seção só aparece com a migration aplicada
+  const coberturaAtiva = horses.length > 0 && temCobertura(horses[0]);
+  const garanhoes = horses.filter((h) => h.sexo === 'M');
+  const eguas = horses.filter((h) => h.sexo === 'F');
+  const nomePotroOk =
+    nomePotro.trim().length >= 2 && nomePotro.trim().length <= 40;
+  const podeCruzar =
+    Boolean(paiSel) &&
+    Boolean(maeSel) &&
+    nomePotroOk &&
+    (profile?.saldo_g ?? 0) >= CUSTO_COBERTURA_G;
 
   return (
     <>
@@ -410,6 +462,16 @@ export default function HarasPage() {
           {horses.map((h) => {
             const energia = energiaEfetiva(h);
             const temEnergia = typeof h.energia === 'number';
+            const idadeEf = idadeEfetivaMeses(h);
+            const nascidoNoJogo = Boolean(h.pai_id || h.mae_id);
+            const nomePai =
+              (h.pai_id && horses.find((x) => x.id === h.pai_id)?.nome) ||
+              h.sire_name ||
+              '—';
+            const nomeMae =
+              (h.mae_id && horses.find((x) => x.id === h.mae_id)?.nome) ||
+              h.dam_name ||
+              '—';
             const qtdRacao =
               inventario.find((e) => e.item.id === 'racao-premium')?.quantidade ?? 0;
             const qtdSupl =
@@ -427,15 +489,28 @@ export default function HarasPage() {
               ) : null}
               <h3>
                 {h.nome} <SeloClasse cavalo={h} />{' '}
-                {h.idade_meses < 12 && <span className="badge">Potro</span>}{' '}
+                {idadeEf < 12 &&
+                  (nascidoNoJogo ? (
+                    <span className="badge">
+                      🐣 Potro — {idadeEf} meses (estreia aos 12)
+                    </span>
+                  ) : (
+                    <span className="badge">Potro</span>
+                  ))}{' '}
                 {h.wins >= 3 && <span className="badge vip">Cavalo de Ouro</span>}
               </h3>
               <p className="small muted">
                 {nomeRaca(h.breed)} — {h.pelagem} — {h.sexo === 'M' ? 'Garanhão' : 'Égua'} —{' '}
-                {Math.floor(h.idade_meses / 12)} anos
+                {textoIdade(idadeEf)}
               </p>
               <p className="small">
-                Pai: {h.sire_name || '—'} · Mãe: {h.dam_name || '—'}
+                {nascidoNoJogo ? (
+                  <>
+                    {h.sexo === 'M' ? 'Filho' : 'Filha'} de {nomePai} × {nomeMae}
+                  </>
+                ) : (
+                  <>Pai: {h.sire_name || '—'} · Mãe: {h.dam_name || '—'}</>
+                )}
                 <br />
                 Vel. {h.velocidade} · Res. {h.resistencia} · Arr. {h.arranque} · Temp.{' '}
                 {h.temperamento}
@@ -617,6 +692,119 @@ export default function HarasPage() {
             );
           })}
         </div>
+      )}
+
+      {coberturaAtiva && (
+        <>
+          <h2>🐴 Cobertura — criar um potro</h2>
+          <div className="card" style={{ maxWidth: 560 }}>
+            <p className="small muted" style={{ marginTop: 0 }}>
+              Cruze um garanhão e uma égua do seu plantel — os dois adultos
+              (24 meses ou mais, contando o tempo de jogo). O potro herda a
+              genética dos pais e só estreia nas corridas aos 12 meses. A
+              égua gasta 30 de energia e descansa 7 dias entre coberturas.
+            </p>
+            <p className="small" style={{ margin: '0.4rem 0' }}>
+              <label>
+                Garanhão (pai)
+                <select
+                  value={paiSel}
+                  onChange={(e) => setPaiSel(e.target.value)}
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    padding: '0.45rem',
+                    marginTop: 4,
+                    background: 'var(--bg-2)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 8,
+                    color: 'var(--text)',
+                  }}
+                >
+                  <option value="">Selecione o garanhão…</option>
+                  {garanhoes.map((h) => {
+                    const motivo = motivoPai(h);
+                    return (
+                      <option key={h.id} value={h.id} disabled={Boolean(motivo)}>
+                        {h.nome} — {textoIdade(idadeEfetivaMeses(h))}
+                        {motivo ? ` · ${motivo}` : ''}
+                      </option>
+                    );
+                  })}
+                </select>
+              </label>
+            </p>
+            <p className="small" style={{ margin: '0.4rem 0' }}>
+              <label>
+                Égua (mãe)
+                <select
+                  value={maeSel}
+                  onChange={(e) => setMaeSel(e.target.value)}
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    padding: '0.45rem',
+                    marginTop: 4,
+                    background: 'var(--bg-2)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 8,
+                    color: 'var(--text)',
+                  }}
+                >
+                  <option value="">Selecione a égua…</option>
+                  {eguas.map((h) => {
+                    const motivo = motivoMae(h);
+                    return (
+                      <option key={h.id} value={h.id} disabled={Boolean(motivo)}>
+                        {h.nome} — {textoIdade(idadeEfetivaMeses(h))} · ⚡{' '}
+                        {energiaEfetiva(h)}
+                        {motivo ? ` · ${motivo}` : ''}
+                      </option>
+                    );
+                  })}
+                </select>
+              </label>
+            </p>
+            <p className="small" style={{ margin: '0.4rem 0' }}>
+              <label>
+                Nome do potro
+                <input
+                  type="text"
+                  value={nomePotro}
+                  maxLength={40}
+                  placeholder="Ex.: Herdeiro do Trovão"
+                  onChange={(e) => setNomePotro(e.target.value)}
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    padding: '0.45rem',
+                    marginTop: 4,
+                    background: 'var(--bg-2)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 8,
+                    color: 'var(--text)',
+                  }}
+                />
+              </label>
+            </p>
+            <p style={{ margin: '0.6rem 0 0' }}>
+              <button className="btn" disabled={ocupado || !podeCruzar} onClick={cruzar}>
+                🐴 Cruzar — {formatG(CUSTO_COBERTURA_G)}
+              </button>{' '}
+              {(profile?.saldo_g ?? 0) < CUSTO_COBERTURA_G && (
+                <span className="small" style={{ color: '#f87171' }}>
+                  Saldo insuficiente (você tem {formatG(profile?.saldo_g ?? 0)}).
+                </span>
+              )}
+            </p>
+            {garanhoes.length === 0 && (
+              <p className="small muted">Você não tem nenhum garanhão no plantel.</p>
+            )}
+            {eguas.length === 0 && (
+              <p className="small muted">Você não tem nenhuma égua no plantel.</p>
+            )}
+          </div>
+        </>
       )}
 
       <h2>Inventário</h2>

@@ -37,6 +37,9 @@ export interface Horse {
   energia_em?: string; // ISO de quando a energia foi gravada
   treinos_dia?: string | null; // AAAA-MM-DD do último dia de treino (Fase 2)
   treinos_count?: number; // treinos feitos em treinos_dia (máx. 3/dia)
+  pai_id?: string | null; // pai (cavalo do jogo) — Fase 3; null = não nasceu de cobertura
+  mae_id?: string | null; // mãe (cavalo do jogo) — Fase 3
+  ultima_cobertura?: string | null; // AAAA-MM-DD da última cobertura (éguas) — Fase 3
   origem: string | null;
   created_at: string;
 }

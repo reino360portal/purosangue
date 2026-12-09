@@ -42,6 +42,7 @@ export default function RootLayout({
             </Link>
             <nav className="menu">
               <Link href="/">Início</Link>
+              <Link href="/noticias">Notícias</Link>
               <Link href="/corridas">Corridas</Link>
               <Link href="/loja">Loja</Link>
               <Link href="/produtos-reais">Produtos Reais</Link>

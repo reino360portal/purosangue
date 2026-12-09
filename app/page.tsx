@@ -4,6 +4,7 @@ import MusicaCapa from '../components/MusicaCapa';
 import { RACAS } from '../lib/racas';
 import { PACOTES_G, CAVALOS_ELITE } from '../lib/produtos-reais';
 import { formatBRL, formatG } from '../lib/catalogo';
+import { NOTICIAS } from '../lib/noticias';
 
 // Página inicial: apresentação do jogo, vitrine das raças e dos produtos
 // da Loja oficial. Conteúdo estático (vem das libs) — funciona mesmo sem
@@ -87,6 +88,24 @@ export default function HomePage() {
           </div>
         ))}
       </div>
+
+      <h2>Últimas notícias</h2>
+      <div className="grid">
+        {NOTICIAS.slice(0, 3).map((n) => (
+          <div className="card" key={n.id}>
+            <p style={{ margin: '0 0 0.4rem' }}>
+              <span className="badge">{n.tag}</span>
+            </p>
+            <h3>{n.titulo}</h3>
+            <p>{n.texto}</p>
+          </div>
+        ))}
+      </div>
+      <p>
+        <Link className="btn secondary" href="/noticias">
+          Ver Todas as Notícias
+        </Link>
+      </p>
 
       <h2>Loja oficial — destaques</h2>
       <div className="grid">

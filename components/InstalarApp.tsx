@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import ContadorAcessos from './ContadorAcessos';
 
 // Cartão "Instale o aplicativo" (PWA) — página inicial.
 // Android/Chrome: usa o beforeinstallprompt. iPhone: mostra o passo a passo.
@@ -72,10 +73,11 @@ export default function InstalarApp() {
           </p>
         </div>
       </div>
+      <ContadorAcessos />
       <button
         className="btn"
         onClick={instalar}
-        style={{ width: '100%', marginTop: 12, padding: '0.85rem' }}
+        style={{ width: '100%', marginTop: 8, padding: '0.85rem' }}
       >
         {instalado ? '✓ Aplicativo instalado' : '📲 Baixar o Aplicativo'}
       </button>

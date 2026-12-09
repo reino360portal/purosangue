@@ -73,8 +73,8 @@ export default function ContadorAcessos() {
       style={{
         textAlign: 'center',
         fontSize: 11,
-        opacity: 0.55,
-        margin: '18px 0 2px',
+        opacity: 0.7,
+        margin: '10px 0 0',
         letterSpacing: 0.3,
       }}
     >

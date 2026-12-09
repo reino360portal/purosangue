@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import InstalarApp from '../components/InstalarApp';
-import ContadorAcessos from '../components/ContadorAcessos';
 import { RACAS } from '../lib/racas';
 import { PACOTES_G, CAVALOS_ELITE } from '../lib/produtos-reais';
 import { formatBRL, formatG } from '../lib/catalogo';
@@ -135,8 +134,6 @@ export default function HomePage() {
         Negociações entre jogadores acontecem somente em G$, e as corridas
         não são aposta em dinheiro.
       </p>
-
-      <ContadorAcessos />
       </div>
     </>
   );

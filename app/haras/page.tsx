@@ -26,6 +26,7 @@ export default function HarasPage() {
   const [logado, setLogado] = useState(false);
   const [userId, setUserId] = useState<string>('');
   const [convidados, setConvidados] = useState(0);
+  const [totalJogadores, setTotalJogadores] = useState<number | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [horses, setHorses] = useState<Horse[]>([]);
   const [inventario, setInventario] = useState<{ item: Item; quantidade: number }[]>([]);
@@ -49,6 +50,14 @@ export default function HarasPage() {
       return;
     }
     const uid = sess.session.user.id;
+    // Painel do dono: só a conta do Waldir (Trovão Azul) enxerga o total
+    // de jogadores cadastrados na plataforma. Ninguém mais vê esse número.
+    if (uid === '9970971d-3345-415e-a293-f540aacdec8c') {
+      const tot = await supabase
+        .from('profiles')
+        .select('id', { count: 'exact', head: true });
+      if (typeof tot.count === 'number') setTotalJogadores(tot.count);
+    }
     setLogado(true);
     setUserId(uid);
 
@@ -206,6 +215,12 @@ export default function HarasPage() {
         )}
       </h1>
       <div className="stats">
+        {totalJogadores !== null && (
+          <div className="stat" style={{ borderColor: 'var(--gold)' }}>
+            <b>🏇 {totalJogadores}</b>
+            <span>Jogadores cadastrados (só você vê)</span>
+          </div>
+        )}
         <div className="stat">
           <b>{formatG(profile?.saldo_g ?? 0)}</b>
           <span>Saldo (moeda do jogo)</span>

@@ -19,20 +19,20 @@ export default function HomePage() {
             alt="Puro Sangue — Haras & Corridas de Cavalos"
             style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 0 }}
           />
-          <Link key={'Criação'} href="/loja" aria-label="Criação" style={{ position: 'absolute', left: '2.41%', top: '72.55%', width: '18.15%', height: '7.44%' }} />
-          <Link key={'Corridas'} href="/haras" aria-label="Corridas" style={{ position: 'absolute', left: '21.67%', top: '72.55%', width: '18.15%', height: '7.44%' }} />
-          <Link key={'Reprodução'} href="/haras" aria-label="Reprodução" style={{ position: 'absolute', left: '40.93%', top: '72.55%', width: '18.15%', height: '7.44%' }} />
-          <Link key={'Mercado'} href="/haras" aria-label="Mercado" style={{ position: 'absolute', left: '60.19%', top: '72.55%', width: '18.15%', height: '7.44%' }} />
-          <Link key={'Loja'} href="/loja" aria-label="Loja" style={{ position: 'absolute', left: '79.44%', top: '72.55%', width: '18.15%', height: '7.44%' }} />
-          <Link key={'Conheça Nosso Haras  ›'} href="/cadastro" aria-label="Conheça Nosso Haras  ›" style={{ position: 'absolute', left: '6.48%', top: '81.56%', width: '87.04%', height: '3.45%' }} />
-          <Link key={'Assista Às Corridas  ›'} href="/corridas" aria-label="Assista Às Corridas  ›" style={{ position: 'absolute', left: '6.48%', top: '85.89%', width: '87.04%', height: '3.45%' }} />
-          <Link key={'Nav Início'} href="/" aria-label="Nav Início" style={{ position: 'absolute', left: '0.96%', top: '88.89%', width: '8.84%', height: '9.17%' }} />
-          <Link key={'Nav Meu Haras'} href="/haras" aria-label="Nav Meu Haras" style={{ position: 'absolute', left: '10.73%', top: '88.89%', width: '14.44%', height: '9.17%' }} />
-          <Link key={'Nav Reprodução'} href="/haras" aria-label="Nav Reprodução" style={{ position: 'absolute', left: '26.09%', top: '88.89%', width: '17.22%', height: '9.17%' }} />
-          <Link key={'Nav Corridas'} href="/corridas" aria-label="Nav Corridas" style={{ position: 'absolute', left: '44.24%', top: '88.89%', width: '13.01%', height: '9.17%' }} />
-          <Link key={'Nav Mercado'} href="/haras" aria-label="Nav Mercado" style={{ position: 'absolute', left: '58.18%', top: '88.89%', width: '12.85%', height: '9.17%' }} />
-          <Link key={'Nav Loja'} href="/loja" aria-label="Nav Loja" style={{ position: 'absolute', left: '71.96%', top: '88.89%', width: '6.56%', height: '9.17%' }} />
-          <Link key={'Nav Minha Conta'} href="/entrar" aria-label="Nav Minha Conta" style={{ position: 'absolute', left: '79.44%', top: '88.89%', width: '17.75%', height: '9.17%' }} />
+          <Link key={'Criação'} href="/loja" aria-label="Criação" style={{ position: 'absolute', left: '2.41%', top: '73.37%', width: '18.15%', height: '7.52%' }} />
+          <Link key={'Corridas'} href="/haras" aria-label="Corridas" style={{ position: 'absolute', left: '21.67%', top: '73.37%', width: '18.15%', height: '7.52%' }} />
+          <Link key={'Reprodução'} href="/haras" aria-label="Reprodução" style={{ position: 'absolute', left: '40.93%', top: '73.37%', width: '18.15%', height: '7.52%' }} />
+          <Link key={'Mercado'} href="/haras" aria-label="Mercado" style={{ position: 'absolute', left: '60.19%', top: '73.37%', width: '18.15%', height: '7.52%' }} />
+          <Link key={'Loja'} href="/loja" aria-label="Loja" style={{ position: 'absolute', left: '79.44%', top: '73.37%', width: '18.15%', height: '7.52%' }} />
+          <Link key={'Conheça Nosso Haras  ›'} href="/cadastro" aria-label="Conheça Nosso Haras  ›" style={{ position: 'absolute', left: '6.48%', top: '82.48%', width: '87.04%', height: '3.49%' }} />
+          <Link key={'Assista Às Corridas  ›'} href="/corridas" aria-label="Assista Às Corridas  ›" style={{ position: 'absolute', left: '6.48%', top: '86.85%', width: '87.04%', height: '3.49%' }} />
+          <Link key={'Nav Início'} href="/" aria-label="Nav Início" style={{ position: 'absolute', left: '0.96%', top: '89.89%', width: '8.84%', height: '9.27%' }} />
+          <Link key={'Nav Meu Haras'} href="/haras" aria-label="Nav Meu Haras" style={{ position: 'absolute', left: '10.73%', top: '89.89%', width: '14.44%', height: '9.27%' }} />
+          <Link key={'Nav Reprodução'} href="/haras" aria-label="Nav Reprodução" style={{ position: 'absolute', left: '26.09%', top: '89.89%', width: '17.22%', height: '9.27%' }} />
+          <Link key={'Nav Corridas'} href="/corridas" aria-label="Nav Corridas" style={{ position: 'absolute', left: '44.24%', top: '89.89%', width: '13.01%', height: '9.27%' }} />
+          <Link key={'Nav Mercado'} href="/haras" aria-label="Nav Mercado" style={{ position: 'absolute', left: '58.18%', top: '89.89%', width: '12.85%', height: '9.27%' }} />
+          <Link key={'Nav Loja'} href="/loja" aria-label="Nav Loja" style={{ position: 'absolute', left: '71.96%', top: '89.89%', width: '6.56%', height: '9.27%' }} />
+          <Link key={'Nav Minha Conta'} href="/entrar" aria-label="Nav Minha Conta" style={{ position: 'absolute', left: '79.44%', top: '89.89%', width: '17.75%', height: '9.27%' }} />
         </div>
       </section>
       <div className="conteudo">

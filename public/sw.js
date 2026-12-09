@@ -1,6 +1,6 @@
 // Puro Sangue — service worker mínimo (habilita instalação do app).
 // Estratégia segura: rede primeiro para páginas; cache para arquivos estáticos.
-const CACHE = 'purosangue-v1';
+const CACHE = 'purosangue-v2';
 const CORE = ['/', '/capa-poster.png', '/icon-192.png', '/icon-512.png', '/manifest.json'];
 
 self.addEventListener('install', (e) => {
@@ -36,6 +36,20 @@ self.addEventListener('fetch', (e) => {
           return res;
         })
         .catch(() => caches.match(request).then((r) => r || caches.match('/'))),
+    );
+    return;
+  }
+
+  // Capa: rede primeiro (para o Waldir sempre ver a capa mais nova)
+  if (url.pathname === '/capa-poster.png') {
+    e.respondWith(
+      fetch(request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(request, copy));
+          return res;
+        })
+        .catch(() => caches.match(request)),
     );
     return;
   }

@@ -53,8 +53,8 @@ export default function InstalarApp() {
         boxShadow: '0 0 18px rgba(247,181,0,0.45)',
         borderRadius: 16,
         background: 'var(--bg-2)',
-        padding: '1rem',
-        margin: '1rem 0',
+        padding: '0.9rem',
+        margin: '0 0 1rem',
       }}
     >
       <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>

@@ -69,18 +69,24 @@ export default function ContadorAcessos() {
   if (!stats) return null;
 
   return (
-    <p
-      style={{
-        textAlign: 'center',
-        fontSize: 11,
-        opacity: 0.7,
-        margin: '10px 0 0',
-        letterSpacing: 0.3,
-      }}
-    >
-      👥 {stats.acessos.toLocaleString('pt-BR')} acessos · 🟢 {stats.online}{' '}
-      online agora · 📲 {stats.apps.toLocaleString('pt-BR')} aplicativos
-      baixados
-    </p>
+    <div style={{ display: 'flex', justifyContent: 'center', marginTop: 10 }}>
+      <div
+        style={{
+          border: '1px solid rgba(247,181,0,0.55)',
+          borderRadius: 8,
+          background: 'rgba(0,0,0,0.25)',
+          padding: '5px 12px',
+          fontSize: 11,
+          lineHeight: 1.55,
+          textAlign: 'left',
+        }}
+      >
+        <div>👥 {stats.acessos.toLocaleString('pt-BR')} acessos</div>
+        <div>🟢 {stats.online} online agora</div>
+        <div>
+          📲 {stats.apps.toLocaleString('pt-BR')} aplicativos baixados
+        </div>
+      </div>
+    </div>
   );
 }

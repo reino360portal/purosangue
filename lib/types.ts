@@ -33,6 +33,8 @@ export interface Horse {
   temperamento: number; // 1–100
   wins: number;
   valor_mercado_g: number; // valor dentro do jogo, em G$
+  energia?: number; // energia guardada 0..100 (ver lib/energia.ts)
+  energia_em?: string; // ISO de quando a energia foi gravada
   origem: string | null;
   created_at: string;
 }

@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/loja', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/produtos-reais', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/corridas', priority: 0.8, changeFrequency: 'daily' },
+    { path: '/hall', priority: 0.7, changeFrequency: 'daily' },
+    { path: '/mercado', priority: 0.7, changeFrequency: 'daily' },
     { path: '/noticias', priority: 0.8, changeFrequency: 'daily' },
     { path: '/anuncios', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/cadastro', priority: 0.7, changeFrequency: 'monthly' },

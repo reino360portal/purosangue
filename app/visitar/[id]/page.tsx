@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getSupabase, isSupabaseConfigured } from '../../../lib/supabase';
 import { formatG } from '../../../lib/catalogo';
+import { energiaEfetiva } from '../../../lib/energia';
 import { nomeRaca } from '../../../lib/racas';
 import { fotoRaca } from '../../../lib/fotos-racas';
 import type { Horse } from '../../../lib/types';
@@ -165,6 +166,8 @@ export default function VisitarHarasPage({
                 · Temp. {h.temperamento}
                 <br />
                 🏆 {h.wins} vitórias · Valor {formatG(h.valor_mercado_g)}
+                <br />
+                ⚡ Energia: {energiaEfetiva(h)}/100
               </p>
             </div>
           ))}

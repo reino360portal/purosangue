@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
 import { formatG } from '../../lib/catalogo';
+import { energiaEfetiva, ENERGIA_MINIMA_CORRIDA } from '../../lib/energia';
 import { nomeRaca } from '../../lib/racas';
 import type { Horse, Profile } from '../../lib/types';
 
@@ -373,7 +374,10 @@ export default function CorridasPage() {
               >
                 {horses.map((h) => (
                   <option key={h.id} value={h.id}>
-                    {h.nome}
+                    {h.nome} · energia {energiaEfetiva(h)}
+                    {energiaEfetiva(h) < ENERGIA_MINIMA_CORRIDA
+                      ? ' (cansado)'
+                      : ''}
                   </option>
                 ))}
               </select>{' '}
@@ -437,7 +441,10 @@ export default function CorridasPage() {
         <section>
           <h2>Meus cavalos na pista</h2>
           <div className="grid">
-            {horses.map((h) => (
+            {horses.map((h) => {
+              const energia = energiaEfetiva(h);
+              const apto = energia >= ENERGIA_MINIMA_CORRIDA;
+              return (
               <article className="card" key={h.id}>
                 <h3>
                   {h.nome}{' '}
@@ -453,15 +460,23 @@ export default function CorridasPage() {
                   Velocidade {h.velocidade} • Resistência {h.resistencia} •
                   Arranque {h.arranque}
                 </p>
+                <p className="small" style={{ fontWeight: 600, color: apto ? '#4ade80' : '#f87171' }}>
+                  {apto
+                    ? `✓ Pode correr · energia ${energia}`
+                    : `✗ Precisa descansar · energia ${energia} (mín. ${ENERGIA_MINIMA_CORRIDA})`}
+                </p>
                 <button
                   className="btn"
-                  disabled={correndo}
+                  disabled={correndo || !apto}
                   onClick={() => correr(h)}
                 >
-                  🏁 Correr com {h.nome}
+                  {apto
+                    ? `🏁 Correr com ${h.nome}`
+                    : `😴 ${h.nome} está descansando`}
                 </button>
               </article>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}

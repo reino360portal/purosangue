@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
 import { CAVALOS_LOJA_G, ITENS_G, formatG } from '../../lib/catalogo';
+import { energiaEfetiva } from '../../lib/energia';
+import { refPreco } from '../../lib/mercado';
 import { nomeRaca, winBonusDaRaca } from '../../lib/racas';
 import { fotoRaca } from '../../lib/fotos-racas';
 import type {
@@ -333,7 +335,15 @@ export default function HarasPage() {
         <p className="muted">Nenhum cavalo ainda. Compre o primeiro exemplar na Loja abaixo.</p>
       ) : (
         <div className="grid">
-          {horses.map((h) => (
+          {horses.map((h) => {
+            const energia = energiaEfetiva(h);
+            const temEnergia = typeof h.energia === 'number';
+            const qtdRacao =
+              inventario.find((e) => e.item.id === 'racao-premium')?.quantidade ?? 0;
+            const qtdSupl =
+              inventario.find((e) => e.item.id === 'suplemento-performance')
+                ?.quantidade ?? 0;
+            return (
             <div className="card" key={h.id}>
               {fotoRaca(h.breed) ? (
                 <img
@@ -363,6 +373,89 @@ export default function HarasPage() {
               <p>
                 Valor de mercado: <span className="preco-g">{formatG(h.valor_mercado_g)}</span>
               </p>
+              {temEnergia && (
+                <div style={{ margin: '0.4rem 0 0.7rem' }}>
+                  <p className="small" style={{ margin: '0 0 4px' }}>
+                    ⚡ Energia: <b>{energia}</b>/100
+                    {energia < 30 ? (
+                      <span style={{ color: '#f87171' }}>
+                        {' '}
+                        — precisa descansar (mín. 30 p/ correr)
+                      </span>
+                    ) : (
+                      <span className="muted"> — pronto para correr</span>
+                    )}
+                  </p>
+                  <div
+                    style={{
+                      background: '#14210f',
+                      border: '1px solid #3a4a2a',
+                      borderRadius: 8,
+                      height: 12,
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <div
+                      style={{
+                        height: '100%',
+                        width: `${energia}%`,
+                        background:
+                          energia >= 30
+                            ? 'linear-gradient(90deg,#b8860b,#f7c54a)'
+                            : 'linear-gradient(90deg,#7f1d1d,#f87171)',
+                        transition: 'width 0.4s',
+                      }}
+                    />
+                  </div>
+                  {energia < 100 && (qtdRacao > 0 || qtdSupl > 0) && (
+                    <p style={{ marginTop: 8 }}>
+                      {qtdRacao > 0 && (
+                        <button
+                          className="btn secondary"
+                          disabled={ocupado}
+                          onClick={() =>
+                            acao(
+                              () =>
+                                getSupabase().rpc('usar_item', {
+                                  p_slug: 'racao-premium',
+                                  p_horse_id: h.id,
+                                }),
+                              `🍽️ ${h.nome} comeu a ração: energia restaurada!`,
+                            )
+                          }
+                        >
+                          🍽️ Usar ração (+30) · x{qtdRacao}
+                        </button>
+                      )}{' '}
+                      {qtdSupl > 0 && (
+                        <button
+                          className="btn secondary"
+                          disabled={ocupado}
+                          onClick={() =>
+                            acao(
+                              () =>
+                                getSupabase().rpc('usar_item', {
+                                  p_slug: 'suplemento-performance',
+                                  p_horse_id: h.id,
+                                }),
+                              `💊 ${h.nome} tomou o suplemento: energia restaurada!`,
+                            )
+                          }
+                        >
+                          💊 Usar suplemento (+60) · x{qtdSupl}
+                        </button>
+                      )}
+                    </p>
+                  )}
+                  {energia < 100 && qtdRacao === 0 && qtdSupl === 0 && (
+                    <p className="small muted" style={{ marginTop: 6 }}>
+                      Sem ração/suplemento no inventário — compre na Loja em G$
+                      abaixo ou deixe o cavalo descansar (a energia volta
+                      sozinha, +10 por hora).
+                    </p>
+                  )}
+                </div>
+              )}
               {anunciados.has(h.id) ? (
                 <p className="small muted">Anunciado no Mercado</p>
               ) : (
@@ -394,7 +487,8 @@ export default function HarasPage() {
                 </p>
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -477,13 +571,32 @@ export default function HarasPage() {
         <p className="muted">Nenhum cavalo de outros criadores à venda no momento.</p>
       ) : (
         <div className="grid">
-          {mercado.map((l) => (
+          {mercado.map((l) => {
+            const ref = l.cavalo
+              ? refPreco(l.preco_g, l.cavalo.valor_mercado_g)
+              : null;
+            return (
             <div className="card" key={l.id}>
               <h3>{l.cavalo?.nome || 'Cavalo'}</h3>
               <p className="small muted">
                 {l.cavalo ? `${nomeRaca(l.cavalo.breed)} — ${l.cavalo.pelagem} — ${l.cavalo.wins} vitórias` : ''}
               </p>
-              <p className="preco">{formatG(l.preco_g)}</p>
+              <p className="preco">
+                {formatG(l.preco_g)}{' '}
+                {ref && (
+                  <span
+                    className="badge"
+                    style={{
+                      background: 'transparent',
+                      border: `1px solid ${ref.cor}`,
+                      color: ref.cor,
+                      marginLeft: 6,
+                    }}
+                  >
+                    {ref.rotulo}
+                  </span>
+                )}
+              </p>
               <button
                 className="btn"
                 disabled={ocupado}
@@ -497,7 +610,8 @@ export default function HarasPage() {
                 Comprar
               </button>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
       {meusAnuncios.filter((l) => l.status === 'ativo').length > 0 && (

@@ -53,8 +53,8 @@ export default function InstalarApp() {
         boxShadow: '0 0 18px rgba(247,181,0,0.45)',
         borderRadius: 14,
         background: 'var(--bg-2)',
-        padding: '0.45rem 0.6rem 0.5rem',
-        margin: '-0.8rem 0 1rem',
+        padding: '0.4rem 0.55rem 0.45rem',
+        margin: '-1.1rem 0 1rem',
       }}
     >
       <div style={{ display: 'flex', gap: 9, alignItems: 'center' }}>
@@ -69,7 +69,7 @@ export default function InstalarApp() {
           <h3 style={{ margin: '0 0 1px', fontSize: 15 }}>Instale o aplicativo</h3>
           <p
             className="muted"
-            style={{ margin: 0, fontSize: 11, lineHeight: 1.3 }}
+            style={{ margin: 0, fontSize: 10.5, lineHeight: 1.25 }}
           >
             O Puro Sangue na tela inicial do seu celular: seu haras, as
             corridas e a loja a um toque de distância. É grátis.
@@ -82,8 +82,8 @@ export default function InstalarApp() {
         onClick={instalar}
         style={{
           width: '100%',
-          marginTop: 5,
-          padding: '0.45rem',
+          marginTop: 4,
+          padding: '0.4rem',
           fontSize: 14,
         }}
       >

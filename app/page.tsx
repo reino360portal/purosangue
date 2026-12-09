@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import InstalarApp from '../components/InstalarApp';
+import CapaViva from '../components/CapaViva';
 import MusicaCapa from '../components/MusicaCapa';
 import { RACAS } from '../lib/racas';
 import { PACOTES_G, CAVALOS_ELITE } from '../lib/produtos-reais';
@@ -42,6 +43,8 @@ export default function HomePage() {
       <div className="conteudo">
 
       <InstalarApp />
+
+      <CapaViva />
 
       <h2>Como funciona</h2>
       <div className="grid">

@@ -61,6 +61,10 @@ export default function RootLayout({
               aposta em dinheiro; não há depósito nem saque — o G$ é a moeda
               virtual do jogo, sem conversão para dinheiro real.
             </p>
+            <p className="small muted">
+              Música da capa: “Hoedown”, de Jason Shaw — audionautix.com
+              (licença CC BY 3.0).
+            </p>
           </div>
         </footer>
       </body>

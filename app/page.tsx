@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import InstalarApp from '../components/InstalarApp';
+import MusicaCapa from '../components/MusicaCapa';
 import { RACAS } from '../lib/racas';
 import { PACOTES_G, CAVALOS_ELITE } from '../lib/produtos-reais';
 import { formatBRL, formatG } from '../lib/catalogo';
@@ -10,10 +11,12 @@ import { formatBRL, formatG } from '../lib/catalogo';
 export default function HomePage() {
   return (
     <>
-      <section className="hero hero-capa" style={{ padding: 0, background: 'none', border: 'none', boxShadow: 'none' }}>
+      <MusicaCapa />
+      <section className="hero hero-capa" style={{ padding: 0, border: 'none', boxShadow: 'none' }}>
         {/* CAPA: topo INTOCADO (aprovado). Bloco inferior SUBIU para perto da
-            frase e foi redesenhado com letras nitidas (pedido do Waldir). */}
-        <div style={{ position: 'relative', width: '100%' }}>
+            frase e foi redesenhado com letras nitidas (pedido do Waldir).
+            No computador, a .capa-wrap centraliza a capa (ver globals.css). */}
+        <div className="capa-wrap" style={{ position: 'relative', width: '100%' }}>
           <img
             src="/capa-poster.png"
             alt="Puro Sangue — Haras & Corridas de Cavalos"

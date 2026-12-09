@@ -285,3 +285,21 @@ footer.rodape .inner { max-width: 1120px; margin: 0 auto; padding: 1.4rem 1.2rem
 body:has(.hero-capa) header.topo { display: none; }
 main:has(> .hero-capa) { max-width: none; padding: 0; }
 .conteudo { max-width: 1120px; margin: 0 auto; padding: 1.6rem 1.2rem 3rem; }
+
+/* --- Capa no computador: coluna central (formato celular) sobre fundo
+   verde escuro com brilho dourado; no celular, nada muda. --- */
+.hero-capa { background: #0b1f14; }
+@media (min-width: 768px) {
+  .hero-capa {
+    background: radial-gradient(ellipse at 50% 0%, #21402c, #0b1f14 72%);
+  }
+  .capa-wrap {
+    max-width: 440px;
+    margin: 22px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 2px rgba(247, 181, 0, 0.4),
+      0 16px 44px rgba(0, 0, 0, 0.6);
+  }
+}

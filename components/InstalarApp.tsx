@@ -51,23 +51,26 @@ export default function InstalarApp() {
       style={{
         border: '2px solid #f7b500',
         boxShadow: '0 0 18px rgba(247,181,0,0.45)',
-        borderRadius: 16,
+        borderRadius: 14,
         background: 'var(--bg-2)',
-        padding: '0.9rem',
+        padding: '0.55rem 0.7rem 0.65rem',
         margin: '0 0 1rem',
       }}
     >
-      <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
         <img
           src="/icon-192.png"
           alt="Ícone do aplicativo Puro Sangue"
-          width={64}
-          height={64}
-          style={{ borderRadius: 14, flexShrink: 0 }}
+          width={44}
+          height={44}
+          style={{ borderRadius: 10, flexShrink: 0 }}
         />
         <div>
-          <h3 style={{ margin: '0 0 4px' }}>Instale o aplicativo</h3>
-          <p className="small muted" style={{ margin: 0 }}>
+          <h3 style={{ margin: '0 0 2px', fontSize: 16 }}>Instale o aplicativo</h3>
+          <p
+            className="muted"
+            style={{ margin: 0, fontSize: 12, lineHeight: 1.35 }}
+          >
             O Puro Sangue na tela inicial do seu celular: seu haras, as
             corridas e a loja a um toque de distância. É grátis.
           </p>
@@ -77,7 +80,12 @@ export default function InstalarApp() {
       <button
         className="btn"
         onClick={instalar}
-        style={{ width: '100%', marginTop: 8, padding: '0.85rem' }}
+        style={{
+          width: '100%',
+          marginTop: 6,
+          padding: '0.55rem',
+          fontSize: 15,
+        }}
       >
         {instalado ? '✓ Aplicativo instalado' : '📲 Baixar o Aplicativo'}
       </button>

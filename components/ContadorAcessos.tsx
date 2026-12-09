@@ -69,15 +69,15 @@ export default function ContadorAcessos() {
   if (!stats) return null;
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'center', marginTop: 10 }}>
+    <div style={{ display: 'flex', justifyContent: 'center', marginTop: 6 }}>
       <div
         style={{
           border: '1px solid rgba(247,181,0,0.55)',
-          borderRadius: 8,
+          borderRadius: 7,
           background: 'rgba(0,0,0,0.25)',
-          padding: '5px 12px',
-          fontSize: 11,
-          lineHeight: 1.55,
+          padding: '3px 9px',
+          fontSize: 9.5,
+          lineHeight: 1.4,
           textAlign: 'left',
         }}
       >

@@ -49,15 +49,21 @@ grant all on public.gp_inscricoes, public.gp_corridas, public.gp_resultados to s
 -- se hoje é domingo e já passou das 19:00, é o domingo seguinte.
 create or replace function public.gp_proximo_domingo()
 returns date
-language sql
+language plpgsql
 stable
 as $$
-  select case
-    when extract(dow from (now() at time zone 'America/Campo_Grande')::date) = 0
-         and (now() at time zone 'America/Campo_Grande')::time >= time '19:00'
-    then ((now() at time zone 'America/Campo_Grande')::date + ((7 - extract(dow from (now() at time zone 'America/Campo_Grande')::date)::int) % 7) + 7)
-    else ((now() at time zone 'America/Campo_Grande')::date + ((7 - extract(dow from (now() at time zone 'America/Campo_Grande')::date)::int) % 7)
-  end;
+declare
+  v_local timestamp := now() at time zone 'America/Campo_Grande';
+  v_hoje date := (now() at time zone 'America/Campo_Grande')::date;
+  v_dow int := extract(dow from (now() at time zone 'America/Campo_Grande')::date)::int;
+  v_add int;
+begin
+  v_add := (7 - v_dow) % 7;
+  if v_dow = 0 and v_local::time >= time '19:00' then
+    v_add := 7;
+  end if;
+  return v_hoje + v_add;
+end;
 $$;
 
 -- Inscrever 1 cavalo do jogador no Grande Prêmio do próximo domingo

@@ -6,6 +6,7 @@ export interface Profile {
   haras_nome: string;
   saldo_g: number; // moeda virtual do jogo (G$) — NUNCA é dinheiro real
   vip_ate: string | null; // ISO; null = sem VIP ativo
+  video_url?: string | null; // vídeo do haras (cartão de entrada); null = sem vídeo
   created_at: string;
   updated_at: string;
 }

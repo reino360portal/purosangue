@@ -22,6 +22,7 @@ export default function VisitarHarasPage({
   params: { id: string };
 }) {
   const [nome, setNome] = useState<string>('');
+  const [videoUrl, setVideoUrl] = useState<string>('');
   const [vip, setVip] = useState(false);
   const [horses, setHorses] = useState<Horse[]>([]);
   const [cuidadores, setCuidadores] = useState<Cuidador[]>([]);
@@ -39,7 +40,7 @@ export default function VisitarHarasPage({
       const [prof, hs, cuid] = await Promise.all([
         supabase
           .from('profiles')
-          .select('haras_nome, vip_ate')
+          .select('haras_nome, vip_ate, video_url')
           .eq('id', params.id)
           .single(),
         supabase
@@ -54,6 +55,7 @@ export default function VisitarHarasPage({
         return;
       }
       setNome(prof.data.haras_nome as string);
+      setVideoUrl((prof.data.video_url as string) || '');
       setVip(
         !!prof.data.vip_ate && new Date(prof.data.vip_ate as string) > new Date(),
       );
@@ -100,6 +102,32 @@ export default function VisitarHarasPage({
           <span>Patrimônio do plantel</span>
         </div>
       </div>
+
+      {videoUrl ? (
+        <>
+          <h2>🎬 Vídeo do haras</h2>
+          <video
+            src={videoUrl}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            style={{
+              width: '100%',
+              maxWidth: 430,
+              display: 'block',
+              margin: '0 auto',
+              borderRadius: 14,
+              border: '1px solid var(--border)',
+              background: '#000',
+            }}
+          />
+          <p className="small muted" style={{ textAlign: 'center' }}>
+            Toque no 🔊 do vídeo para assistir com som.
+          </p>
+        </>
+      ) : null}
 
       <h2>Plantel</h2>
       {horses.length === 0 ? (

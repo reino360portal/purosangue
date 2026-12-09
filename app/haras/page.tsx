@@ -185,6 +185,32 @@ export default function HarasPage() {
         </Link>
       </p>
 
+      {profile?.video_url ? (
+        <>
+          <h2>🎬 Vídeo do haras</h2>
+          <video
+            src={profile.video_url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            style={{
+              width: '100%',
+              maxWidth: 430,
+              display: 'block',
+              margin: '0 auto',
+              borderRadius: 14,
+              border: '1px solid var(--border)',
+              background: '#000',
+            }}
+          />
+          <p className="small muted" style={{ textAlign: 'center' }}>
+            Toque no 🔊 do vídeo para assistir com som.
+          </p>
+        </>
+      ) : null}
+
       <h2>Equipe do haras</h2>
       {cuidadores.length === 0 ? (
         <p className="muted">

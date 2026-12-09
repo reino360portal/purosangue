@@ -106,18 +106,6 @@ export default function CapaViva() {
           🏆 Grande Prêmio domingo 19h{contagem ? ` — ${contagem}` : ''}
         </span>
       </div>
-      <div className="capa-viva-pista" aria-hidden="true">
-        <video
-          className="capa-viva-video"
-          src="/galope-v2.mp4"
-          poster="/galope-v2-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        />
-      </div>
       <p className="capa-viva-ticker">
         🏇 Corridas todos os dias · Grande Prêmio domingo às 19h
         {vencedor && (

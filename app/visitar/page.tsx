@@ -8,6 +8,7 @@ import { formatG } from '../../lib/catalogo';
 interface HarasResumo {
   id: string;
   haras_nome: string;
+  dono_nome: string | null;
   vip_ate: string | null;
   cavalos: number;
   vitorias: number;
@@ -27,14 +28,15 @@ export default function VisitarPage() {
       }
       const supabase = getSupabase();
       const [profs, horses] = await Promise.all([
-        supabase.from('profiles').select('id, haras_nome, vip_ate'),
+        supabase.from('profiles').select('id, haras_nome, dono_nome, vip_ate'),
         supabase.from('horses').select('owner_id, wins, valor_mercado_g'),
       ]);
       const mapa = new Map<string, HarasResumo>();
-      for (const p of (profs.data as { id: string; haras_nome: string; vip_ate: string | null }[]) || []) {
+      for (const p of (profs.data as { id: string; haras_nome: string; dono_nome: string | null; vip_ate: string | null }[]) || []) {
         mapa.set(p.id, {
           id: p.id,
           haras_nome: p.haras_nome,
+          dono_nome: p.dono_nome,
           vip_ate: p.vip_ate,
           cavalos: 0,
           vitorias: 0,
@@ -79,6 +81,11 @@ export default function VisitarPage() {
                   <span className="badge vip">VIP</span>
                 ) : null}
               </h3>
+              {h.dono_nome ? (
+                <p className="small" style={{ margin: '0 0 0.3rem' }}>
+                  👤 Proprietário: <strong>{h.dono_nome}</strong>
+                </p>
+              ) : null}
               <p className="small muted">
                 🐴 {h.cavalos} cavalos · 🏆 {h.vitorias} vitórias · Patrimônio{' '}
                 {formatG(h.patrimonio)}

@@ -291,6 +291,11 @@ export default function HarasPage() {
           <span className="badge vip">{vipOuro ? '👑 VIP OURO' : 'VIP'}</span>
         )}
       </h1>
+      {profile?.dono_nome ? (
+        <p style={{ marginTop: '-0.4rem' }}>
+          👤 Proprietário: <strong>{profile.dono_nome}</strong>
+        </p>
+      ) : null}
       <div className="stats">
         {totalJogadores !== null && (
           <div className="stat" style={{ borderColor: 'var(--gold)' }}>

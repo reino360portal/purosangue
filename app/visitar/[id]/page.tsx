@@ -24,6 +24,7 @@ export default function VisitarHarasPage({
   params: { id: string };
 }) {
   const [nome, setNome] = useState<string>('');
+  const [dono, setDono] = useState<string>('');
   const [videoUrl, setVideoUrl] = useState<string>('');
   const [vip, setVip] = useState(false);
   const [horses, setHorses] = useState<Horse[]>([]);
@@ -42,7 +43,7 @@ export default function VisitarHarasPage({
       const [prof, hs, cuid] = await Promise.all([
         supabase
           .from('profiles')
-          .select('haras_nome, vip_ate, video_url')
+          .select('haras_nome, dono_nome, vip_ate, video_url')
           .eq('id', params.id)
           .single(),
         supabase
@@ -57,6 +58,7 @@ export default function VisitarHarasPage({
         return;
       }
       setNome(prof.data.haras_nome as string);
+      setDono((prof.data.dono_nome as string) || '');
       setVideoUrl((prof.data.video_url as string) || '');
       setVip(
         !!prof.data.vip_ate && new Date(prof.data.vip_ate as string) > new Date(),
@@ -90,6 +92,11 @@ export default function VisitarHarasPage({
       <h1>
         {nome} {vip && <span className="badge vip">VIP</span>}
       </h1>
+      {dono ? (
+        <p style={{ marginTop: '-0.4rem' }}>
+          👤 Proprietário: <strong>{dono}</strong>
+        </p>
+      ) : null}
       <div className="stats">
         <div className="stat">
           <b>{horses.length}</b>

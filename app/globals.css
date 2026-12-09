@@ -265,6 +265,19 @@ th { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
 .product-price strong { color: var(--gold-2); font-size: 1.25rem; }
 .product-price-old { text-decoration: line-through; font-size: 0.9rem; }
 
+.lead { font-size: 1.08rem; color: var(--muted); }
+
+.pix-box {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 1.1rem 1.2rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+.pix-box img { background: #fff; border-radius: 8px; padding: 6px; }
+.pix-box .pix-codigo { text-align: left; }
+
 .pix-codigo {
   word-break: break-all;
   background: var(--bg-2);

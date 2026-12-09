@@ -148,6 +148,21 @@ export default function HomePage() {
         </Link>
       </div>
 
+      <h2>Anuncie no Puro Sangue</h2>
+      <div className="card">
+        <h3>
+          Sua marca diante de quem ama cavalos <span className="badge">Novo</span>
+        </h3>
+        <p>
+          Haras, lojas de ração e equipamentos, selarias, veterinários,
+          leiloeiras e eventos equestres: anuncie para os jogadores e
+          visitantes do Puro Sangue a partir de R$ 99/mês.
+        </p>
+        <Link className="btn secondary" href="/anuncios">
+          Ver Pacotes de Anúncio
+        </Link>
+      </div>
+
       <h2>Transparência</h2>
       <p className="notice">
         Dinheiro real só entra pela <strong>Loja oficial</strong> (Pix),

@@ -6,6 +6,16 @@ import { useRouter } from 'next/navigation';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
 import { CAVALOS_LOJA_G, ITENS_G, formatG } from '../../lib/catalogo';
 import { energiaEfetiva } from '../../lib/energia';
+import SeloClasse from '../../components/SeloClasse';
+import {
+  ATRIBUTO_MAXIMO,
+  ATRIBUTOS_TREINAVEIS,
+  CUSTO_ENERGIA_TREINO,
+  ENERGIA_MINIMA_TREINO,
+  temTreino,
+  treinosHoje,
+  TREINOS_MAX_DIA,
+} from '../../lib/treino';
 import { refPreco } from '../../lib/mercado';
 import { nomeRaca, winBonusDaRaca } from '../../lib/racas';
 import { fotoRaca } from '../../lib/fotos-racas';
@@ -416,7 +426,7 @@ export default function HarasPage() {
                 />
               ) : null}
               <h3>
-                {h.nome}{' '}
+                {h.nome} <SeloClasse cavalo={h} />{' '}
                 {h.idade_meses < 12 && <span className="badge">Potro</span>}{' '}
                 {h.wins >= 3 && <span className="badge vip">Cavalo de Ouro</span>}
               </h3>
@@ -518,6 +528,61 @@ export default function HarasPage() {
                   )}
                 </div>
               )}
+              {temTreino(h) &&
+                (() => {
+                  const feitos = treinosHoje(h);
+                  const semEnergia = energia < ENERGIA_MINIMA_TREINO;
+                  const noLimite = feitos >= TREINOS_MAX_DIA;
+                  return (
+                    <div style={{ margin: '0.2rem 0 0.7rem' }}>
+                      <p className="small" style={{ margin: '0 0 4px' }}>
+                        🏋️ <b>Treinar</b>{' '}
+                        <span className="muted">
+                          · treinos hoje: {feitos}/{TREINOS_MAX_DIA} · cada
+                          treino +1 no atributo e ⚡{CUSTO_ENERGIA_TREINO}
+                        </span>
+                      </p>
+                      <p style={{ margin: 0 }}>
+                        {ATRIBUTOS_TREINAVEIS.map((a) => (
+                          <button
+                            key={a.id}
+                            className="btn secondary"
+                            style={{ marginRight: 6, marginBottom: 6 }}
+                            disabled={
+                              ocupado ||
+                              semEnergia ||
+                              noLimite ||
+                              h[a.id] >= ATRIBUTO_MAXIMO
+                            }
+                            onClick={() =>
+                              acao(
+                                () =>
+                                  getSupabase().rpc('treinar_cavalo', {
+                                    p_horse_id: h.id,
+                                    p_atributo: a.id,
+                                  }),
+                                `🏋️ ${h.nome} treinou ${a.rotulo}: ${h[a.id]} → ${h[a.id] + 1}!`,
+                              )
+                            }
+                          >
+                            {a.rotulo} +1 · ⚡{CUSTO_ENERGIA_TREINO}
+                          </button>
+                        ))}
+                      </p>
+                      {noLimite ? (
+                        <p className="small muted" style={{ margin: 0 }}>
+                          Limite de treinos de hoje atingido — volte amanhã!
+                        </p>
+                      ) : semEnergia ? (
+                        <p className="small muted" style={{ margin: 0 }}>
+                          Energia baixa para treinar (mín.{' '}
+                          {ENERGIA_MINIMA_TREINO}) — descanse ou use
+                          ração/suplemento.
+                        </p>
+                      ) : null}
+                    </div>
+                  );
+                })()}
               {anunciados.has(h.id) ? (
                 <p className="small muted">Anunciado no Mercado</p>
               ) : (
@@ -577,7 +642,9 @@ export default function HarasPage() {
       <div className="grid">
         {catalogo.map((c) => (
           <div className="card" key={c.id}>
-            <h3>{c.nome}</h3>
+            <h3>
+              {c.nome} <SeloClasse cavalo={c} />
+            </h3>
             <p className="small muted">
               {nomeRaca(c.breed)} — {c.pelagem} — Pai: {c.sire_name} · Mãe: {c.dam_name}
             </p>
@@ -639,7 +706,10 @@ export default function HarasPage() {
               : null;
             return (
             <div className="card" key={l.id}>
-              <h3>{l.cavalo?.nome || 'Cavalo'}</h3>
+              <h3>
+                {l.cavalo?.nome || 'Cavalo'}{' '}
+                {l.cavalo && <SeloClasse cavalo={l.cavalo} />}
+              </h3>
               <p className="small muted">
                 {l.cavalo ? `${nomeRaca(l.cavalo.breed)} — ${l.cavalo.pelagem} — ${l.cavalo.wins} vitórias` : ''}
               </p>

@@ -35,6 +35,8 @@ export interface Horse {
   valor_mercado_g: number; // valor dentro do jogo, em G$
   energia?: number; // energia guardada 0..100 (ver lib/energia.ts)
   energia_em?: string; // ISO de quando a energia foi gravada
+  treinos_dia?: string | null; // AAAA-MM-DD do último dia de treino (Fase 2)
+  treinos_count?: number; // treinos feitos em treinos_dia (máx. 3/dia)
   origem: string | null;
   created_at: string;
 }

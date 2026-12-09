@@ -7,6 +7,7 @@ import { formatG } from '../../lib/catalogo';
 import { nomeRaca } from '../../lib/racas';
 import { fotoRaca } from '../../lib/fotos-racas';
 import { refPreco } from '../../lib/mercado';
+import SeloClasse from '../../components/SeloClasse';
 import type { Horse, MarketListing } from '../../lib/types';
 
 interface ListingComCavalo extends MarketListing {
@@ -124,7 +125,10 @@ export default function MercadoPage() {
                     loading="lazy"
                   />
                 ) : null}
-                <h3>{l.cavalo?.nome || 'Cavalo'}</h3>
+                <h3>
+                  {l.cavalo?.nome || 'Cavalo'}{' '}
+                  {l.cavalo && <SeloClasse cavalo={l.cavalo} />}
+                </h3>
                 <p className="small muted">
                   {l.cavalo
                     ? `${nomeRaca(l.cavalo.breed)} — ${l.cavalo.pelagem} — ${l.cavalo.wins} vitórias`

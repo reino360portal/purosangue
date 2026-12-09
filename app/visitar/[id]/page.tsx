@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { getSupabase, isSupabaseConfigured } from '../../../lib/supabase';
 import { formatG } from '../../../lib/catalogo';
 import { energiaEfetiva } from '../../../lib/energia';
+import SeloClasse from '../../../components/SeloClasse';
 import { nomeRaca } from '../../../lib/racas';
 import { fotoRaca } from '../../../lib/fotos-racas';
 import type { Horse } from '../../../lib/types';
@@ -146,7 +147,7 @@ export default function VisitarHarasPage({
                 />
               ) : null}
               <h3>
-                {h.nome}{' '}
+                {h.nome} <SeloClasse cavalo={h} />{' '}
                 {h.idade_meses < 12 && <span className="badge">Potro</span>}{' '}
                 {h.wins >= 3 && (
                   <span className="badge vip">Cavalo de Ouro</span>

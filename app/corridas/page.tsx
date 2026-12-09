@@ -5,6 +5,13 @@ import Link from 'next/link';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
 import { formatG } from '../../lib/catalogo';
 import { energiaEfetiva, ENERGIA_MINIMA_CORRIDA } from '../../lib/energia';
+import {
+  classeCavalo,
+  DISTANCIAS,
+  INFO_CLASSE,
+  PREMIOS_POR_CLASSE,
+} from '../../lib/classes';
+import SeloClasse from '../../components/SeloClasse';
 import { nomeRaca } from '../../lib/racas';
 import type { Horse, Profile } from '../../lib/types';
 
@@ -21,6 +28,8 @@ interface ResultadoCorrida {
   ganho_valor_g: number;
   wins: number;
   valor_mercado_g: number;
+  classe?: string;
+  distancia?: number;
   rivais: Rival[];
 }
 
@@ -105,6 +114,7 @@ export default function CorridasPage() {
   const [erro, setErro] = useState('');
 
   const [correndo, setCorrendo] = useState(false);
+  const [distancia, setDistancia] = useState(1400);
   const [faixas, setFaixas] = useState<Faixa[]>([]);
   const [largou, setLargou] = useState(false);
   const [resultado, setResultado] = useState<ResultadoCorrida | null>(null);
@@ -256,6 +266,7 @@ export default function CorridasPage() {
     const supabase = getSupabase();
     const { data, error } = await supabase.rpc('correr_corrida', {
       p_horse_id: cavalo.id,
+      p_distancia: distancia,
     });
     if (error || !data) {
       setCorrendo(false);
@@ -440,14 +451,42 @@ export default function CorridasPage() {
       ) : (
         <section>
           <h2>Meus cavalos na pista</h2>
+          <div style={{ marginBottom: '1rem' }}>
+            <p
+              className="small"
+              style={{ margin: '0 0 6px', fontWeight: 700 }}
+            >
+              Distância da prova:
+            </p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {DISTANCIAS.map((d) => (
+                <button
+                  key={d.metros}
+                  className={distancia === d.metros ? 'btn' : 'btn secondary'}
+                  onClick={() => setDistancia(d.metros)}
+                  disabled={correndo}
+                >
+                  {d.rotulo} · {d.apelido}
+                </button>
+              ))}
+            </div>
+            <p className="small muted" style={{ margin: '6px 0 0' }}>
+              Tiro curto premia o <strong>arranque</strong>; fundo premia a{' '}
+              <strong>resistência</strong>. Cada cavalo corre na prova da{' '}
+              <strong>própria classe</strong> — e classe alta paga prêmio
+              maior!
+            </p>
+          </div>
           <div className="grid">
             {horses.map((h) => {
               const energia = energiaEfetiva(h);
               const apto = energia >= ENERGIA_MINIMA_CORRIDA;
+              const classe = classeCavalo(h);
+              const premios = PREMIOS_POR_CLASSE[classe];
               return (
               <article className="card" key={h.id}>
                 <h3>
-                  {h.nome}{' '}
+                  {h.nome} <SeloClasse cavalo={h} />{' '}
                   {h.wins >= 3 && ranking[0]?.horse_nome === h.nome
                     ? '👑'
                     : ''}
@@ -455,6 +494,11 @@ export default function CorridasPage() {
                 <p className="muted">
                   {nomeRaca(h.breed)} • {h.pelagem} • 🏆 {h.wins} vitória(s) •
                   Valor: {formatG(h.valor_mercado_g)}
+                </p>
+                <p className="small muted">
+                  Prova da {INFO_CLASSE[classe].rotulo} · Prêmios: 🥇{' '}
+                  {formatG(premios[0])} · 🥈 {formatG(premios[1])} · 🥉{' '}
+                  {formatG(premios[2])}
                 </p>
                 <p className="small muted">
                   Velocidade {h.velocidade} • Resistência {h.resistencia} •
@@ -532,6 +576,12 @@ export default function CorridasPage() {
                   : '🏁'}{' '}
                 {cavaloCorrida.nome} chegou em {resultado.posicao}º lugar!
               </strong>
+              {resultado.classe && resultado.distancia && (
+                <div className="small" style={{ marginTop: 4 }}>
+                  Prova da Classe {resultado.classe} ·{' '}
+                  {resultado.distancia.toLocaleString('pt-BR')} m
+                </div>
+              )}
               {resultado.premio_g > 0 && (
                 <span> Prêmio: +{formatG(resultado.premio_g)}.</span>
               )}

@@ -10,6 +10,8 @@ import type { Horse, Profile } from '../../lib/types';
 interface Rival {
   nome: string;
   score: number;
+  haras?: string;
+  real?: boolean;
 }
 
 interface ResultadoCorrida {
@@ -25,6 +27,8 @@ interface Faixa {
   nome: string;
   meu: boolean;
   posicao: number;
+  haras?: string;
+  real?: boolean;
 }
 
 interface RankingItem {
@@ -46,6 +50,50 @@ interface HistoricoItem {
 
 const MEDALHAS = ['🥇', '🥈', '🥉'];
 
+interface GPResultadoItem {
+  posicao: number;
+  horse_nome: string;
+  haras_nome: string;
+  premio_g: number;
+}
+
+// Domingo do próximo Grande Prêmio (19h, America/Campo_Grande) em AAAA-MM-DD
+function proximoDomingoGP(): string {
+  const tz = 'America/Campo_Grande';
+  const agora = new Date();
+  const dataLocal = new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(agora);
+  const diaSemana = new Intl.DateTimeFormat('en-US', {
+    timeZone: tz,
+    weekday: 'short',
+  }).format(agora);
+  const hora = Number(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: tz,
+      hour: '2-digit',
+      hourCycle: 'h23',
+    }).format(agora),
+  );
+  const dowMap: Record<string, number> = {
+    Sun: 0,
+    Mon: 1,
+    Tue: 2,
+    Wed: 3,
+    Thu: 4,
+    Fri: 5,
+    Sat: 6,
+  };
+  const dow = dowMap[diaSemana] ?? 0;
+  let add = (7 - dow) % 7;
+  if (dow === 0 && hora >= 19) add = 7;
+  const [y, m, d] = dataLocal.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + add)).toISOString().slice(0, 10);
+}
+
 export default function CorridasPage() {
   const [carregando, setCarregando] = useState(true);
   const [logado, setLogado] = useState(false);
@@ -62,6 +110,15 @@ export default function CorridasPage() {
   const [cavaloCorrida, setCavaloCorrida] = useState<Horse | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const [gpDomingo, setGpDomingo] = useState('');
+  const [gpInscritos, setGpInscritos] = useState(0);
+  const [gpMeuCavalo, setGpMeuCavalo] = useState<string | null>(null);
+  const [gpUltimo, setGpUltimo] = useState<GPResultadoItem[]>([]);
+  const [gpUltimoDomingo, setGpUltimoDomingo] = useState('');
+  const [gpSel, setGpSel] = useState('');
+  const [gpMsg, setGpMsg] = useState('');
+  const [gpErro, setGpErro] = useState('');
+
   const carregar = useCallback(async () => {
     if (!isSupabaseConfigured()) {
       setCarregando(false);
@@ -71,6 +128,7 @@ export default function CorridasPage() {
     const { data: sess } = await supabase.auth.getSession();
     const { data: rank } = await supabase.rpc('ranking_temporada');
     if (rank) setRanking(rank as RankingItem[]);
+    await carregarGP(supabase, sess.session?.user.id ?? null);
     if (!sess.session) {
       setLogado(false);
       setCarregando(false);
@@ -105,6 +163,89 @@ export default function CorridasPage() {
     };
   }, [carregar]);
 
+  async function carregarGP(
+    supabase: ReturnType<typeof getSupabase>,
+    uid: string | null,
+  ) {
+    // Se o domingo das 19h já passou, a corrida roda aqui (idempotente)
+    await supabase.rpc('executar_gp_se_devido');
+    const dom = proximoDomingoGP();
+    setGpDomingo(dom);
+    const { count } = await supabase
+      .from('gp_inscricoes')
+      .select('id', { count: 'exact', head: true })
+      .eq('domingo', dom);
+    setGpInscritos(count ?? 0);
+    if (uid) {
+      const { data: minha } = await supabase
+        .from('gp_inscricoes')
+        .select('horse_id')
+        .eq('domingo', dom)
+        .eq('profile_id', uid)
+        .limit(1);
+      setGpMeuCavalo(minha && minha.length ? (minha[0].horse_id as string) : null);
+    }
+    const { data: ult } = await supabase
+      .from('gp_corridas')
+      .select('domingo')
+      .order('domingo', { ascending: false })
+      .limit(1);
+    if (ult && ult.length) {
+      const d = ult[0].domingo as string;
+      setGpUltimoDomingo(d);
+      const { data: res } = await supabase
+        .from('gp_resultados')
+        .select('*')
+        .eq('domingo', d)
+        .order('posicao')
+        .limit(5);
+      if (res && res.length) {
+        const ids = res.map((r) => r.horse_id as string);
+        const { data: hs } = await supabase
+          .from('horses')
+          .select('id, nome, owner_id')
+          .in('id', ids);
+        const donos = [...new Set((hs ?? []).map((h) => h.owner_id as string))];
+        const { data: ps } = await supabase
+          .from('profiles')
+          .select('id, haras_nome')
+          .in('id', donos);
+        const nomeCavalo = new Map((hs ?? []).map((h) => [h.id as string, h.nome as string]));
+        const donoDoCavalo = new Map(
+          (hs ?? []).map((h) => [h.id as string, h.owner_id as string]),
+        );
+        const nomeHaras = new Map(
+          (ps ?? []).map((p) => [p.id as string, p.haras_nome as string]),
+        );
+        setGpUltimo(
+          res.map((r) => ({
+            posicao: r.posicao as number,
+            horse_nome: nomeCavalo.get(r.horse_id as string) ?? 'Cavalo',
+            haras_nome:
+              nomeHaras.get(donoDoCavalo.get(r.horse_id as string) ?? '') ?? '',
+            premio_g: r.premio_g as number,
+          })),
+        );
+      }
+    }
+  }
+
+  async function inscreverGP() {
+    setGpErro('');
+    setGpMsg('');
+    const cavaloId = gpSel || horses[0]?.id;
+    if (!cavaloId) return;
+    const { error } = await getSupabase().rpc('inscrever_gp', {
+      p_horse_id: cavaloId,
+    });
+    if (error) {
+      setGpErro(error.message.replace(/^.*?:\s*/, '') || 'Falha na inscrição.');
+      return;
+    }
+    setGpMsg('✅ Inscrição confirmada! Boa sorte no domingo, às 19h.');
+    carregar();
+  }
+
   async function correr(cavalo: Horse) {
     setErro('');
     setResultado(null);
@@ -130,6 +271,8 @@ export default function CorridasPage() {
       nome: r.nome,
       meu: false,
       posicao: restantes[i],
+      haras: r.haras,
+      real: r.real,
     }));
     lista.push({ nome: cavalo.nome, meu: true, posicao: res.posicao });
     // Ordem das raias embaralhada (posição na tela não entrega o resultado)
@@ -162,7 +305,11 @@ export default function CorridasPage() {
           Ponha seus cavalos na pista: pódio paga prêmio em G$, e o vencedor
           fica mais valioso no mercado. Quem somar mais vitórias leva o
           título de <strong>Cavalo de Ouro</strong> da temporada. As corridas
-          não são aposta em dinheiro — prêmios e valorização são em G$.
+          não são aposta em dinheiro — prêmios e valorização são em G$.{' '}
+          <strong>
+            Seus adversários são cavalos de outros jogadores reais
+          </strong>{' '}
+          — vença o plantel dos outros haras e faça o seu nome na arena!
         </p>
         {profile && (
           <p>
@@ -173,6 +320,97 @@ export default function CorridasPage() {
       </div>
 
       {erro && <p className="error">{erro}</p>}
+
+      <section
+        className="card destaque"
+        style={{ margin: '0 0 1.5rem', padding: '1rem 1.2rem' }}
+      >
+        <h2 style={{ marginTop: 0 }}>🏆 Grande Prêmio de Domingo — 19h</h2>
+        <p>
+          O evento oficial da semana: inscreva <strong>1 cavalo</strong> e
+          dispute com os melhores haras da plataforma. Prêmios: 🥇{' '}
+          {formatG(5000)} · 🥈 {formatG(2000)} · 🥉 {formatG(1000)}. A corrida
+          roda sozinha no domingo, às 19h — e o resultado aparece aqui.
+        </p>
+        <p className="muted">
+          Próxima corrida:{' '}
+          <strong>
+            {gpDomingo
+              ? new Date(gpDomingo + 'T12:00:00').toLocaleDateString('pt-BR', {
+                  weekday: 'long',
+                  day: '2-digit',
+                  month: 'long',
+                })
+              : '...'}
+          </strong>{' '}
+          · {gpInscritos} cavalo(s) inscrito(s)
+        </p>
+        {gpMsg && <p className="ok">{gpMsg}</p>}
+        {gpErro && <p className="error">{gpErro}</p>}
+        {logado ? (
+          gpMeuCavalo ? (
+            <p>
+              ✅{' '}
+              <strong>
+                {horses.find((h) => h.id === gpMeuCavalo)?.nome ?? 'Seu cavalo'}
+              </strong>{' '}
+              já está inscrito neste Grande Prêmio. Boa sorte!
+            </p>
+          ) : horses.length > 0 ? (
+            <p>
+              <select
+                value={gpSel}
+                onChange={(e) => setGpSel(e.target.value)}
+                style={{
+                  padding: '0.6rem 0.7rem',
+                  background: 'var(--bg-2)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 8,
+                  color: 'var(--text)',
+                  fontSize: '1rem',
+                  maxWidth: '100%',
+                }}
+              >
+                {horses.map((h) => (
+                  <option key={h.id} value={h.id}>
+                    {h.nome}
+                  </option>
+                ))}
+              </select>{' '}
+              <button className="btn" onClick={inscreverGP}>
+                🏆 Inscrever no Grande Prêmio
+              </button>
+            </p>
+          ) : (
+            <p className="muted">Você precisa de um cavalo para participar.</p>
+          )
+        ) : (
+          <p>
+            <Link className="btn" href="/cadastro">
+              Criar conta para participar
+            </Link>
+          </p>
+        )}
+        {gpUltimo.length > 0 && (
+          <>
+            <h3>
+              Resultado do último Grande Prêmio (
+              {new Date(gpUltimoDomingo + 'T12:00:00').toLocaleDateString(
+                'pt-BR',
+              )}
+              )
+            </h3>
+            <ol style={{ marginTop: '0.4rem' }}>
+              {gpUltimo.map((r) => (
+                <li key={r.posicao}>
+                  <strong>{r.horse_nome}</strong> — {r.haras_nome}
+                  {r.premio_g > 0 ? ` · +${formatG(r.premio_g)}` : ''}
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+      </section>
 
       {!logado ? (
         <div className="notice">
@@ -232,14 +470,15 @@ export default function CorridasPage() {
         <section style={{ marginTop: '2rem' }}>
           <h2>🏁 Corrida — {cavaloCorrida.nome} em pista!</h2>
           <div>
-            {faixas.map((f) => (
-              <div key={f.nome} style={{ marginBottom: 10 }}>
+            {faixas.map((f, i) => (
+              <div key={`${f.nome}-${i}`} style={{ marginBottom: 10 }}>
                 <div
                   className="small"
                   style={{ fontWeight: f.meu ? 800 : 400 }}
                 >
                   {f.meu ? '⭐ ' : ''}
                   {f.nome}
+                  {!f.meu && f.real && f.haras ? ` · ${f.haras}` : ''}
                   {largou && !correndo ? ` — ${f.posicao}º` : ''}
                 </div>
                 <div

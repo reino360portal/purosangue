@@ -109,8 +109,8 @@ export default function CapaViva() {
       <div className="capa-viva-pista" aria-hidden="true">
         <video
           className="capa-viva-video"
-          src="/galope.mp4"
-          poster="/galope-poster.jpg"
+          src="/galope-v2.mp4"
+          poster="/galope-v2-poster.jpg"
           autoPlay
           muted
           loop

@@ -117,6 +117,10 @@ export default function CenaFazendinha({
   const agora = new Date();
   return (
     <div>
+      <p className="cena-dica">
+        👇 Escolha o seu jeito de ver a fazendinha: 🧩{' '}
+        <strong>Maquete</strong> ou 🎨 <strong>Desenho</strong>!
+      </p>
       <div
         className="cena-toggle"
         role="group"

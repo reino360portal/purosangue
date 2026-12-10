@@ -108,14 +108,87 @@ export default function CenaFazendinha({
               muted
               loop
               playsInline
-              aria-label="A fazenda viva do haras: patos nadando, cavalos e galinhas se mexendo"
+              aria-label="A maquete viva do haras: patinhos nadando, cavalinhos e galinhas se mexendo"
             />
 
+            {/* CANTEIROS FUNCIONAIS sobre a horta da maquete:
+                terra vazia → brotinhos → a cultura CRESCENDO
+                (miniaturas no mesmo estilo da maquete, com as
+                bordas dissolvidas pra integrar na cena). */}
+            <div className="maquete-canteiros">
+              {Array.from({ length: CANTEIROS_TOTAL }, (_, i) => i + 1).map(
+                (n) => {
+                  const plantio = plantios.find((p) => p.canteiro === n);
+                  if (!plantio) {
+                    return (
+                      <div className="maquete-canteiro" key={n}>
+                        <span className="maquete-patch">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src="/maquete/vazio.jpg" alt="" />
+                        </span>
+                        <span className="foto-fazenda-mais">＋</span>
+                      </div>
+                    );
+                  }
+                  const cultura = culturaPorSlug(plantio.cultura);
+                  const prog = progressoPlantio(plantio, agora);
+                  const jovem = prog.fracao < 0.35;
+                  const conteudo = (
+                    <>
+                      <span className="maquete-patch">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={
+                            jovem
+                              ? '/maquete/broto.jpg'
+                              : `/maquete/${plantio.cultura}.jpg`
+                          }
+                          alt={cultura?.nome ?? plantio.cultura}
+                          style={{
+                            transform: `scale(${0.62 + 0.48 * prog.fracao})`,
+                            filter: `saturate(${0.72 + 0.45 * prog.fracao}) brightness(${0.9 + 0.16 * prog.fracao})`,
+                          }}
+                        />
+                      </span>
+                      {prog.pronto && (
+                        <span className="foto-fazenda-selo-pronto">
+                          ✓ PRONTO
+                        </span>
+                      )}
+                    </>
+                  );
+                  if (onColher) {
+                    return (
+                      <button
+                        type="button"
+                        key={n}
+                        className="maquete-canteiro clicavel"
+                        onClick={
+                          prog.pronto ? () => onColher(plantio) : undefined
+                        }
+                        title={
+                          prog.pronto
+                            ? 'Toque para colher!'
+                            : (cultura?.nome ?? plantio.cultura)
+                        }
+                      >
+                        {conteudo}
+                      </button>
+                    );
+                  }
+                  return (
+                    <div className="maquete-canteiro" key={n}>
+                      {conteudo}
+                    </div>
+                  );
+                },
+              )}
             </div>
+          </div>
           <p className="foto-fazenda-legenda">
             {onColher
-              ? '📸 A fazenda do haras — toque num canteiro pronto para colher'
-              : '📸 A fazenda do haras'}
+              ? '🧩 A maquete do haras — toque num canteiro pronto para colher'
+              : '🧩 A maquete do haras'}
           </p>
         </>
       )}

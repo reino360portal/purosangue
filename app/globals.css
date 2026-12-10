@@ -1097,3 +1097,51 @@ button.foto-fazenda-canteiro:focus-visible {
   53% { transform: translateX(72px) scaleX(1); }
   100% { transform: translateX(0) scaleX(1); }
 }
+
+/* Canteiros funcionais sobre a horta da MAQUETE (região dos
+   canteiros pintados na cena, embaixo à esquerda/centro). */
+.maquete-canteiros {
+  position: absolute;
+  left: 13%;
+  top: 46%;
+  width: 54%;
+  height: 52%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 3%;
+}
+.maquete-canteiro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  border-radius: 14px;
+}
+.maquete-canteiro.clicavel { cursor: pointer; }
+.maquete-canteiro.clicavel:hover .maquete-patch,
+.maquete-canteiro.clicavel:focus-visible .maquete-patch {
+  outline: 2px solid rgba(247, 197, 74, 0.9);
+  outline-offset: -2px;
+}
+/* O patch da plantação com as BORDAS DISSOLVIDAS (máscara radial)
+   pra miniatura se fundir na cena — sem cara de adesivo. */
+.maquete-patch {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 88%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 88%);
+}
+.maquete-patch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.2s ease, filter 1.2s ease;
+}

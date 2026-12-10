@@ -864,11 +864,39 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   }
 }
 
-/* Foto oficial da fazendinha (quadro no topo da página). */
-.fazendinha-foto {
-  margin: 0 0 14px;
+/* ===== Cena da Fazendinha: alternância Foto × Desenho ===== */
+.cena-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 999px;
 }
-.fazendinha-foto img {
+.cena-toggle button {
+  flex: 1;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #d8c690;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cena-toggle button.ativo {
+  background: linear-gradient(180deg, #f7c54a, #d99a16);
+  color: #4a2f05;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Cena FOTO: a foto realista com canteiros e peixes sobrepostos. */
+.foto-fazenda {
+  position: relative;
+}
+.foto-fazenda > img {
   width: 100%;
   height: auto;
   display: block;
@@ -876,9 +904,107 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   border: 3px solid #c9a227;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
-.fazendinha-foto figcaption {
-  margin-top: 6px;
+.foto-fazenda-canteiros {
+  position: absolute;
+  left: 2%;
+  top: 43%;
+  width: 56%;
+  height: 54%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2%;
+}
+.foto-fazenda-canteiro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  border-radius: 10px;
+}
+.foto-fazenda-canteiro.vazio {
+  border: 1.5px dashed rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  opacity: 0.45;
+}
+button.foto-fazenda-canteiro.clicavel {
+  cursor: pointer;
+}
+button.foto-fazenda-canteiro:hover,
+button.foto-fazenda-canteiro:focus-visible {
+  outline: 2px solid rgba(247, 197, 74, 0.95);
+  outline-offset: -2px;
+}
+.foto-fazenda-emoji {
+  line-height: 1;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+.foto-fazenda-selo-pronto {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: linear-gradient(180deg, #f7c54a, #d99a16);
+  color: #4a2f05;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  animation: vista-selo-pulso 1.4s ease-in-out infinite;
+}
+.foto-fazenda-lago {
+  position: absolute;
+  left: 62%;
+  top: 46%;
+  width: 37%;
+  height: 36%;
+}
+.foto-fazenda-peixe {
+  position: absolute;
+  line-height: 1;
+  animation-name: vista-nado;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 2px 2px rgba(0, 40, 80, 0.35));
+  will-change: transform;
+}
+.foto-fazenda-peixe.alevino {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.foto-fazenda-peixe.juvenil {
+  font-size: 1.2rem;
+}
+.foto-fazenda-peixe.adulto {
+  font-size: 1.7rem;
+}
+.foto-fazenda-badge {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  background: rgba(6, 40, 66, 0.75);
+  color: #eaf6ff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.foto-fazenda-legenda {
+  margin: 6px 0 14px;
   text-align: center;
   font-size: 0.82rem;
   color: #d8c690;
+}
+@media (prefers-reduced-motion: reduce) {
+  .foto-fazenda-peixe,
+  .foto-fazenda-selo-pronto {
+    animation: none !important;
+  }
 }

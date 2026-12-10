@@ -25,7 +25,7 @@ import {
   type Plantio,
 } from '../../lib/fazendinha';
 import type { Horse, Profile } from '../../lib/types';
-import VistaFazendinha from '../../components/VistaFazendinha';
+import CenaFazendinha from '../../components/CenaFazendinha';
 
 // Barra de progresso no mesmo padrão visual do Programa de Divulgadores.
 function BarraProgresso({ fracao }: { fracao: number }) {
@@ -259,12 +259,7 @@ export default function FazendinhaPage() {
         </p>
       )}
 
-      <figure className="fazendinha-foto">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/fazendinha-foto.jpg" alt="A fazenda do haras: casa sede, horta, lago e estábulo" />
-        <figcaption>📸 A fazenda do haras — casa, horta, lago e estábulo</figcaption>
-      </figure>
-      <VistaFazendinha plantios={plantios} lotes={lotes} onColher={colherDaVista} />
+      <CenaFazendinha plantios={plantios} lotes={lotes} onColher={colherDaVista} />
 
       <h2>🌱 Minha Plantação</h2>
       <div className="grid">

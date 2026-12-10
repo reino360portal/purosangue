@@ -6,7 +6,7 @@ import { getSupabase, isSupabaseConfigured } from '../../../lib/supabase';
 import { formatG } from '../../../lib/catalogo';
 import { energiaEfetiva } from '../../../lib/energia';
 import SeloClasse from '../../../components/SeloClasse';
-import VistaFazendinha from '../../../components/VistaFazendinha';
+import CenaFazendinha from '../../../components/CenaFazendinha';
 import { nomeRaca } from '../../../lib/racas';
 import { fotoRaca } from '../../../lib/fotos-racas';
 import {
@@ -266,14 +266,7 @@ export default function VisitarHarasPage({
         <>
           <h2>🌱 Fazendinha</h2>
           {(plantiosVisita.length > 0 || lotesVisita.length > 0) && (
-            <>
-              <figure className="fazendinha-foto">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/fazendinha-foto.jpg" alt="A fazenda deste haras: casa sede, horta, lago e estábulo" />
-                <figcaption>📸 A fazenda do haras</figcaption>
-              </figure>
-              <VistaFazendinha plantios={plantiosVisita} lotes={lotesVisita} />
-            </>
+            <CenaFazendinha plantios={plantiosVisita} lotes={lotesVisita} />
           )}
           {plantiosVisita.length === 0 && lotesVisita.length === 0 ? (
             <p className="muted">

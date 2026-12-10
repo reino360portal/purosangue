@@ -61,20 +61,38 @@ export default function VistaFazendinha({
   const agora = new Date();
 
   // Peixinhos da cena: no máximo 8 nadando. A distribuição é em
-  // RODÍZIO pelos lotes (1 de cada por volta) — assim TODA espécie
-  // presente aparece no tanque, mesmo que um lote seja gigante
-  // (ex.: 97 tilápias não escondem o tambaqui e o pirarucu!).
+  // RODÍZIO por ESPÉCIE (não por lote!): quem compra tilápia em
+  // 20 lotinhos de 5 não pode esconder o tambaqui e o pirarucu —
+  // TODA espécie presente aparece no tanque.
   const totalPeixes = lotes.reduce((s, l) => s + l.quantidade, 0);
   const peixes: PeixeCena[] = [];
-  const filas = lotes.map((lote) => ({ lote, restantes: lote.quantidade }));
+  const filasPorEspecie = new Map<
+    string,
+    { lote: LoteVista; restantes: number }[]
+  >();
+  for (const lote of lotes) {
+    const arr = filasPorEspecie.get(lote.especie) ?? [];
+    arr.push({ lote, restantes: lote.quantidade });
+    filasPorEspecie.set(lote.especie, arr);
+  }
+  const filas = [...filasPorEspecie.values()].map((arr) => ({
+    atual: arr[0],
+    resto: arr.slice(1),
+  }));
   while (peixes.length < 8) {
     let adicionou = false;
     for (const fila of filas) {
       if (peixes.length >= 8) break;
-      if (fila.restantes <= 0) continue;
-      fila.restantes--;
+      while (fila.atual && fila.atual.restantes <= 0) {
+        fila.atual = fila.resto.shift() as
+          | { lote: LoteVista; restantes: number }
+          | undefined;
+      }
+      if (!fila.atual) continue;
+      fila.atual.restantes--;
+      const filaUsada = fila.atual;
       adicionou = true;
-      const lote = fila.lote;
+      const lote = filaUsada.lote;
       const fase: FasePeixe = fasePeixe(lote, agora);
       const idx = peixes.length;
       // A CARA é da espécie (em toda fase); a fase muda só o tamanho.
@@ -143,6 +161,17 @@ export default function VistaFazendinha({
                   ? '🌿'
                   : (cultura?.emoji ?? '🌾');
             const clicavel = pronto && !!onColher;
+            // Compensação de perspectiva: na fileira de BAIXO, os
+            // canteiros dos cantos "vazam" pra fora — puxa o tufo
+            // 14px de volta pro centro do canteiro.
+            const linhaB = Math.floor((n - 1) / 3);
+            const colunaB = (n - 1) % 3;
+            const bbClasse =
+              linhaB === 1 && colunaB === 0
+                ? ' bb-dir'
+                : linhaB === 1 && colunaB === 2
+                  ? ' bb-esq'
+                  : '';
             return (
               <div
                 className={`vista-fazenda-canteiro${pronto ? ' pronto' : ''}${
@@ -159,7 +188,7 @@ export default function VistaFazendinha({
                     : undefined
                 }
               >
-                <div className="vista-fazenda-bb">
+                <div className={`vista-fazenda-bb${bbClasse}`}>
                   {pronto && (
                     <span className="vista-fazenda-selo-pronto">PRONTO!</span>
                   )}

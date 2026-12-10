@@ -526,6 +526,8 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   align-items: center;
   pointer-events: none;
 }
+.vista-fazenda-bb.bb-dir { transform: translateX(calc(-50% + 14px)) rotateX(-48deg); }
+.vista-fazenda-bb.bb-esq { transform: translateX(calc(-50% - 14px)) rotateX(-48deg); }
 .vista-fazenda-canteiro.pronto {
   animation: vista-pronto-pulso 1.4s ease-in-out infinite;
 }

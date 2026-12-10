@@ -17,7 +17,8 @@ export default function SeletorIdiomaCapa() {
       aria-label="Idioma / Language"
       style={{
         position: 'absolute',
-        left: '27%',
+        left: '50%',
+        transform: 'translateX(-50%)',
         top: '13.2%',
         zIndex: 5,
       }}

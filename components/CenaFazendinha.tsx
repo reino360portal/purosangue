@@ -219,7 +219,6 @@ export default function CenaFazendinha({
                           }
                           alt={cultura?.nome ?? plantio.cultura}
                           style={{
-                            transform: `scale(${0.62 + 0.48 * prog.fracao})`,
                             filter: `saturate(${0.72 + 0.45 * prog.fracao}) brightness(${0.92 + 0.14 * prog.fracao})`,
                           }}
                         />

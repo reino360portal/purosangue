@@ -1134,8 +1134,8 @@ button.foto-fazenda-canteiro:focus-visible {
   inset: 5% 6.5%;
   overflow: hidden;
   border-radius: 6px;
-  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 93%, transparent 100%);
-  mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 93%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 97%, transparent 100%);
+  mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 97%, transparent 100%);
 }
 .maquete-patch img {
   width: 100%;

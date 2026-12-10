@@ -1235,28 +1235,28 @@ button.foto-fazenda-canteiro:focus-visible {
 /* Seletor de idioma sobre a capa: bandeirinhas BR/US bem visiveis */
 .lang-capa {
   display: inline-flex;
-  gap: 4px;
-  padding: 5px;
+  gap: 2px;
+  padding: 3px;
   background: rgba(6, 26, 15, 0.88);
-  border: 2px solid #f7c54a;
+  border: 1.5px solid #f7c54a;
   border-radius: 999px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 .lang-capa button {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
   border: none;
   background: transparent;
   border-radius: 999px;
-  padding: 6px 13px;
-  font-size: 1.35rem;
+  padding: 3px 8px;
+  font-size: 0.8rem;
   line-height: 1;
   cursor: pointer;
   opacity: 0.75;
 }
 .lang-capa button span {
-  font-size: 0.85rem;
+  font-size: 0.55rem;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: 0.04em;

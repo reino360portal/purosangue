@@ -5,6 +5,7 @@ import {
   getProdutoReal,
 } from '../../../../lib/produtos-reais';
 import { getRaca } from '../../../../lib/racas';
+import { getSupabase } from '../../../../lib/supabase';
 import { getSupabaseServer } from '../../../../lib/supabase-server';
 
 export const dynamic = 'force-dynamic';
@@ -112,6 +113,21 @@ export async function POST(request: Request) {
   }
   if (!orderId) {
     return NextResponse.json({ received: true });
+  }
+
+  // Caminho principal (2026-12-10): RPC security definer com o token do
+  // webhook — entrega pacote_g/vip SEM depender da service role.
+  try {
+    const anon = getSupabase();
+    const { data: resultado } = await anon.rpc('entregar_pedido_webhook', {
+      p_order_id: orderId,
+      p_token: token,
+    });
+    if (resultado === 'entregue' || resultado === 'ja_entregue') {
+      return NextResponse.json({ received: true, delivered: orderId, via: 'rpc' });
+    }
+  } catch {
+    // Se a RPC nao existir/falhar, cai para o caminho legado abaixo.
   }
 
   const supabase = getSupabaseServer();

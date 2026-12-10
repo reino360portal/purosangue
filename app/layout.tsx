@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import Link from 'next/link';
 import './globals.css';
 import RegistrarSW from '../components/RegistrarSW';
+import Cabecalho from '../components/Cabecalho';
+import { LanguageProvider } from '../lib/i18n';
 
 export const metadata: Metadata = {
   title: 'Puro Sangue — Haras & Corridas de Cavalos',
@@ -32,34 +33,10 @@ export default function RootLayout({
     <html lang="pt-BR">
       <body>
         <RegistrarSW />
-        <header className="topo">
-          <div className="topo-inner">
-            <Link className="marca" href="/">
-              <span className="nome">
-                Puro <em>Sangue</em>
-              </span>
-              <span className="sub">Haras &amp; Corridas de Cavalos</span>
-            </Link>
-            <nav className="menu">
-              <Link href="/">Início</Link>
-              <Link href="/noticias">Notícias</Link>
-              <Link href="/corridas">Corridas</Link>
-              <Link href="/hall">Hall da Fama</Link>
-              <Link href="/mercado">Mercado</Link>
-              <Link href="/loja" className="menu-loja">🛒 Loja</Link>
-              <Link href="/produtos-reais">Produtos Reais</Link>
-              <Link href="/haras">Meu Haras</Link>
-              <Link href="/fazendinha">Fazendinha</Link>
-              <Link href="/divulgue">Divulgue e Ganhe</Link>
-              <Link href="/visitar">Visitar Haras</Link>
-              <Link href="/anuncios">Anuncie Aqui</Link>
-              <Link href="/entrar">Entrar</Link>
-              <Link href="/cadastro">Criar conta</Link>
-            </nav>
-          </div>
-        </header>
-        <main>{children}</main>
-        <footer className="rodape">
+        <LanguageProvider>
+          <Cabecalho />
+          <main>{children}</main>
+          <footer className="rodape">
           <div className="inner">
             <p>
               <strong>Puro Sangue — Haras &amp; Corridas de Cavalos.</strong>{' '}
@@ -72,7 +49,8 @@ export default function RootLayout({
               (licença CC BY 3.0).
             </p>
           </div>
-        </footer>
+          </footer>
+        </LanguageProvider>
       </body>
     </html>
   );

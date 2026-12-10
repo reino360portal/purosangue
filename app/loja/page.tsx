@@ -11,6 +11,7 @@ import {
   ROTULO_TIPO,
 } from '../../lib/produtos-reais';
 import { CAVALOS_LOJA_G, ITENS_G, formatBRL, formatG } from '../../lib/catalogo';
+import { useLang } from '../../lib/i18n';
 import { nomeRaca } from '../../lib/racas';
 import { fotoRaca } from '../../lib/fotos-racas';
 import type { CatalogHorse, Item } from '../../lib/types';
@@ -28,7 +29,33 @@ interface MinhaAssinatura {
   status: string;
 }
 
+// Rótulos das seções na versão em inglês (ROTULO_TIPO é o padrão PT).
+const ROTULO_EN: Record<string, string> = {
+  pacote_g: 'G$ Packs',
+  cavalo_elite: 'Elite Horses',
+  vip: 'VIP Subscription',
+  item_premium: 'Premium Items',
+};
+
+function nomeProduto(
+  p: { nome: string; nome_en?: string },
+  en: boolean,
+): string {
+  return en && p.nome_en ? p.nome_en : p.nome;
+}
+
+function descProduto(
+  p: { descricao: string; descricao_en?: string },
+  en: boolean,
+): string {
+  return en && p.descricao_en ? p.descricao_en : p.descricao;
+}
+
 export default function LojaPage() {
+  const { lang } = useLang();
+  const en = lang === 'en';
+  const rotulo = (tipo: keyof typeof ROTULO_TIPO) =>
+    en ? ROTULO_EN[tipo] : ROTULO_TIPO[tipo];
   const [asaasDisponivel, setAsaasDisponivel] = useState<boolean | null>(null);
   const [logado, setLogado] = useState(false);
   const [cpf, setCpf] = useState('');
@@ -83,7 +110,7 @@ export default function LojaPage() {
     const { data } = await getSupabase().auth.getSession();
     const token = data.session?.access_token;
     if (!token) {
-      setErro('Faça login para comprar na Loja oficial.');
+      setErro(en ? 'Log in to buy from the official Store.' : 'Faça login para comprar na Loja oficial.');
       return;
     }
     setComprando(produtoId);
@@ -100,14 +127,14 @@ export default function LojaPage() {
         }),
       });
       const dataRes = await res.json();
-      if (!res.ok) throw new Error(dataRes.error || 'Falha na compra.');
+      if (!res.ok) throw new Error(dataRes.error || (en ? 'Purchase failed.' : 'Falha na compra.'));
       setPix({
         produto: nomeProduto,
         copiaECola: dataRes.pix.copiaECola,
         qrCodeImagem: dataRes.pix.qrCodeImagem,
       });
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Falha na compra.');
+      setErro(err instanceof Error ? err.message : en ? 'Purchase failed.' : 'Falha na compra.');
     } finally {
       setComprando(null);
     }
@@ -120,7 +147,7 @@ export default function LojaPage() {
     const { data } = await getSupabase().auth.getSession();
     const token = data.session?.access_token;
     if (!token) {
-      setErro('Faça login para assinar.');
+      setErro(en ? 'Log in to subscribe.' : 'Faça login para assinar.');
       return;
     }
     setAssinando(planoId);
@@ -137,7 +164,7 @@ Authorization: 'Bearer ' + token,
         }),
       });
       const dataRes = await res.json();
-      if (!res.ok) throw new Error(dataRes.error || 'Falha na assinatura.');
+      if (!res.ok) throw new Error(dataRes.error || (en ? 'Subscription failed.' : 'Falha na assinatura.'));
       if (dataRes.pix) {
         setPix({
           produto: nomePlano,
@@ -148,7 +175,7 @@ Authorization: 'Bearer ' + token,
         setErro(dataRes.aviso);
       }
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Falha na assinatura.');
+      setErro(err instanceof Error ? err.message : en ? 'Subscription failed.' : 'Falha na assinatura.');
     } finally {
       setAssinando(null);
     }
@@ -170,10 +197,10 @@ Authorization: 'Bearer ' + token,
         body: JSON.stringify({ assinaturaId: minhaAssinatura.id }),
       });
       const dataRes = await res.json();
-      if (!res.ok) throw new Error(dataRes.error || 'Falha ao cancelar.');
+      if (!res.ok) throw new Error(dataRes.error || (en ? 'Cancellation failed.' : 'Falha ao cancelar.'));
       setMinhaAssinatura(null);
     } catch (err) {
-      setErro(err instanceof Error ? err.message : 'Falha ao cancelar.');
+      setErro(err instanceof Error ? err.message : en ? 'Cancellation failed.' : 'Falha ao cancelar.');
     } finally {
       setAssinando(null);
     }
@@ -183,21 +210,21 @@ Authorization: 'Bearer ' + token,
     if (asaasDisponivel === null) {
       return (
         <button className="btn" disabled>
-          Verificando...
+          {en ? 'Checking...' : 'Verificando...'}
         </button>
       );
     }
     if (!asaasDisponivel) {
       return (
         <button className="btn" disabled>
-          Em breve
+          {en ? 'Coming soon' : 'Em breve'}
         </button>
       );
     }
     if (!logado) {
       return (
         <Link className="btn" href="/entrar">
-          Entrar para comprar
+          {en ? 'Log in to buy' : 'Entrar para comprar'}
         </Link>
       );
     }
@@ -207,26 +234,34 @@ Authorization: 'Bearer ' + token,
         onClick={() => comprar(id, nome)}
         disabled={comprando === id}
       >
-        {comprando === id ? 'Gerando Pix...' : 'Comprar com Pix'}
+        {comprando === id
+          ? en
+            ? 'Generating Pix...'
+            : 'Gerando Pix...'
+          : en
+            ? 'Buy with Pix'
+            : 'Comprar com Pix'}
       </button>
     );
   }
 
   return (
     <>
-      <h1>Loja oficial</h1>
+      <h1>{en ? 'Official Store' : 'Loja oficial'}</h1>
       <p className="muted">
-        Produtos digitais do Puro Sangue pagos via Pix. O produto é entregue
-        automaticamente no seu haras assim que o pagamento é confirmado.
+        {en
+          ? 'Puro Sangue digital products paid via Pix. The product is delivered automatically to your stable as soon as the payment is confirmed.'
+          : 'Produtos digitais do Puro Sangue pagos via Pix. O produto é entregue automaticamente no seu haras assim que o pagamento é confirmado.'}
       </p>
       {asaasDisponivel === false && (
         <p className="notice">
-          As vendas com dinheiro real serão ativadas em breve. Enquanto
-          isso, a Loja em G$ (abaixo) já funciona dentro do jogo.
+          {en
+            ? 'Real-money sales will be enabled soon. In the meantime, the G$ Store (below) already works in the game.'
+            : 'As vendas com dinheiro real serão ativadas em breve. Enquanto isso, a Loja em G$ (abaixo) já funciona dentro do jogo.'}
         </p>
       )}
 
-      <h2>Dinheiro real (Pix)</h2>
+      <h2>{en ? 'Real money (Pix)' : 'Dinheiro real (Pix)'}</h2>
       <label
         style={{
           display: 'block', maxWidth: 360, margin: '0.8rem 0', padding: '0.8rem 0.9rem',
@@ -235,14 +270,18 @@ Authorization: 'Bearer ' + token,
           lineHeight: 1.35,
         }}
       >
-        ⚠️ Para gerar o Pix, coloque o CPF no campo abaixo!
+        {en
+          ? '⚠️ To generate the Pix, enter the CPF in the field below!'
+          : '⚠️ Para gerar o Pix, coloque o CPF no campo abaixo!'}
         <span style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#fff3d6', marginTop: 2 }}>
-          Pode ser CPF ou CNPJ — digite só os números!
+          {en
+            ? 'CPF or CNPJ — numbers only!'
+            : 'Pode ser CPF ou CNPJ — digite só os números!'}
         </span>
         <input
           value={cpf}
           onChange={(e) => setCpf(e.target.value)}
-          placeholder="Digite só os números"
+          placeholder={en ? 'Enter numbers only' : 'Digite só os números'}
           inputMode="numeric"
           style={{
             display: 'block', width: '100%', marginTop: '0.5rem', padding: '0.7rem 0.8rem',
@@ -255,10 +294,12 @@ Authorization: 'Bearer ' + token,
       {erro && <p className="error">{erro}</p>}
       {pix && (
         <div className="card destaque" style={{ maxWidth: 480, margin: '1rem 0' }}>
-          <h3>Pix gerado — {pix.produto}</h3>
+          <h3>
+            {en ? 'Pix generated' : 'Pix gerado'} — {pix.produto}
+          </h3>
           <img
             src={`data:image/png;base64,${pix.qrCodeImagem}`}
-            alt="QR Code Pix da compra"
+            alt={en ? 'Purchase Pix QR Code' : 'QR Code Pix da compra'}
             width={220}
             height={220}
           />
@@ -271,33 +312,42 @@ Authorization: 'Bearer ' + token,
                 setCopiado(true);
               }}
             >
-              {copiado ? 'Código copiado!' : 'Copiar código Pix'}
+              {copiado
+                ? en
+                  ? 'Code copied!'
+                  : 'Código copiado!'
+                : en
+                  ? 'Copy Pix code'
+                  : 'Copiar código Pix'}
             </button>
           </p>
           <p className="pix-codigo">{pix.copiaECola}</p>
           <p className="muted small">
-            Pague com o aplicativo do seu banco. A entrega acontece sozinha
-            alguns minutos após a confirmação.
+            {en
+              ? 'Pay with your bank app. Delivery happens automatically a few minutes after confirmation.'
+              : 'Pague com o aplicativo do seu banco. A entrega acontece sozinha alguns minutos após a confirmação.'}
           </p>
         </div>
       )}
 
-      <h3>{ROTULO_TIPO.pacote_g}</h3>
+      <h3>{rotulo('pacote_g')}</h3>
       <div className="grid">
         {PACOTES_G.map((p) => (
           <div className="card" key={p.id}>
-            <h3>{p.nome}</h3>
-            <p>{p.descricao}</p>
+            <h3>{nomeProduto(p, en)}</h3>
+            <p>{descProduto(p, en)}</p>
             <p>
               <span className="preco">{formatBRL(p.valor_brl)}</span>{' '}
-              <span className="muted">por {formatG(p.creditos_g)}</span>
+              <span className="muted">
+                {en ? 'for' : 'por'} {formatG(p.creditos_g)}
+              </span>
             </p>
-            {botaoCompra(p.id, p.nome)}
+            {botaoCompra(p.id, nomeProduto(p, en))}
           </div>
         ))}
       </div>
 
-      <h3>{ROTULO_TIPO.cavalo_elite}</h3>
+      <h3>{rotulo('cavalo_elite')}</h3>
       <div className="grid">
         {CAVALOS_ELITE.map((p) => (
           <div className="card destaque" key={p.id}>
@@ -310,9 +360,12 @@ Authorization: 'Bearer ' + token,
               />
             ) : null}
             <h3>
-              {p.cavalo.nome} <span className="badge vip">Edição limitada</span>
+              {p.cavalo.nome}{' '}
+              <span className="badge vip">
+                {en ? 'Limited edition' : 'Edição limitada'}
+              </span>
             </h3>
-            <p>{p.descricao}</p>
+            <p>{descProduto(p, en)}</p>
             <p className="small muted">
               {nomeRaca(p.cavalo.breed)} — {p.cavalo.pelagem} — Velocidade{' '}
               {p.cavalo.velocidade} · Resistência {p.cavalo.resistencia} ·
@@ -324,32 +377,55 @@ Authorization: 'Bearer ' + token,
         ))}
       </div>
 
-      <h3>{ROTULO_TIPO.vip} (mensal, renova no Pix)</h3>
+      <h3>
+        {rotulo('vip')}{' '}
+        {en ? '(monthly, renews via Pix)' : '(mensal, renova no Pix)'}
+      </h3>
       {minhaAssinatura ? (
         <div className="card destaque" style={{ maxWidth: 480, margin: '0.6rem 0' }}>
           <h3>
-            Sua assinatura:{' '}
-            {PLANOS_ASSINATURA.find((p) => p.id === minhaAssinatura.plano)?.nome ??
-              minhaAssinatura.plano}{' '}
+            {en ? 'Your subscription:' : 'Sua assinatura:'}{' '}
+            {(() => {
+              const plano = PLANOS_ASSINATURA.find(
+                (p) => p.id === minhaAssinatura.plano,
+              );
+              return plano ? nomeProduto(plano, en) : minhaAssinatura.plano;
+            })()}{' '}
             <span className="badge vip">
               {minhaAssinatura.status === 'ativa'
-                ? 'Ativa'
+                ? en
+                  ? 'Active'
+                  : 'Ativa'
                 : minhaAssinatura.status === 'inadimplente'
-                  ? 'Pagamento pendente'
-                  : 'Aguardando 1º pagamento'}
+                  ? en
+                    ? 'Payment pending'
+                    : 'Pagamento pendente'
+                  : en
+                    ? 'Awaiting first payment'
+                    : 'Aguardando 1º pagamento'}
             </span>
           </h3>
           <p className="muted">
             {minhaAssinatura.status === 'ativa'
-              ? 'Sua próxima mensalidade será gerada automaticamente no Pix. Cancele quando quiser — o VIP vale até o fim do período já pago.'
-              : 'Pague o Pix gerado na assinatura para ativar seus benefícios.'}
+              ? en
+                ? 'Your next monthly payment will be generated automatically via Pix. Cancel anytime — VIP stays valid until the end of the period already paid.'
+                : 'Sua próxima mensalidade será gerada automaticamente no Pix. Cancele quando quiser — o VIP vale até o fim do período já pago.'
+              : en
+                ? 'Pay the Pix generated for the subscription to activate your benefits.'
+                : 'Pague o Pix gerado na assinatura para ativar seus benefícios.'}
           </p>
           <button
             className="btn secondary"
             onClick={cancelarAssinatura}
             disabled={assinando === 'cancelar'}
           >
-            {assinando === 'cancelar' ? 'Cancelando...' : 'Cancelar assinatura'}
+            {assinando === 'cancelar'
+              ? en
+                ? 'Cancelling...'
+                : 'Cancelando...'
+              : en
+                ? 'Cancel subscription'
+                : 'Cancelar assinatura'}
           </button>
         </div>
       ) : (
@@ -357,25 +433,33 @@ Authorization: 'Bearer ' + token,
           {PLANOS_ASSINATURA.map((p) => (
             <div className="card" key={p.id}>
               <h3>
-                {p.nome}{' '}
-                <span className="badge vip">{p.nivel === 'ouro' ? '👑 Ouro' : 'VIP'}</span>
+                {nomeProduto(p, en)}{' '}
+                <span className="badge vip">
+                  {p.nivel === 'ouro' ? (en ? '👑 Gold' : '👑 Ouro') : 'VIP'}
+                </span>
               </h3>
-              <p>{p.descricao}</p>
+              <p>{descProduto(p, en)}</p>
               <p>
                 <span className="preco">{formatBRL(p.valor_brl)}</span>{' '}
-                <span className="muted">/mês</span>
+                <span className="muted">{en ? '/month' : '/mês'}</span>
               </p>
               {!logado ? (
                 <Link className="btn" href="/entrar">
-                  Entrar para assinar
+                  {en ? 'Log in to subscribe' : 'Entrar para assinar'}
                 </Link>
               ) : (
                 <button
                   className="btn"
-                  onClick={() => assinar(p.id, p.nome)}
+                  onClick={() => assinar(p.id, nomeProduto(p, en))}
                   disabled={assinando === p.id || !asaasDisponivel}
                 >
-                  {assinando === p.id ? 'Gerando Pix...' : 'Assinar com Pix'}
+                  {assinando === p.id
+                    ? en
+                      ? 'Generating Pix...'
+                      : 'Gerando Pix...'
+                    : en
+                      ? 'Subscribe with Pix'
+                      : 'Assinar com Pix'}
                 </button>
               )}
             </div>
@@ -383,22 +467,32 @@ Authorization: 'Bearer ' + token,
         </div>
       )}
 
-      <h3>{ROTULO_TIPO.item_premium}</h3>
+      <h3>{rotulo('item_premium')}</h3>
       <div className="grid">
         {ITENS_PREMIUM.map((p) => (
           <div className="card" key={p.id}>
-            <h3>{p.nome}</h3>
-            <p>{p.descricao}</p>
+            <h3>{nomeProduto(p, en)}</h3>
+            <p>{descProduto(p, en)}</p>
             <p className="preco">{formatBRL(p.valor_brl)}</p>
-            {botaoCompra(p.id, p.nome)}
+            {botaoCompra(p.id, nomeProduto(p, en))}
           </div>
         ))}
       </div>
 
-      <h2>Loja do jogo (em G$)</h2>
+      <h2>{en ? 'In-game Store (in G$)' : 'Loja do jogo (em G$)'}</h2>
       <p className="muted">
-        Estes produtos são comprados com a moeda virtual do jogo, dentro do{' '}
-        <Link href="/haras">painel do seu haras</Link>.
+        {en ? (
+          <>
+            These products are bought with the game&apos;s virtual currency,
+            inside{' '}
+            <Link href="/haras">your stable panel</Link>.
+          </>
+        ) : (
+          <>
+            Estes produtos são comprados com a moeda virtual do jogo, dentro do{' '}
+            <Link href="/haras">painel do seu haras</Link>.
+          </>
+        )}
       </p>
       <div className="grid">
         {cavalosG.map((c, i) => (
@@ -426,7 +520,7 @@ Authorization: 'Bearer ' + token,
           </div>
         ))}
       </div>
-      <h3>Itens</h3>
+      <h3>{en ? 'Items' : 'Itens'}</h3>
       <div className="grid">
         {itensG.map((item) => (
           <div className="card" key={item.id}>

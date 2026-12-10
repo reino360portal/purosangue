@@ -28,6 +28,8 @@ export interface Cultura {
 export const CULTURAS: Cultura[] = [
   { slug: 'cenoura', nome: 'Cenoura', emoji: '🥕', tempoHoras: 2, custoSemente: 20, colheitaQtd: 6, precoVenda: 8, energiaCavalo: 10 },
   { slug: 'milho', nome: 'Milho', emoji: '🌽', tempoHoras: 4, custoSemente: 35, colheitaQtd: 6, precoVenda: 12, energiaCavalo: 15 },
+  { slug: 'capim', nome: 'Capim', emoji: '🌱', tempoHoras: 3, custoSemente: 15, colheitaQtd: 8, precoVenda: 6, energiaCavalo: 12 },
+  { slug: 'trigo', nome: 'Trigo', emoji: '🌾', tempoHoras: 6, custoSemente: 40, colheitaQtd: 6, precoVenda: 15, energiaCavalo: 18 },
   { slug: 'aveia', nome: 'Aveia', emoji: '🌾', tempoHoras: 8, custoSemente: 50, colheitaQtd: 5, precoVenda: 18, energiaCavalo: 20 },
   { slug: 'alfafa', nome: 'Alfafa', emoji: '🌿', tempoHoras: 12, custoSemente: 80, colheitaQtd: 5, precoVenda: 25, energiaCavalo: 30 },
 ];

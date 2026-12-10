@@ -75,7 +75,10 @@ export default function VistaFazendinha({
     arr.push({ lote, restantes: lote.quantidade });
     filasPorEspecie.set(lote.especie, arr);
   }
-  const filas = [...filasPorEspecie.values()].map((arr) => ({
+  const filas: {
+    atual: { lote: LoteVista; restantes: number } | undefined;
+    resto: { lote: LoteVista; restantes: number }[];
+  }[] = [...filasPorEspecie.values()].map((arr) => ({
     atual: arr[0],
     resto: arr.slice(1),
   }));
@@ -84,9 +87,7 @@ export default function VistaFazendinha({
     for (const fila of filas) {
       if (peixes.length >= 8) break;
       while (fila.atual && fila.atual.restantes <= 0) {
-        fila.atual = fila.resto.shift() as
-          | { lote: LoteVista; restantes: number }
-          | undefined;
+        fila.atual = fila.resto.shift();
       }
       if (!fila.atual) continue;
       fila.atual.restantes--;

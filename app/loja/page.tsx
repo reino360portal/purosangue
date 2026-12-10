@@ -227,16 +227,28 @@ Authorization: 'Bearer ' + token,
       )}
 
       <h2>Dinheiro real (Pix)</h2>
-      <label style={{ display: 'block', maxWidth: 320, margin: '0.6rem 0', color: 'var(--muted)' }}>
-        CPF do pagador (pode ser exigido pelo Pix)
+      <label
+        style={{
+          display: 'block', maxWidth: 360, margin: '0.8rem 0', padding: '0.8rem 0.9rem',
+          background: 'rgba(247, 197, 74, 0.10)', border: '2px solid #f7c54a',
+          borderRadius: 12, color: '#ffe9a8', fontWeight: 800, fontSize: '1.06rem',
+          lineHeight: 1.35,
+        }}
+      >
+        ⚠️ CPF ou CNPJ do pagador
+        <span style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#fff3d6', marginTop: 2 }}>
+          Obrigatório para gerar o Pix — preencha ANTES de comprar!
+        </span>
         <input
           value={cpf}
           onChange={(e) => setCpf(e.target.value)}
-          placeholder="Somente números"
+          placeholder="Digite só os números"
+          inputMode="numeric"
           style={{
-            display: 'block', width: '100%', marginTop: '0.3rem', padding: '0.6rem 0.7rem',
-            background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 8,
-            color: 'var(--text)', fontSize: '1rem',
+            display: 'block', width: '100%', marginTop: '0.5rem', padding: '0.7rem 0.8rem',
+            fontSize: '1.15rem', fontWeight: 700, letterSpacing: '0.04em',
+            border: '2px solid #f7c54a', borderRadius: 8,
+            background: '#0d2417', color: '#ffffff',
           }}
         />
       </label>

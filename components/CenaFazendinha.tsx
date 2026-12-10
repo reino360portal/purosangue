@@ -164,24 +164,39 @@ export default function CenaFazendinha({
                   if (!plantio) {
                     return (
                       <div className="foto-fazenda-canteiro vazio" key={n}>
-                        <span>＋</span>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          className="foto-fazenda-solo"
+                          src="/culturas/vazio.jpg"
+                          alt=""
+                        />
+                        <span className="foto-fazenda-mais">＋</span>
                       </div>
                     );
                   }
                   const cultura = culturaPorSlug(plantio.cultura);
                   const prog = progressoPlantio(plantio, agora);
-                  const tamanho = prog.pronto
-                    ? '1.7rem'
-                    : prog.fracao >= 0.5
-                      ? '1.4rem'
-                      : '1.1rem';
+                  // Crescimento REALISTA: brotinho (foto de mudinhas)
+                  // no começo; depois a foto da cultura CRESCENDO —
+                  // a imagem aumenta e ganha cor conforme a fração
+                  // do tempo de cultivo (ritmo de crescimento).
+                  const jovem = prog.fracao < 0.35;
                   const conteudo = (
                     <>
-                      <span
-                        className="foto-fazenda-emoji"
-                        style={{ fontSize: tamanho }}
-                      >
-                        {cultura?.emoji ?? '🌾'}
+                      <span className="foto-fazenda-cultura">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={
+                            jovem
+                              ? '/culturas/broto.jpg'
+                              : `/culturas/${plantio.cultura}.jpg`
+                          }
+                          alt={cultura?.nome ?? plantio.cultura}
+                          style={{
+                            transform: `scale(${0.6 + 0.5 * prog.fracao})`,
+                            filter: `saturate(${0.7 + 0.5 * prog.fracao}) brightness(${0.88 + 0.18 * prog.fracao})`,
+                          }}
+                        />
                       </span>
                       {prog.pronto && (
                         <span className="foto-fazenda-selo-pronto">

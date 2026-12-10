@@ -938,10 +938,38 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   border-radius: 10px;
 }
 .foto-fazenda-canteiro.vazio {
-  border: 1.5px dashed rgba(255, 255, 255, 0.5);
-  color: rgba(255, 255, 255, 0.8);
+  border: 1.5px dashed rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+/* Canteiro vazio = terra nua (foto de solo preparado). */
+.foto-fazenda-solo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.foto-fazenda-mais {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.9);
   font-size: 1rem;
-  opacity: 0.45;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+/* Plantação realista crescendo: foto da cultura sobre o canteiro. */
+.foto-fazenda-cultura {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.foto-fazenda-cultura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.2s ease, filter 1.2s ease;
 }
 button.foto-fazenda-canteiro.clicavel {
   cursor: pointer;

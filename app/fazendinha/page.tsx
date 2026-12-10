@@ -475,24 +475,27 @@ export default function FazendinhaPage() {
               </label>{' '}
               <button
                 className="btn"
-                disabled={ocupado}
-                onClick={() =>
-                  executar(
-                    () =>
-                      getSupabase().rpc('comprar_alevinos', {
-                        p_especie: e.slug,
-                        p_qtd: Math.max(
-                          1,
-                          Math.floor(Number(qtdCompra[e.slug]) || 1),
-                        ),
-                      }),
-                    `${e.emoji} Alevinos de ${e.nome.toLowerCase()} no tanque!`,
-                  )
-                }
+                disabled={comprandoSlug === e.slug}
+                onClick={() => comprarPeixe(e.slug, e.nome, e.emoji)}
               >
-                Comprar ({formatG(e.precoCompra)}/un)
+                {comprandoSlug === e.slug
+                  ? '⏳ Comprando...'
+                  : `Comprar (${formatG(e.precoCompra)}/un)`}
               </button>
             </p>
+            {msgPeixe && msgPeixe.slug === e.slug && (
+              <p
+                className="small"
+                style={{
+                  fontWeight: 700,
+                  color: msgPeixe.erro ? '#ff9c9c' : '#8be89b',
+                  margin: '0.2rem 0 0',
+                }}
+              >
+                {msgPeixe.erro ? '⚠️ ' : '✅ '}
+                {msgPeixe.texto}
+              </p>
+            )}
           </div>
         ))}
       </div>

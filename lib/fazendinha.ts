@@ -181,6 +181,8 @@ export const ERROS_FAZENDINHA: Record<string, string> = {
   cavalo_alheio: 'Este cavalo não é seu.',
   propria_fazenda: 'Você não pode regar a sua própria fazenda.',
   ja_ajudou: 'Você já regou esta fazenda hoje. Volte amanhã!',
+  muitas_galinhas: 'Você já tem o máximo de 10 galinhas no galinheiro.',
+  sem_ovos: 'Ainda não há ovos para coletar. As galinhas levam 6h para pôr!',
 };
 
 export function mensagemErroFazendinha(codigo: string | null | undefined): string {

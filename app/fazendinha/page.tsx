@@ -24,6 +24,14 @@ import {
   type PeixeLote,
   type Plantio,
 } from '../../lib/fazendinha';
+import {
+  MAX_GALINHAS,
+  PRECO_GALINHA_G,
+  PRECO_VENDA_OVO_G,
+  TETO_OVOS,
+  ovosProntos,
+  type Galinheiro,
+} from '../../lib/galinheiro';
 import type { Horse, Profile } from '../../lib/types';
 import CenaFazendinha from '../../components/CenaFazendinha';
 
@@ -65,6 +73,7 @@ export default function FazendinhaPage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [plantios, setPlantios] = useState<Plantio[]>([]);
   const [lotes, setLotes] = useState<PeixeLote[]>([]);
+  const [galinheiro, setGalinheiro] = useState<Galinheiro | null>(null);
   const [estoque, setEstoque] = useState<Record<string, number>>({});
   const [horses, setHorses] = useState<Horse[]>([]);
   const [cavaloSel, setCavaloSel] = useState('');
@@ -99,12 +108,13 @@ export default function FazendinhaPage() {
     // { ok:false, erro:'ja_recebeu' }, que é ignorado aqui.
     await supabase.rpc('presente_fazenda');
 
-    const [plt, pq, inv, hs, prof] = await Promise.all([
+    const [plt, pq, inv, hs, prof, gal] = await Promise.all([
       supabase.from('plantios').select('*').eq('owner_id', uid).order('canteiro'),
       supabase.from('peixes_lotes').select('*').eq('owner_id', uid).order('iniciado_em'),
       supabase.from('inventory').select('*').eq('profile_id', uid),
       supabase.from('horses').select('*').eq('owner_id', uid).order('valor_mercado_g', { ascending: false }),
       supabase.from('profiles').select('*').eq('id', uid).single(),
+      supabase.from('galinheiro').select('*').eq('owner_id', uid).maybeSingle(),
     ]);
     // Migration ainda não aplicada: as tabelas não existem → avisa e para.
     if (plt.error || pq.error) {
@@ -114,6 +124,10 @@ export default function FazendinhaPage() {
     }
     setPlantios((plt.data as Plantio[]) || []);
     setLotes((pq.data as PeixeLote[]) || []);
+    // Galinheiro degrada com elegância: se a tabela ainda não existir
+    // (migration do galinheiro pendente), a seção mostra 0 galinhas e
+    // os botões devolvem o erro da RPC ao serem clicados.
+    setGalinheiro(!gal.error && gal.data ? (gal.data as Galinheiro) : null);
     const mapa: Record<string, number> = {};
     for (const e of (inv.data as { item_id: string; quantidade: number }[]) || []) {
       mapa[e.item_id] = e.quantidade;
@@ -243,6 +257,11 @@ export default function FazendinhaPage() {
 
   const racaoPeixe = estoque['racao-peixe'] ?? 0;
   const milhoEstoque = estoque['milho'] ?? 0;
+  const numGalinhas = galinheiro?.galinhas ?? 0;
+  const ovosProntosQtd = galinheiro
+    ? ovosProntos(galinheiro.galinhas, galinheiro.ultima_coleta, agora)
+    : 0;
+  const ovosEstoque = estoque['ovos'] ?? 0;
   const cavaloSelecionado = horses.find((h) => h.id === cavaloSel);
 
   return (
@@ -478,6 +497,58 @@ export default function FazendinhaPage() {
         ))}
       </div>
 
+      <h2>🐔 Galinheiro</h2>
+      <div className="card" style={{ margin: '1rem 0' }}>
+        <h3 style={{ marginTop: 0 }}>
+          🐔 {numGalinhas} {numGalinhas === 1 ? 'galinha' : 'galinhas'} · 🥚{' '}
+          {ovosProntosQtd} {ovosProntosQtd === 1 ? 'ovo pronto' : 'ovos prontos'}
+          {ovosEstoque > 0 && (
+            <span className="small muted"> · {ovosEstoque} no estoque</span>
+          )}
+        </h3>
+        <p className="small muted">
+          Cada galinha põe 1 ovo a cada 6h, acumulando até {TETO_OVOS} ovos.
+          Os ovos coletados vão para o estoque e vendem por{' '}
+          {formatG(PRECO_VENDA_OVO_G)}/un. Máximo de {MAX_GALINHAS} galinhas.
+        </p>
+        <p style={{ margin: '0.3rem 0' }}>
+          <button
+            className="btn"
+            disabled={ocupado || numGalinhas >= MAX_GALINHAS}
+            title={
+              numGalinhas >= MAX_GALINHAS
+                ? 'Galinheiro cheio (máximo de 10 galinhas)'
+                : 'Compra uma galinha poedeira'
+            }
+            onClick={() =>
+              executar(
+                () => getSupabase().rpc('comprar_galinha'),
+                '🐔 Galinha nova no galinheiro!',
+              )
+            }
+          >
+            🐔 Comprar galinha — {formatG(PRECO_GALINHA_G)}
+          </button>{' '}
+          <button
+            className="btn secondary"
+            disabled={ocupado || ovosProntosQtd < 1}
+            title={
+              ovosProntosQtd < 1
+                ? 'Ainda não há ovos prontos (1 ovo por galinha a cada 6h)'
+                : 'Coleta os ovos prontos para o estoque'
+            }
+            onClick={() =>
+              executar(
+                () => getSupabase().rpc('coletar_ovos'),
+                `🥚 Coletou ${ovosProntosQtd} ${ovosProntosQtd === 1 ? 'ovo' : 'ovos'}! Já estão no estoque.`,
+              )
+            }
+          >
+            🥚 Coletar ovos ({ovosProntosQtd})
+          </button>
+        </p>
+      </div>
+
       <h2>🎒 Meu Estoque da Fazenda</h2>
       <div className="grid">
         {CULTURAS.map((c) => {
@@ -510,6 +581,28 @@ export default function FazendinhaPage() {
             </div>
           );
         })}
+        <div className="card">
+          <h3>🥚 Ovos × {ovosEstoque}</h3>
+          <p className="small muted">
+            Coletados no galinheiro · vende por {formatG(PRECO_VENDA_OVO_G)}/un
+          </p>
+          <button
+            className="btn secondary"
+            disabled={ocupado || ovosEstoque < 1}
+            onClick={() =>
+              executar(
+                () =>
+                  getSupabase().rpc('vender_producao', {
+                    p_slug: 'ovos',
+                    p_qtd: ovosEstoque,
+                  }),
+                `🥚 Vendeu ${ovosEstoque} ovos por ${formatG(PRECO_VENDA_OVO_G * ovosEstoque)}!`,
+              )
+            }
+          >
+            💰 Vender tudo ({formatG(PRECO_VENDA_OVO_G * ovosEstoque)})
+          </button>
+        </div>
       </div>
 
       <div className="card" style={{ margin: '1rem 0' }}>

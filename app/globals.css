@@ -1158,3 +1158,29 @@ button.foto-fazenda-canteiro:focus-visible {
   max-width: none;
   transition: transform 1.2s ease, filter 1.2s ease;
 }
+
+/* Lagoa da MAQUETE (canto superior direito) com os peixinhos
+   do tanque nadando — pequenos, suaves, "embaixo d'água". */
+.maquete-lagoa {
+  position: absolute;
+  left: 56.5%;
+  top: 10.5%;
+  width: 28.5%;
+  height: 28%;
+  pointer-events: none;
+}
+.maquete-peixe {
+  position: absolute;
+  line-height: 1;
+  opacity: 0.55;
+  filter: saturate(0.55) brightness(0.88) hue-rotate(6deg);
+  animation-name: maquete-nado;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes maquete-nado {
+  from { transform: translate(0, 0) scaleX(1); }
+  50% { transform: translate(9px, 2px) scaleX(1); }
+  to { transform: translate(18px, 0) scaleX(-1); }
+}

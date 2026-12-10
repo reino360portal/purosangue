@@ -42,6 +42,52 @@ interface PeixeFoto {
   estilo: CSSProperties;
 }
 
+// Peixinhos da lagoa da maquete: rodízio POR ESPÉCIE (todas
+// aparecem), no máximo 6, tamanhos pela fase. Bem sutis —
+// pequenos, transparentes, com cor de "embaixo d'água".
+function peixesDaLagoa(lotes: LoteVista[]): PeixeFoto[] {
+  const filas = new Map<string, LoteVista[]>();
+  for (const lote of lotes) {
+    const fila = filas.get(lote.especie) ?? [];
+    // Cada lote rende até 3 peixinhos na cena.
+    const vezes = Math.max(1, Math.min(3, lote.quantidade));
+    for (let k = 0; k < vezes; k += 1) fila.push(lote);
+    filas.set(lote.especie, fila);
+  }
+  const especies = Array.from(filas.keys());
+  const saida: PeixeFoto[] = [];
+  let avancou = true;
+  while (saida.length < 6 && avancou) {
+    avancou = false;
+    for (const especie of especies) {
+      const fila = filas.get(especie);
+      if (!fila || fila.length === 0) continue;
+      avancou = true;
+      const lote = fila.shift() as LoteVista;
+      const fase = fasePeixe(lote, new Date());
+      const idx = saida.length;
+      saida.push({
+        especie,
+        fase,
+        estilo: {
+          left: `${8 + ((idx * 29) % 62)}%`,
+          top: `${16 + ((idx * 37) % 58)}%`,
+          animationDuration: `${7 + (idx % 3) * 2.4}s`,
+          animationDelay: `${-idx * 1.7}s`,
+          fontSize:
+            fase === 'alevino'
+              ? '0.55rem'
+              : fase === 'juvenil'
+                ? '0.75rem'
+                : '0.95rem',
+        },
+      });
+      if (saida.length >= 6) break;
+    }
+  }
+  return saida;
+}
+
 export default function CenaFazendinha({
   plantios,
   lotes,
@@ -110,6 +156,34 @@ export default function CenaFazendinha({
               playsInline
               aria-label="A maquete viva do haras: patinhos nadando, cavalinhos e galinhas se mexendo"
             />
+
+            {/* PEIXINHOS nadando na lagoa da maquete (os peixes
+                REAIS do tanque do jogador, por espécie). */}
+            {peixesDaLagoa(lotes).length > 0 && (
+              <div className="maquete-lagoa" aria-hidden="true">
+                {peixesDaLagoa(lotes).map((peixe, idx) => (
+                  <span
+                    key={idx}
+                    className="maquete-peixe"
+                    style={peixe.estilo}
+                  >
+                    {peixe.especie === 'pirarucu' ? (
+                      <PeixePirarucu
+                        largura={
+                          peixe.fase === 'alevino'
+                            ? 16
+                            : peixe.fase === 'juvenil'
+                              ? 24
+                              : 32
+                        }
+                      />
+                    ) : (
+                      (EMOJI_PEIXE_ESPECIE[peixe.especie] ?? '🐟')
+                    )}
+                  </span>
+                ))}
+              </div>
+            )}
 
             {/* CANTEIROS FUNCIONAIS sobre a horta da maquete:
                 terra vazia → brotinhos → a cultura CRESCENDO

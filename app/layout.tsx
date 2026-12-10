@@ -46,7 +46,7 @@ export default function RootLayout({
               <Link href="/corridas">Corridas</Link>
               <Link href="/hall">Hall da Fama</Link>
               <Link href="/mercado">Mercado</Link>
-              <Link href="/loja">Loja</Link>
+              <Link href="/loja" className="menu-loja">🛒 Loja</Link>
               <Link href="/produtos-reais">Produtos Reais</Link>
               <Link href="/haras">Meu Haras</Link>
               <Link href="/fazendinha">Fazendinha</Link>

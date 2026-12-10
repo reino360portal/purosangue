@@ -1195,3 +1195,14 @@ button.foto-fazenda-canteiro:focus-visible {
   opacity: 0.88;
   margin: 0.2rem 0 0.45rem;
 }
+
+/* Destaque da Loja no menu (pedido do Waldir, 2026-12-10) */
+.menu-loja {
+  background: linear-gradient(180deg, #ffd968, #f0b93e);
+  color: #23180a !important;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px #8a6420 inset, 0 2px 8px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}

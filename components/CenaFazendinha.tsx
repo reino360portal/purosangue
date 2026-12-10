@@ -82,7 +82,7 @@ export default function CenaFazendinha({
           aria-pressed={cena === 'foto'}
           onClick={() => trocar('foto')}
         >
-          📸 Foto
+          🧩 Maquete
         </button>
         <button
           type="button"
@@ -102,8 +102,8 @@ export default function CenaFazendinha({
             {/* A FOTO VIVA: os bichos DA PRÓPRIA FOTO se mexem
                 (vídeo gerado a partir da foto, em loop vai-e-volta). */}
             <video
-              src="/fazendinha-viva.mp4"
-              poster="/fazendinha-foto.jpg?v=2"
+              src="/fazendinha-viva.mp4?v=3"
+              poster="/fazendinha-foto.jpg?v=3"
               autoPlay
               muted
               loop

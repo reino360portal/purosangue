@@ -64,15 +64,17 @@ export type ProdutoReal = PacoteG | CavaloElite | ProdutoVip | ItemPremium;
 
 // --- Pacotes de G$ ------------------------------------------------------
 // Tabela aprovada pelo Waldir em 2026-12-08: escada de 1.000 a 100.000
-// G$, com desconto progressivo de 0% a 40% conforme o tamanho do pacote
-// (base: G$ 1.000 = R$ 7,90). Público-alvo: classe média-alta.
+// G$, com desconto progressivo conforme o tamanho do pacote.
+// AJUSTE 2026-12-10: o Asaas exige cobranca minima de R$ 10,00 — o
+// Pacote Partida subiu de R$ 7,90 para R$ 10,90 (decisao do Waldir,
+// considerando tambem a taxa de ~2% do Asaas).
 export const PACOTES_G: PacoteG[] = [
   {
     tipo: 'pacote_g',
     id: 'pacote-1000',
     nome: 'Pacote Partida',
     descricao: 'G$ 1.000 para a primeira compra: rações, cuidados e os itens iniciais do haras.',
-    valor_brl: 7.9,
+    valor_brl: 10.9,
     creditos_g: 1000,
   },
   {

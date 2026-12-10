@@ -207,6 +207,15 @@ Authorization: 'Bearer ' + token,
   }
 
   function botaoCompra(id: string, nome: string) {
+    if (en) {
+      // Versao gringa: preco em dolar; checkout por cartao (Stripe) entra
+      // na Etapa 3 — por enquanto o botao avisa que esta chegando.
+      return (
+        <button className="btn" disabled>
+          💳 Pay with Card — coming soon
+        </button>
+      );
+    }
     if (asaasDisponivel === null) {
       return (
         <button className="btn" disabled>
@@ -337,7 +346,7 @@ Authorization: 'Bearer ' + token,
             <h3>{nomeProduto(p, en)}</h3>
             <p>{descProduto(p, en)}</p>
             <p>
-              <span className="preco">{formatBRL(p.valor_brl)}</span>{' '}
+              <span className="preco">{(en && p.valor_usd ? 'US$ ' + p.valor_usd.toFixed(2) : formatBRL(p.valor_brl))}</span>{' '}
               <span className="muted">
                 {en ? 'for' : 'por'} {formatG(p.creditos_g)}
               </span>
@@ -371,7 +380,7 @@ Authorization: 'Bearer ' + token,
               {p.cavalo.velocidade} · Resistência {p.cavalo.resistencia} ·
               Arranque {p.cavalo.arranque}
             </p>
-            <p className="preco">{formatBRL(p.valor_brl)}</p>
+            <p className="preco">{(en && p.valor_usd ? 'US$ ' + p.valor_usd.toFixed(2) : formatBRL(p.valor_brl))}</p>
             {botaoCompra(p.id, p.nome)}
           </div>
         ))}
@@ -379,7 +388,7 @@ Authorization: 'Bearer ' + token,
 
       <h3>
         {rotulo('vip')}{' '}
-        {en ? '(monthly, renews via Pix)' : '(mensal, renova no Pix)'}
+        {en ? '(monthly subscription)' : '(mensal, renova no Pix)'}
       </h3>
       {minhaAssinatura ? (
         <div className="card destaque" style={{ maxWidth: 480, margin: '0.6rem 0' }}>
@@ -440,7 +449,7 @@ Authorization: 'Bearer ' + token,
               </h3>
               <p>{descProduto(p, en)}</p>
               <p>
-                <span className="preco">{formatBRL(p.valor_brl)}</span>{' '}
+                <span className="preco">{(en && p.valor_usd ? 'US$ ' + p.valor_usd.toFixed(2) : formatBRL(p.valor_brl))}</span>{' '}
                 <span className="muted">{en ? '/month' : '/mês'}</span>
               </p>
               {!logado ? (
@@ -473,7 +482,7 @@ Authorization: 'Bearer ' + token,
           <div className="card" key={p.id}>
             <h3>{nomeProduto(p, en)}</h3>
             <p>{descProduto(p, en)}</p>
-            <p className="preco">{formatBRL(p.valor_brl)}</p>
+            <p className="preco">{(en && p.valor_usd ? 'US$ ' + p.valor_usd.toFixed(2) : formatBRL(p.valor_brl))}</p>
             {botaoCompra(p.id, nomeProduto(p, en))}
           </div>
         ))}

@@ -21,6 +21,7 @@ export interface PacoteG {
   nome_en?: string;
   descricao_en?: string;
   valor_brl: number;
+  valor_usd: number;
   creditos_g: number;
 }
 
@@ -32,6 +33,7 @@ export interface CavaloElite {
   nome_en?: string;
   descricao_en?: string;
   valor_brl: number;
+  valor_usd: number;
   // Ficha do animal entregue ao comprador (gravada em horses no webhook)
   cavalo: {
     nome: string;
@@ -56,6 +58,7 @@ export interface ProdutoVip {
   nome_en?: string;
   descricao_en?: string;
   valor_brl: number;
+  valor_usd: number;
   dias: number; // dias de VIP adicionados a profiles.vip_ate
 }
 
@@ -67,6 +70,7 @@ export interface ItemPremium {
   nome_en?: string;
   descricao_en?: string;
   valor_brl: number;
+  valor_usd: number;
   item_id: string; // item entregue no inventário (tabela items)
 }
 
@@ -87,6 +91,7 @@ export const PACOTES_G: PacoteG[] = [
     nome_en: 'Starter Pack',
     descricao_en: 'G$ 1,000 for your first purchase: feed, care and the starter items for your stable.',
     valor_brl: 10.9,
+    valor_usd: 2.99,
     creditos_g: 1000,
   },
   {
@@ -97,6 +102,7 @@ export const PACOTES_G: PacoteG[] = [
     nome_en: 'Drover Pack',
     descricao_en: 'G$ 2,000 with 6% off the starter pack.',
     valor_brl: 14.9,
+    valor_usd: 3.99,
     creditos_g: 2000,
   },
   {
@@ -107,6 +113,7 @@ export const PACOTES_G: PacoteG[] = [
     nome_en: 'Breeder Pack',
     descricao_en: 'G$ 3,000 with 12% off to invest in your horses.',
     valor_brl: 20.9,
+    valor_usd: 4.99,
     creditos_g: 3000,
   },
   {
@@ -117,6 +124,7 @@ export const PACOTES_G: PacoteG[] = [
     nome_en: 'Farmer Pack',
     descricao_en: 'G$ 5,000 with 19% off: your first Store horse is within reach.',
     valor_brl: 31.9,
+    valor_usd: 6.99,
     creditos_g: 5000,
   },
   {
@@ -127,6 +135,7 @@ export const PACOTES_G: PacoteG[] = [
     nome_en: 'Colonel Pack',
     descricao_en: 'G$ 10,000 with 24% off to build a competitive stable.',
     valor_brl: 59.9,
+    valor_usd: 12.99,
     creditos_g: 10000,
   },
   {
@@ -137,6 +146,7 @@ export const PACOTES_G: PacoteG[] = [
     nome_en: 'Magnate Pack',
     descricao_en: 'G$ 25,000 with 29% off: buys an elite horse from the Store.',
     valor_brl: 139.9,
+    valor_usd: 29.99,
     creditos_g: 25000,
   },
   {
@@ -147,6 +157,7 @@ export const PACOTES_G: PacoteG[] = [
     nome_en: 'Legend Pack',
     descricao_en: 'G$ 50,000 with 34% off to compete in the Market and the races.',
     valor_brl: 259.9,
+    valor_usd: 54.99,
     creditos_g: 50000,
   },
   {
@@ -157,6 +168,7 @@ export const PACOTES_G: PacoteG[] = [
     nome_en: 'Golden Horse Pack',
     descricao_en: 'G$ 100,000 with 40% off: the biggest pack, for those chasing the title.',
     valor_brl: 474.9,
+    valor_usd: 99.99,
     creditos_g: 100000,
   },
 ];
@@ -170,6 +182,7 @@ export const CAVALOS_ELITE: CavaloElite[] = [
     descricao:
       'Puro-Sangue Inglês de linhagem real britânica, edição numerada de lançamento. Entregue direto no seu haras.',
     valor_brl: 149.9,
+    valor_usd: 29.99,
     cavalo: {
       nome: 'Herdeiro de Ascot',
       breed: 'puro-sangue-ingles',
@@ -191,6 +204,7 @@ export const CAVALOS_ELITE: CavaloElite[] = [
     descricao:
       'Akhal-Teke dourado de linhagem turcomena raríssima, edição numerada de lançamento. O cavalo de ouro do Puro Sangue.',
     valor_brl: 299.9,
+    valor_usd: 59.99,
     cavalo: {
       nome: 'Sol de Karakum',
       breed: 'akhal-teke',
@@ -219,6 +233,7 @@ export const PRODUTOS_VIP: ProdutoVip[] = [
     descricao_en:
       'VIP status for 30 days: VIP stable badge, bigger daily bonus and early access to limited editions.',
     valor_brl: 19.9,
+    valor_usd: 4.99,
     dias: 30,
   },
 ];
@@ -237,6 +252,7 @@ export interface PlanoAssinatura {
   nome_en?: string;
   descricao_en?: string;
   valor_brl: number; // mensalidade
+  valor_usd: number; // mensalidade em dolar (vitrine EN)
   mesada_g_dia: number; // G$ por dia, resgatável no painel
   desconto_loja_pct: number; // % de desconto nas compras em G$
 }
@@ -252,6 +268,7 @@ export const PLANOS_ASSINATURA: PlanoAssinatura[] = [
     descricao_en:
       'Renews every month via Pix. Daily allowance of G$ 100, 10% off everything in the G$ Store and a VIP badge on your stable.',
     valor_brl: 19.9,
+    valor_usd: 4.99,
     mesada_g_dia: 100,
     desconto_loja_pct: 10,
   },
@@ -265,6 +282,7 @@ export const PLANOS_ASSINATURA: PlanoAssinatura[] = [
     descricao_en:
       'For those chasing the Golden Horse title. Renews every month via Pix. Daily allowance of G$ 250, 20% off everything in the G$ Store and a Gold VIP badge on your stable.',
     valor_brl: 39.9,
+    valor_usd: 9.99,
     mesada_g_dia: 250,
     desconto_loja_pct: 20,
   },
@@ -282,6 +300,7 @@ export const ITENS_PREMIUM: ItemPremium[] = [
     nome: 'Baia Premium Ampliada (edição real)',
     descricao: 'A baia premium do jogo, entregue no seu inventário.',
     valor_brl: 14.9,
+    valor_usd: 2.99,
     item_id: 'baia-premium',
   },
   {
@@ -290,6 +309,7 @@ export const ITENS_PREMIUM: ItemPremium[] = [
     nome: 'Sela de Couro Inglesa (edição real)',
     descricao: 'A sela de couro inglesa do jogo, entregue no seu inventário.',
     valor_brl: 9.9,
+    valor_usd: 1.99,
     item_id: 'sela-couro-inglesa',
   },
 ];

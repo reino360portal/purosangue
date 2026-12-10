@@ -37,8 +37,10 @@ interface VistaFazendinhaProps {
   onColher?: (plantio: PlantioVista) => void;
 }
 
-// Emoji do peixe adulto por espécie (mais colorido/visível no tanque).
-const EMOJI_PEIXE_ADULTO: Record<string, string> = {
+// Emoji por ESPÉCIE (cada peixe se parece com a sua espécie em
+// qualquer fase — a fase muda só o TAMANHO). Pirarucu não usa emoji:
+// é o SVG desenhado (componente PeixePirarucu).
+const EMOJI_PEIXE_ESPECIE: Record<string, string> = {
   tilapia: '🐟',
   tambaqui: '🐠',
   pirarucu: '🐟',
@@ -68,13 +70,12 @@ export default function VistaFazendinha({
     const qtd = Math.min(lote.quantidade, 8 - peixes.length);
     for (let i = 0; i < qtd; i++) {
       const idx = peixes.length;
-      let emoji = '🐟';
+      // A CARA é da espécie (em toda fase); a fase muda só o tamanho.
+      const emoji = EMOJI_PEIXE_ESPECIE[lote.especie] ?? '🐟';
       let classe = 'vista-fazenda-peixe medio';
       if (fase === 'alevino') {
-        emoji = '🐟';
         classe = 'vista-fazenda-peixe pequeno';
       } else if (fase === 'adulto') {
-        emoji = EMOJI_PEIXE_ADULTO[lote.especie] ?? '🐠';
         classe = 'vista-fazenda-peixe grande';
       }
       peixes.push({

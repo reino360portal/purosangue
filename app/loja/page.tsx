@@ -235,9 +235,9 @@ Authorization: 'Bearer ' + token,
           lineHeight: 1.35,
         }}
       >
-        ⚠️ CPF ou CNPJ do pagador
+        ⚠️ Para gerar o Pix, coloque o CPF no campo abaixo!
         <span style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#fff3d6', marginTop: 2 }}>
-          Obrigatório para gerar o Pix — preencha ANTES de comprar!
+          Pode ser CPF ou CNPJ — digite só os números!
         </span>
         <input
           value={cpf}

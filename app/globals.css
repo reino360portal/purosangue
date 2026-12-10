@@ -405,7 +405,12 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
 .vista-fazenda-ceu {
   position: relative;
   height: 54px;
-  background: linear-gradient(180deg, #7ec8f7 0%, #aee3fb 70%, #d8f3fd 100%);
+  /* Colinas distantes (dois "morrinhos" suaves em radial-gradient)
+     espiando na base do céu, atrás da faixa do morro. */
+  background:
+    radial-gradient(ellipse 60% 48% at 16% 118%, #9ccb7a 0 55%, transparent 56%),
+    radial-gradient(ellipse 55% 42% at 84% 120%, #8fc46e 0 55%, transparent 56%),
+    linear-gradient(180deg, #7ec8f7 0%, #aee3fb 70%, #d8f3fd 100%);
   overflow: hidden;
 }
 .vista-fazenda-sol {
@@ -436,7 +441,116 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(26px); }
 }
+/* Faixa do MORRO: colinas em camadas (radial-gradients) entre o céu
+   e o campo, com a casinha da fazenda, o cachorro e as árvores —
+   o fundo de "diorama" da Colheita Feliz. Só decoração. */
+.vista-fazenda-morro {
+  position: relative;
+  height: 66px;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 95% at 10% 115%, #86c463 0 60%, transparent 61%),
+    radial-gradient(ellipse 60% 100% at 90% 118%, #7dbc58 0 60%, transparent 61%),
+    linear-gradient(180deg, #8fce6d 0%, #6db34e 68%, #5da244 100%);
+  box-shadow: inset 0 -6px 8px rgba(46, 94, 30, 0.25);
+}
+.vista-fazenda-caminho {
+  position: absolute;
+  right: 21%;
+  bottom: -10px;
+  width: 44px;
+  height: 40px;
+  border-radius: 50%;
+  transform: rotate(10deg) scaleY(1.15);
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(228, 203, 148, 0.5) 0%,
+    rgba(228, 203, 148, 0.22) 55%,
+    transparent 75%
+  );
+}
+.vista-fazenda-arvore {
+  position: absolute;
+  bottom: 7px;
+  line-height: 1;
+  z-index: 1;
+  filter: drop-shadow(0 2px 2px rgba(46, 94, 30, 0.35));
+}
+.vista-fazenda-arvore.arvore-1 { left: 2%; font-size: 1.55rem; }
+.vista-fazenda-arvore.arvore-2 {
+  left: 12%;
+  bottom: 12px;
+  font-size: 1.15rem;
+  opacity: 0.92;
+}
+.vista-fazenda-arvore.arvore-3 { right: 2%; font-size: 1.45rem; }
+.vista-fazenda-flor {
+  position: absolute;
+  bottom: 3px;
+  line-height: 1;
+  z-index: 1;
+}
+.vista-fazenda-flor.flor-1 { left: 23%; font-size: 0.8rem; }
+.vista-fazenda-flor.flor-3 { left: 34%; font-size: 0.95rem; }
+.vista-fazenda-flor.flor-2 { left: 50%; font-size: 0.78rem; }
+.vista-fazenda-casa-grupo {
+  position: absolute;
+  right: 12%;
+  bottom: 3px;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  line-height: 1;
+}
+.vista-fazenda-casa {
+  font-size: 2.4rem;
+  line-height: 1;
+  filter: drop-shadow(0 3px 3px rgba(46, 94, 30, 0.4));
+}
+.vista-fazenda-casinha { font-size: 1.05rem; line-height: 1; }
+.vista-fazenda-cao { font-size: 1rem; line-height: 1; }
+/* Galinha ciscando no topo do campo, encostada na cerca de cima;
+   o pintinho acompanha com pulinhos atrasados. */
+.vista-fazenda-galinha {
+  position: absolute;
+  top: -3px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  line-height: 1;
+  pointer-events: none;
+}
+.vista-fazenda-galinha-corpo {
+  display: inline-block;
+  font-size: 1.35rem;
+  line-height: 1;
+  transform-origin: 50% 90%;
+  animation: vista-ciscar 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 1px 1px rgba(46, 94, 30, 0.4));
+}
+@keyframes vista-ciscar {
+  0%, 58%, 100% { transform: rotate(0deg) translateY(0); }
+  12% { transform: rotate(14deg) translateY(1px); }
+  24% { transform: rotate(0deg) translateY(0); }
+  36% { transform: rotate(14deg) translateY(1px); }
+  46% { transform: rotate(0deg) translateY(0); }
+}
+.vista-fazenda-pintinho {
+  display: inline-block;
+  font-size: 0.8rem;
+  line-height: 1;
+  animation: vista-pintinho 1.8s ease-in-out infinite;
+}
+@keyframes vista-pintinho {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
 .vista-fazenda-campo {
+  position: relative;
   background: linear-gradient(180deg, #79c25f 0%, #5da244 55%, #4c8a38 100%);
   padding: 10px 12px 14px;
 }
@@ -629,6 +743,27 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   font-size: 1.3rem;
   opacity: 0.9;
 }
+/* Patinho na superfície: vai e volta devagar no alto do tanque
+   (os peixes nadam embaixo). O emoji "olha" para a esquerda —
+   scaleX(-1) vira ele para a direita na ida. */
+.vista-fazenda-pato {
+  position: absolute;
+  top: 3px;
+  left: 6%;
+  z-index: 2;
+  font-size: 1.25rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: vista-pato 16s linear infinite;
+  filter: drop-shadow(0 2px 2px rgba(0, 40, 80, 0.3));
+  will-change: transform;
+}
+@keyframes vista-pato {
+  0% { transform: translateX(0) scaleX(-1); }
+  47% { transform: translateX(105px) scaleX(-1); }
+  53% { transform: translateX(105px) scaleX(1); }
+  100% { transform: translateX(0) scaleX(1); }
+}
 .vista-fazenda-tanque-vazio {
   position: absolute;
   inset: 0;
@@ -674,7 +809,11 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .vista-fazenda-planta,
+  .vista-fazenda-plantinha,
   .vista-fazenda-peixe,
+  .vista-fazenda-pato,
+  .vista-fazenda-galinha-corpo,
+  .vista-fazenda-pintinho,
   .vista-fazenda-canteiro.pronto,
   .vista-fazenda-selo-pronto,
   .vista-fazenda-nuvem {

@@ -130,7 +130,30 @@ export default function VistaFazendinha({
         <span className="vista-fazenda-nuvem nuvem-2">☁️</span>
       </div>
 
+      {/* Morro da fazenda (só decoração): casinha, cachorro, árvores
+          e flores sobre colinas em camadas — o "fundo" da Colheita
+          Feliz. Nada aqui é interativo. */}
+      <div className="vista-fazenda-morro" aria-hidden="true">
+        <div className="vista-fazenda-caminho" />
+        <span className="vista-fazenda-arvore arvore-1">🌲</span>
+        <span className="vista-fazenda-arvore arvore-2">🌳</span>
+        <span className="vista-fazenda-flor flor-1">🌼</span>
+        <span className="vista-fazenda-flor flor-3">🌻</span>
+        <span className="vista-fazenda-flor flor-2">🌷</span>
+        <div className="vista-fazenda-casa-grupo">
+          <span className="vista-fazenda-casinha">🛖</span>
+          <span className="vista-fazenda-casa">🏠</span>
+          <span className="vista-fazenda-cao">🐶</span>
+        </div>
+        <span className="vista-fazenda-arvore arvore-3">🌲</span>
+      </div>
+
       <div className="vista-fazenda-campo">
+        {/* Galinha ciscando junto à cerca, com o pintinho atrás. */}
+        <span className="vista-fazenda-galinha" aria-hidden="true">
+          <span className="vista-fazenda-galinha-corpo">🐔</span>
+          <span className="vista-fazenda-pintinho">🐤</span>
+        </span>
         <div className="vista-fazenda-cerca" aria-hidden="true" />
         <div className="vista-fazenda-palco">
         <div className="vista-fazenda-grade">
@@ -215,6 +238,8 @@ export default function VistaFazendinha({
         <div className="vista-fazenda-cerca" aria-hidden="true" />
 
         <div className="vista-fazenda-tanque">
+          {/* Patinho passeando na superfície do tanque. */}
+          <span className="vista-fazenda-pato" aria-hidden="true">🦆</span>
           <span className="vista-fazenda-tanque-planta">🪷</span>
           {peixes.length === 0 ? (
             <span className="vista-fazenda-tanque-vazio">sem peixes</span>

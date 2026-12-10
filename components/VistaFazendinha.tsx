@@ -143,7 +143,7 @@ export default function VistaFazendinha({
         <div className="vista-fazenda-casa-grupo">
           <span className="vista-fazenda-casinha">🛖</span>
           <span className="vista-fazenda-casa">🏠</span>
-          <span className="vista-fazenda-cao">🐶</span>
+          <span className="vista-fazenda-cao">🐕</span>
         </div>
         <span className="vista-fazenda-arvore arvore-3">🌲</span>
       </div>
@@ -151,7 +151,7 @@ export default function VistaFazendinha({
       <div className="vista-fazenda-campo">
         {/* Galinha ciscando junto à cerca, com o pintinho atrás. */}
         <span className="vista-fazenda-galinha" aria-hidden="true">
-          <span className="vista-fazenda-galinha-corpo">🐔</span>
+          <span className="vista-fazenda-galinha-corpo">🐓</span>
           <span className="vista-fazenda-pintinho">🐤</span>
         </span>
         <div className="vista-fazenda-cerca" aria-hidden="true" />
@@ -239,7 +239,15 @@ export default function VistaFazendinha({
 
         <div className="vista-fazenda-tanque">
           {/* Patinho passeando na superfície do tanque. */}
-          <span className="vista-fazenda-pato" aria-hidden="true">🦆</span>
+          <span className="vista-fazenda-patos" aria-hidden="true">
+            <span className="patos-grande">🦆</span>
+            <span className="patos-grande">🦆</span>
+            <span className="patos-pequeno">🐤</span>
+            <span className="patos-pequeno">🐤</span>
+            <span className="patos-pequeno">🐤</span>
+            <span className="patos-pequeno">🐤</span>
+            <span className="patos-pequeno">🐤</span>
+          </span>
           <span className="vista-fazenda-tanque-planta">🪷</span>
           {peixes.length === 0 ? (
             <span className="vista-fazenda-tanque-vazio">sem peixes</span>

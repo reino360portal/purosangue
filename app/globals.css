@@ -640,8 +640,8 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   align-items: center;
   pointer-events: none;
 }
-.vista-fazenda-bb.bb-dir { transform: translateX(calc(-50% + 14px)) rotateX(-48deg); }
-.vista-fazenda-bb.bb-esq { transform: translateX(calc(-50% - 14px)) rotateX(-48deg); }
+.vista-fazenda-bb.bb-dir { transform: translateX(calc(-50% + 30px)) rotateX(-48deg); }
+.vista-fazenda-bb.bb-esq { transform: translateX(calc(-50% - 30px)) rotateX(-48deg); }
 .vista-fazenda-canteiro.pronto {
   animation: vista-pronto-pulso 1.4s ease-in-out infinite;
 }
@@ -743,26 +743,46 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   font-size: 1.3rem;
   opacity: 0.9;
 }
-/* Patinho na superfície: vai e volta devagar no alto do tanque
-   (os peixes nadam embaixo). O emoji "olha" para a esquerda —
-   scaleX(-1) vira ele para a direita na ida. */
-.vista-fazenda-pato {
+/* Família de patos na superfície: 2 patos grandes + 5 patinhos
+   em fila indiana, nadando devagar no alto do tanque (os peixes
+   ficam embaixo). O grupo vai e volta; o scaleX(-1) espelha a
+   fila inteira, então os patinhos estão sempre ATRÁS dos pais. */
+.vista-fazenda-patos {
   position: absolute;
-  top: 3px;
-  left: 6%;
+  top: 2px;
+  left: 4%;
   z-index: 2;
-  font-size: 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
   line-height: 1;
   pointer-events: none;
-  animation: vista-pato 16s linear infinite;
+  animation: vista-patos 22s linear infinite;
   filter: drop-shadow(0 2px 2px rgba(0, 40, 80, 0.3));
   will-change: transform;
 }
-@keyframes vista-pato {
+.vista-fazenda-patos .patos-grande {
+  font-size: 1.55rem;
+  animation: vista-boiar 1.6s ease-in-out infinite;
+}
+.vista-fazenda-patos .patos-pequeno {
+  font-size: 0.72rem;
+  animation: vista-boiar 1.6s ease-in-out infinite;
+}
+.vista-fazenda-patos .patos-pequeno:nth-child(3) { animation-delay: -0.25s; }
+.vista-fazenda-patos .patos-pequeno:nth-child(4) { animation-delay: -0.5s; }
+.vista-fazenda-patos .patos-pequeno:nth-child(5) { animation-delay: -0.75s; }
+.vista-fazenda-patos .patos-pequeno:nth-child(6) { animation-delay: -1s; }
+.vista-fazenda-patos .patos-pequeno:nth-child(7) { animation-delay: -1.25s; }
+@keyframes vista-patos {
   0% { transform: translateX(0) scaleX(-1); }
-  47% { transform: translateX(105px) scaleX(-1); }
-  53% { transform: translateX(105px) scaleX(1); }
+  47% { transform: translateX(150px) scaleX(-1); }
+  53% { transform: translateX(150px) scaleX(1); }
   100% { transform: translateX(0) scaleX(1); }
+}
+@keyframes vista-boiar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1.5px); }
 }
 .vista-fazenda-tanque-vazio {
   position: absolute;
@@ -812,6 +832,7 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   .vista-fazenda-plantinha,
   .vista-fazenda-peixe,
   .vista-fazenda-pato,
+  .vista-fazenda-patos,
   .vista-fazenda-galinha-corpo,
   .vista-fazenda-pintinho,
   .vista-fazenda-canteiro.pronto,

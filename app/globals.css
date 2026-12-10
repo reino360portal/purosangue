@@ -523,6 +523,17 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   gap: 1px;
   line-height: 1;
   pointer-events: none;
+  animation: vista-passeio 30s linear infinite;
+  will-change: transform;
+}
+/* Passeio da galinha: atravessa o topo do campo de um lado pro
+   outro e volta — o scaleX espelha o grupinho (o pintinho, que
+   está dentro do mesmo contêiner, vai sempre atrás dela). */
+@keyframes vista-passeio {
+  0% { transform: translateX(0) scaleX(-1); }
+  47% { transform: translateX(185px) scaleX(-1); }
+  53% { transform: translateX(185px) scaleX(1); }
+  100% { transform: translateX(0) scaleX(1); }
 }
 .vista-fazenda-galinha-corpo {
   display: inline-block;
@@ -761,13 +772,19 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   filter: drop-shadow(0 2px 2px rgba(0, 40, 80, 0.3));
   will-change: transform;
 }
+/* A máscara dissolve a parte de baixo (os pezinhos!) na água —
+   dá a impressão de que estão MERGULHADOS, nadando de verdade. */
 .vista-fazenda-patos .patos-grande {
   font-size: 1.55rem;
   animation: vista-boiar 1.6s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 86%);
+  mask-image: linear-gradient(180deg, #000 52%, transparent 86%);
 }
 .vista-fazenda-patos .patos-pequeno {
   font-size: 0.72rem;
   animation: vista-boiar 1.6s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(180deg, #000 48%, transparent 84%);
+  mask-image: linear-gradient(180deg, #000 48%, transparent 84%);
 }
 .vista-fazenda-patos .patos-pequeno:nth-child(3) { animation-delay: -0.25s; }
 .vista-fazenda-patos .patos-pequeno:nth-child(4) { animation-delay: -0.5s; }
@@ -833,6 +850,7 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   .vista-fazenda-peixe,
   .vista-fazenda-pato,
   .vista-fazenda-patos,
+  .vista-fazenda-galinha,
   .vista-fazenda-galinha-corpo,
   .vista-fazenda-pintinho,
   .vista-fazenda-canteiro.pronto,

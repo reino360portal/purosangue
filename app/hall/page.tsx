@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
 import { formatG } from '../../lib/catalogo';
 import { nomeRaca } from '../../lib/racas';
+import { useLang } from '../../lib/i18n';
 
 interface Campeao {
   domingo: string;
@@ -50,8 +51,8 @@ function proximoDomingo19h(): Date {
   return new Date(`${iso}T19:00:00-04:00`);
 }
 
-function formataContagem(ms: number): string {
-  if (ms <= 0) return '🏁 O Grande Prêmio está acontecendo!';
+function formataContagem(ms: number, acontecendo: string): string {
+  if (ms <= 0) return acontecendo;
   const s = Math.floor(ms / 1000);
   const d = Math.floor(s / 86400);
   const h = Math.floor((s % 86400) / 3600);
@@ -64,6 +65,9 @@ function formataContagem(ms: number): string {
 }
 
 export default function HallPage() {
+  const { lang, t } = useLang();
+  const acontecendoRef = useRef(t.hallAcontecendo);
+  acontecendoRef.current = t.hallAcontecendo;
   const [carregando, setCarregando] = useState(true);
   const [campeoes, setCampeoes] = useState<Campeao[]>([]);
   const [lider, setLider] = useState<Lider | null>(null);
@@ -71,7 +75,10 @@ export default function HallPage() {
 
   useEffect(() => {
     const alvo = proximoDomingo19h();
-    const tick = () => setRestante(formataContagem(alvo.getTime() - Date.now()));
+    const tick = () =>
+      setRestante(
+        formataContagem(alvo.getTime() - Date.now(), acontecendoRef.current),
+      );
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
@@ -115,7 +122,7 @@ export default function HallPage() {
             const h = cavalo.get(r.horse_id as string);
             return {
               domingo: r.domingo as string,
-              horse_nome: (h?.nome as string) ?? 'Cavalo',
+              horse_nome: (h?.nome as string) ?? 'Horse',
               breed: (h?.breed as string) ?? '',
               haras_nome: haras.get((h?.owner_id as string) ?? '') ?? '',
               premio_g: r.premio_g as number,
@@ -131,18 +138,17 @@ export default function HallPage() {
     <>
       <div className="hero">
         <h1>
-          Hall da <em>Fama</em>
+          {t.hallTituloA} <em>{t.hallTituloB}</em>
         </h1>
         <p>
-          Conheça os cavalos que viraram lenda: os campeões do{' '}
-          <strong>Grande Prêmio de domingo</strong>, o evento oficial da
-          semana. A temporada guarda esses nomes para sempre.
+          {t.hallHeroA} <strong>{t.hallHeroB}</strong>
+          {t.hallHeroC}
         </p>
       </div>
 
       <section className="card destaque" style={{ textAlign: 'center' }}>
         <p className="small muted" style={{ margin: 0 }}>
-          PRÓXIMO GRANDE PRÊMIO — DOMINGO, 19H
+          {t.proximoGP}
         </p>
         <p
           style={{
@@ -157,30 +163,30 @@ export default function HallPage() {
         </p>
         <p style={{ marginBottom: 0 }}>
           <Link className="btn" href="/corridas">
-            🏆 Inscrever meu cavalo
+            {t.inscreverCavalo}
           </Link>
         </p>
       </section>
 
       {lider && (
         <section style={{ marginTop: '2rem' }}>
-          <h2>👑 Cavalo de Ouro (atual)</h2>
+          <h2>{t.cavaloOuroAtual}</h2>
           <div className="card destaque">
             <h3 style={{ marginTop: 0 }}>
               👑 {lider.horse_nome}
-              {lider.wins >= 3 ? '' : ' — líder provisório'}
+              {lider.wins >= 3 ? '' : ` ${t.liderProvisorio}`}
             </h3>
             <p className="muted">
-              {nomeRaca(lider.breed)} • Haras {lider.haras_nome}
+              {nomeRaca(lider.breed, lang)} • {t.harasPalavra}{' '}
+              {lider.haras_nome}
             </p>
             <p>
-              🏆 {lider.wins} vitória(s) na temporada • Valor:{' '}
+              🏆 {lider.wins} {t.vitoriasTemporadaValor}{' '}
               {formatG(lider.valor_mercado_g)}
             </p>
             {lider.wins < 3 && (
               <p className="small muted">
-                A coroa é oficial a partir de 3 vitórias — a disputa está
-                aberta!
+                {t.coroaNota}
               </p>
             )}
           </div>
@@ -188,21 +194,19 @@ export default function HallPage() {
       )}
 
       <section style={{ marginTop: '2rem' }}>
-        <h2>🏆 Galeria de Lendas — Campeões do Grande Prêmio</h2>
+        <h2>{t.galeriaTitulo}</h2>
         {carregando ? (
-          <p className="muted">Carregando as lendas...</p>
+          <p className="muted">{t.carregandoLendas}</p>
         ) : campeoes.length === 0 ? (
           <div className="card" style={{ textAlign: 'center' }}>
             <p style={{ fontSize: '2.2rem', margin: '0.5rem 0' }}>🐎</p>
-            <h3>A primeira lenda será coroada no domingo</h3>
+            <h3>{t.primeiraLenda}</h3>
             <p className="muted">
-              Ainda nenhum Grande Prêmio foi disputado. O primeiro acontece
-              neste domingo, às 19h — inscreva seu cavalo e entre para a
-              história como a primeira lenda do Puro Sangue.
+              {t.primeiraLendaTexto}
             </p>
             <p>
               <Link className="btn secondary" href="/corridas">
-                Ir para a Arena de Corridas
+                {t.irArena}
               </Link>
             </p>
           </div>
@@ -212,16 +216,16 @@ export default function HallPage() {
               <article className="card destaque" key={c.domingo}>
                 <h3 style={{ marginTop: 0 }}>🏆 {c.horse_nome}</h3>
                 <p className="muted">
-                  {c.breed ? `${nomeRaca(c.breed)} • ` : ''}Haras {c.haras_nome}
+                  {c.breed ? `${nomeRaca(c.breed, lang)} • ` : ''}
+                  {t.harasPalavra} {c.haras_nome}
                 </p>
                 <p>
-                  Campeão do Grande Prêmio de{' '}
-                  {new Date(c.domingo + 'T12:00:00').toLocaleDateString('pt-BR', {
-                    day: '2-digit',
-                    month: 'long',
-                    year: 'numeric',
-                  })}{' '}
-                  · Prêmio: {formatG(c.premio_g)}
+                  {t.campeaoDe}{' '}
+                  {new Date(c.domingo + 'T12:00:00').toLocaleDateString(
+                    lang === 'en' ? 'en-US' : 'pt-BR',
+                    { day: '2-digit', month: 'long', year: 'numeric' },
+                  )}{' '}
+                  · {t.premioLabel} {formatG(c.premio_g)}
                 </p>
               </article>
             ))}

@@ -17,6 +17,7 @@ export const AJUDA_MINUTOS = 30; // tempo que a rega adianta nos plantios
 export interface Cultura {
   slug: string;
   nome: string;
+  nomeEn: string;
   emoji: string;
   tempoHoras: number; // tempo real até poder colher
   custoSemente: number; // G$
@@ -26,12 +27,12 @@ export interface Cultura {
 }
 
 export const CULTURAS: Cultura[] = [
-  { slug: 'cenoura', nome: 'Cenoura', emoji: '🥕', tempoHoras: 2, custoSemente: 20, colheitaQtd: 6, precoVenda: 8, energiaCavalo: 10 },
-  { slug: 'milho', nome: 'Milho', emoji: '🌽', tempoHoras: 4, custoSemente: 35, colheitaQtd: 6, precoVenda: 12, energiaCavalo: 15 },
-  { slug: 'capim', nome: 'Capim', emoji: '🌱', tempoHoras: 3, custoSemente: 15, colheitaQtd: 8, precoVenda: 6, energiaCavalo: 12 },
-  { slug: 'trigo', nome: 'Trigo', emoji: '🌾', tempoHoras: 6, custoSemente: 40, colheitaQtd: 6, precoVenda: 15, energiaCavalo: 18 },
-  { slug: 'aveia', nome: 'Aveia', emoji: '🌾', tempoHoras: 8, custoSemente: 50, colheitaQtd: 5, precoVenda: 18, energiaCavalo: 20 },
-  { slug: 'alfafa', nome: 'Alfafa', emoji: '🌿', tempoHoras: 12, custoSemente: 80, colheitaQtd: 5, precoVenda: 25, energiaCavalo: 30 },
+  { slug: 'cenoura', nome: 'Cenoura', nomeEn: 'Carrot', emoji: '🥕', tempoHoras: 2, custoSemente: 20, colheitaQtd: 6, precoVenda: 8, energiaCavalo: 10 },
+  { slug: 'milho', nome: 'Milho', nomeEn: 'Corn', emoji: '🌽', tempoHoras: 4, custoSemente: 35, colheitaQtd: 6, precoVenda: 12, energiaCavalo: 15 },
+  { slug: 'capim', nome: 'Capim', nomeEn: 'Grass', emoji: '🌱', tempoHoras: 3, custoSemente: 15, colheitaQtd: 8, precoVenda: 6, energiaCavalo: 12 },
+  { slug: 'trigo', nome: 'Trigo', nomeEn: 'Wheat', emoji: '🌾', tempoHoras: 6, custoSemente: 40, colheitaQtd: 6, precoVenda: 15, energiaCavalo: 18 },
+  { slug: 'aveia', nome: 'Aveia', nomeEn: 'Oats', emoji: '🌾', tempoHoras: 8, custoSemente: 50, colheitaQtd: 5, precoVenda: 18, energiaCavalo: 20 },
+  { slug: 'alfafa', nome: 'Alfafa', nomeEn: 'Alfalfa', emoji: '🌿', tempoHoras: 12, custoSemente: 80, colheitaQtd: 5, precoVenda: 25, energiaCavalo: 30 },
 ];
 
 export function culturaPorSlug(slug: string): Cultura | undefined {
@@ -41,6 +42,7 @@ export function culturaPorSlug(slug: string): Cultura | undefined {
 export interface EspeciePeixe {
   slug: string;
   nome: string;
+  nomeEn: string;
   emoji: string; // ícone lúdico da espécie
   tempoHoras: number; // tempo real até virar adulto (sem bônus)
   precoCompra: number; // G$ por alevino
@@ -48,9 +50,9 @@ export interface EspeciePeixe {
 }
 
 export const ESPECIES_PEIXE: EspeciePeixe[] = [
-  { slug: 'tilapia', nome: 'Tilápia', emoji: '🐟', tempoHoras: 24, precoCompra: 15, precoVenda: 40 },
-  { slug: 'tambaqui', nome: 'Tambaqui', emoji: '🐠', tempoHoras: 48, precoCompra: 40, precoVenda: 120 },
-  { slug: 'pirarucu', nome: 'Pirarucu', emoji: '🐟', tempoHoras: 96, precoCompra: 120, precoVenda: 400 },
+  { slug: 'tilapia', nome: 'Tilápia', nomeEn: 'Tilapia', emoji: '🐟', tempoHoras: 24, precoCompra: 15, precoVenda: 40 },
+  { slug: 'tambaqui', nome: 'Tambaqui', nomeEn: 'Tambaqui', emoji: '🐠', tempoHoras: 48, precoCompra: 40, precoVenda: 120 },
+  { slug: 'pirarucu', nome: 'Pirarucu', nomeEn: 'Pirarucu', emoji: '🐟', tempoHoras: 96, precoCompra: 120, precoVenda: 400 },
 ];
 
 export function especiePorSlug(slug: string): EspeciePeixe | undefined {
@@ -129,6 +131,12 @@ export const ROTULO_FASE_PEIXE: Record<FasePeixe, string> = {
   adulto: 'Adulto',
 };
 
+export const ROTULO_FASE_PEIXE_EN: Record<FasePeixe, string> = {
+  alevino: 'Fingerling',
+  juvenil: 'Juvenile',
+  adulto: 'Adult',
+};
+
 export const EMOJI_FASE_PEIXE: Record<FasePeixe, string> = {
   alevino: '🫧',
   juvenil: '🐟',
@@ -185,7 +193,38 @@ export const ERROS_FAZENDINHA: Record<string, string> = {
   sem_ovos: 'Ainda não há ovos para coletar. As galinhas levam 6h para pôr!',
 };
 
-export function mensagemErroFazendinha(codigo: string | null | undefined): string {
+export const ERROS_FAZENDINHA_EN: Record<string, string> = {
+  sem_login: 'Log in to continue.',
+  sem_saldo: 'Insufficient G$ balance.',
+  canteiro_ocupado: 'This bed is already planted.',
+  canteiro_invalido: 'Invalid bed.',
+  cultura_invalida: 'Invalid crop.',
+  especie_invalida: 'Invalid species.',
+  quantidade_invalida: 'Invalid quantity (1 to 100).',
+  nao_pronto: 'Not ready to harvest yet.',
+  nao_adulto: 'The fish are not adults yet.',
+  nao_encontrado: 'Not found — maybe already harvested or fished.',
+  sem_estoque: 'Insufficient stock to sell that quantity.',
+  item_invalido: 'This item cannot be sold here.',
+  sem_racao: 'You have no fish feed. Make it with corn 🌽 or buy it in the Store.',
+  sem_milho: 'You need 3 🌽 corn to make the feed.',
+  sem_item: 'You do not have this item in stock.',
+  energia_cheia: 'This horse already has full energy.',
+  cavalo_alheio: 'This horse is not yours.',
+  propria_fazenda: 'You cannot water your own farm.',
+  ja_ajudou: 'You already watered this farm today. Come back tomorrow!',
+  muitas_galinhas: 'You already have the maximum of 10 hens in the coop.',
+  sem_ovos: 'No eggs to collect yet. Hens take 6h to lay!',
+};
+
+export function mensagemErroFazendinha(
+  codigo: string | null | undefined,
+  lang: 'pt' | 'en' = 'pt',
+): string {
+  if (lang === 'en') {
+    if (!codigo) return 'Could not complete. Try again.';
+    return ERROS_FAZENDINHA_EN[codigo] ?? 'Could not complete. Try again.';
+  }
   if (!codigo) return 'Não foi possível concluir. Tente de novo.';
   return ERROS_FAZENDINHA[codigo] ?? 'Não foi possível concluir. Tente de novo.';
 }

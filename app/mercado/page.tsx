@@ -8,6 +8,7 @@ import { nomeRaca } from '../../lib/racas';
 import { fotoRaca } from '../../lib/fotos-racas';
 import { refPreco } from '../../lib/mercado';
 import SeloClasse from '../../components/SeloClasse';
+import { useLang } from '../../lib/i18n';
 import type { Horse, MarketListing } from '../../lib/types';
 
 interface ListingComCavalo extends MarketListing {
@@ -16,6 +17,7 @@ interface ListingComCavalo extends MarketListing {
 }
 
 export default function MercadoPage() {
+  const { lang, t } = useLang();
   const [carregando, setCarregando] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
   const [listings, setListings] = useState<ListingComCavalo[]>([]);
@@ -68,35 +70,34 @@ export default function MercadoPage() {
     });
     setOcupado(false);
     if (error) {
-      setErro(error.message.replace(/^.*?:\s*/, '') || 'Não foi possível concluir.');
+      setErro(error.message.replace(/^.*?:\s*/, '') || t.erroGenerico);
       return;
     }
-    setMsg('Compra concluída no Mercado! O cavalo já está no seu plantel.');
+    setMsg(t.compraMercadoOk);
     carregar();
   }
 
   if (!isSupabaseConfigured()) {
     return (
       <>
-        <h1>Mercado entre jogadores</h1>
-        <p className="notice">O Mercado será ativado com o banco de dados.</p>
+        <h1>
+          {t.mercadoTituloA} {t.mercadoTituloB}
+        </h1>
+        <p className="notice">{t.mercadoNaoConfigurado}</p>
       </>
     );
   }
-  if (carregando) return <p className="muted">Carregando o Mercado...</p>;
+  if (carregando) return <p className="muted">{t.carregandoMercado}</p>;
 
   return (
     <>
       <div className="hero">
         <h1>
-          Mercado entre <em>jogadores</em>
+          {t.mercadoTituloA} <em>{t.mercadoTituloB}</em>
         </h1>
         <p>
-          Criadores negociam cavalos entre si — <strong>sempre em G$</strong>,
-          a moeda virtual do jogo. Comissão de 5% em G$ sobre a venda
-          (queimada — não é dinheiro real). O selo em cada anúncio compara o
-          preço com o valor de mercado do cavalo: verde é preço justo,
-          vermelho está acima do valor.
+          {t.mercadoIntroA} <strong>{t.mercadoIntroB}</strong>
+          {t.mercadoIntroC}
         </p>
       </div>
 
@@ -105,14 +106,13 @@ export default function MercadoPage() {
 
       {listings.length === 0 ? (
         <p className="muted">
-          Nenhum cavalo à venda no momento. Anuncie o seu em{' '}
-          <Link href="/haras">Meu Haras</Link>!
+          {t.mercadoVazioA} <Link href="/haras">{t.meuHaras}</Link>!
         </p>
       ) : (
         <div className="grid">
           {listings.map((l) => {
             const ref = l.cavalo
-              ? refPreco(l.preco_g, l.cavalo.valor_mercado_g)
+              ? refPreco(l.preco_g, l.cavalo.valor_mercado_g, lang)
               : null;
             const meu = userId !== null && l.seller_id === userId;
             return (
@@ -121,22 +121,22 @@ export default function MercadoPage() {
                   <img
                     className="foto-cavalo"
                     src={fotoRaca(l.cavalo.breed)}
-                    alt={`${l.cavalo.nome} — ${nomeRaca(l.cavalo.breed)}`}
+                    alt={`${l.cavalo.nome} — ${nomeRaca(l.cavalo.breed, lang)}`}
                     loading="lazy"
                   />
                 ) : null}
                 <h3>
-                  {l.cavalo?.nome || 'Cavalo'}{' '}
+                  {l.cavalo?.nome || t.cavalo}{' '}
                   {l.cavalo && <SeloClasse cavalo={l.cavalo} />}
                 </h3>
                 <p className="small muted">
                   {l.cavalo
-                    ? `${nomeRaca(l.cavalo.breed)} — ${l.cavalo.pelagem} — ${l.cavalo.wins} vitórias`
+                    ? `${nomeRaca(l.cavalo.breed, lang)} — ${l.cavalo.pelagem} — ${l.cavalo.wins} ${l.cavalo.wins === 1 ? t.vitoria : t.vitorias}`
                     : ''}
                   {l.vendedor ? (
                     <>
                       <br />
-                      Haras {l.vendedor}
+                      {t.harasPalavra} {l.vendedor}
                     </>
                   ) : null}
                 </p>
@@ -157,14 +157,14 @@ export default function MercadoPage() {
                   )}
                 </p>
                 {meu ? (
-                  <p className="small muted">Seu anúncio</p>
+                  <p className="small muted">{t.seuAnuncio}</p>
                 ) : userId ? (
                   <button className="btn" disabled={ocupado} onClick={() => comprar(l)}>
-                    Comprar
+                    {t.comprar}
                   </button>
                 ) : (
                   <Link className="btn secondary" href="/entrar">
-                    Entrar para comprar
+                    {t.entrarComprar}
                   </Link>
                 )}
               </div>

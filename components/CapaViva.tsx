@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../lib/i18n';
 import { getSupabase, isSupabaseConfigured } from '../lib/supabase';
 
@@ -37,8 +37,11 @@ function proximoDomingo19h(): Date {
   return new Date(`${iso}T19:00:00-04:00`);
 }
 
-function formataContagem(ms: number): string {
-  if (ms <= 0) return '🏁 acontecendo agora!';
+function formataContagem(
+  ms: number,
+  rotulos: { faltam: string; acontecendo: string },
+): string {
+  if (ms <= 0) return rotulos.acontecendo;
   const s = Math.floor(ms / 1000);
   const d = Math.floor(s / 86400);
   const h = Math.floor((s % 86400) / 3600);
@@ -46,18 +49,29 @@ function formataContagem(ms: number): string {
   const seg = s % 60;
   const p = (n: number) => String(n).padStart(2, '0');
   return d > 0
-    ? `faltam ${d}d · ${p(h)}:${p(m)}:${p(seg)}`
-    : `faltam ${p(h)}:${p(m)}:${p(seg)}`;
+    ? `${rotulos.faltam} ${d}d · ${p(h)}:${p(m)}:${p(seg)}`
+    : `${rotulos.faltam} ${p(h)}:${p(m)}:${p(seg)}`;
 }
 
 export default function CapaViva() {
   const { t } = useLang();
   const [contagem, setContagem] = useState('');
+  const rotulosRef = useRef({
+    faltam: t.faltam,
+    acontecendo: t.gpAcontecendo,
+    haras: t.harasPalavra,
+  });
+  rotulosRef.current = {
+    faltam: t.faltam,
+    acontecendo: t.gpAcontecendo,
+    haras: t.harasPalavra,
+  };
   const [vencedor, setVencedor] = useState<string | null>(null);
 
   useEffect(() => {
     const alvo = proximoDomingo19h();
-    const tick = () => setContagem(formataContagem(alvo.getTime() - Date.now()));
+    const tick = () =>
+      setContagem(formataContagem(alvo.getTime() - Date.now(), rotulosRef.current));
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
@@ -89,7 +103,7 @@ export default function CapaViva() {
           .select('haras_nome')
           .eq('id', h.owner_id as string)
           .single();
-        if (p?.haras_nome) txt += ` (Haras ${p.haras_nome as string})`;
+        if (p?.haras_nome) txt += ` (${rotulosRef.current.haras} ${p.haras_nome as string})`;
         setVencedor(txt);
       } catch {
         // Degrada graciosamente: o ticker mostra apenas o texto fixo.
@@ -98,7 +112,7 @@ export default function CapaViva() {
   }, []);
 
   return (
-    <section className="capa-viva" aria-label="Transmissão Puro Sangue">
+    <section className="capa-viva" aria-label={t.transmissao}>
       <div className="capa-viva-topo">
         <span className="capa-viva-selo">
           <span className="capa-viva-ponto" aria-hidden="true" />
@@ -113,7 +127,7 @@ export default function CapaViva() {
         {vencedor && (
           <>
             {' '}
-            · 🏆 Último vencedor do GP: <strong>{vencedor}</strong>
+            · 🏆 {t.ultimoVencedorGP} <strong>{vencedor}</strong>
           </>
         )}
       </p>

@@ -13,6 +13,7 @@ import {
   AJUDA_BONUS_G,
   EMOJI_FASE_PEIXE,
   ROTULO_FASE_PEIXE,
+  ROTULO_FASE_PEIXE_EN,
   culturaPorSlug,
   especiePorSlug,
   fasePeixe,
@@ -22,6 +23,7 @@ import {
   type Plantio,
 } from '../../../lib/fazendinha';
 import type { Horse } from '../../../lib/types';
+import { useLang } from '../../../lib/i18n';
 
 interface Cuidador {
   nome: string;
@@ -36,6 +38,7 @@ export default function VisitarHarasPage({
 }: {
   params: { id: string };
 }) {
+  const { lang, t } = useLang();
   const [nome, setNome] = useState<string>('');
   const [dono, setDono] = useState<string>('');
   const [videoUrl, setVideoUrl] = useState<string>('');
@@ -119,27 +122,26 @@ export default function VisitarHarasPage({
     });
     setAjudando(false);
     if (error) {
-      setErroAjuda('Não foi possível regar agora. Tente de novo.');
+      setErroAjuda(t.erroRegar);
       return;
     }
     const res = data as { ok?: boolean; erro?: string } | null;
     if (res && res.ok === false) {
-      setErroAjuda(mensagemErroFazendinha(res.erro));
+      setErroAjuda(mensagemErroFazendinha(res.erro, lang));
       return;
     }
     setMsgAjuda(
-      `💧 Você regou a fazendinha e ganhou ${formatG(AJUDA_BONUS_G)}! Os plantios foram adiantados em 30 minutos.`,
+      `${t.regouA} ${formatG(AJUDA_BONUS_G)}${t.regouB}`,
     );
   }
 
-  if (estado === 'carregando') return <p className="muted">Carregando...</p>;
+  if (estado === 'carregando') return <p className="muted">{t.carregando}</p>;
   if (estado === 'nao-encontrado')
     return (
       <>
-        <h1>Haras não encontrado</h1>
+        <h1>{t.harasNaoEncontrado}</h1>
         <p className="notice">
-          Este haras não existe ou ainda não é público.{' '}
-          <Link href="/visitar">Ver todos os haras</Link>
+          {t.harasNaoExiste} <Link href="/visitar">{t.verTodosHaras}</Link>
         </p>
       </>
     );
@@ -150,34 +152,34 @@ export default function VisitarHarasPage({
   return (
     <>
       <p className="small">
-        <Link href="/visitar">← Todos os haras</Link>
+        <Link href="/visitar">{t.todosHaras}</Link>
       </p>
       <h1>
         {nome} {vip && <span className="badge vip">VIP</span>}
       </h1>
       {dono ? (
         <p style={{ marginTop: '-0.4rem' }}>
-          👤 Proprietário: <strong>{dono}</strong>
+          👤 {t.proprietario}: <strong>{dono}</strong>
         </p>
       ) : null}
       <div className="stats">
         <div className="stat">
           <b>{horses.length}</b>
-          <span>Cavalos no plantel</span>
+          <span>{t.cavalosPlantel}</span>
         </div>
         <div className="stat">
           <b>{vitorias}</b>
-          <span>Vitórias</span>
+          <span>{t.vitoriasTitulo}</span>
         </div>
         <div className="stat">
           <b>{formatG(patrimonio)}</b>
-          <span>Patrimônio do plantel</span>
+          <span>{t.patrimonioPlantel}</span>
         </div>
       </div>
 
       {videoUrl ? (
         <>
-          <h2>🎬 Vídeo do haras</h2>
+          <h2>{t.videoHaras}</h2>
           <video
             src={videoUrl}
             autoPlay
@@ -196,14 +198,14 @@ export default function VisitarHarasPage({
             }}
           />
           <p className="small muted" style={{ textAlign: 'center' }}>
-            Toque no 🔊 do vídeo para assistir com som.
+            {t.toqueSom}
           </p>
         </>
       ) : null}
 
-      <h2>Plantel</h2>
+      <h2>{t.plantel}</h2>
       {horses.length === 0 ? (
-        <p className="muted">Este haras ainda não tem cavalos.</p>
+        <p className="muted">{t.semCavalosVisita}</p>
       ) : (
         <div className="grid">
           {horses.map((h) => (
@@ -212,42 +214,44 @@ export default function VisitarHarasPage({
                 <img
                   className="foto-cavalo"
                   src={fotoRaca(h.breed)}
-                  alt={`${h.nome} — ${nomeRaca(h.breed)}`}
+                  alt={`${h.nome} — ${nomeRaca(h.breed, lang)}`}
                   loading="lazy"
                 />
               ) : null}
               <h3>
                 {h.nome} <SeloClasse cavalo={h} />{' '}
-                {h.idade_meses < 12 && <span className="badge">Potro</span>}{' '}
+                {h.idade_meses < 12 && <span className="badge">{t.potro}</span>}{' '}
                 {h.wins >= 3 && (
-                  <span className="badge vip">Cavalo de Ouro</span>
+                  <span className="badge vip">{t.cavaloDeOuro}</span>
                 )}
               </h3>
               <p className="small muted">
-                {nomeRaca(h.breed)} — {h.pelagem} —{' '}
-                {h.sexo === 'M' ? 'Garanhão' : 'Égua'} —{' '}
+                {nomeRaca(h.breed, lang)} — {h.pelagem} —{' '}
+                {h.sexo === 'M' ? t.garanhao : t.egua} —{' '}
                 {h.idade_meses < 12
-                  ? `${h.idade_meses} meses`
-                  : `${Math.floor(h.idade_meses / 12)} anos`}
+                  ? `${h.idade_meses} ${t.mesesPalavra}`
+                  : `${Math.floor(h.idade_meses / 12)} ${t.anosPalavra}`}
               </p>
               <p className="small">
-                Pai: {h.sire_name || '—'} · Mãe: {h.dam_name || '—'}
+                {t.paiLabel} {h.sire_name || '—'} · {t.maeLabel}{' '}
+                {h.dam_name || '—'}
                 <br />
-                Vel. {h.velocidade} · Res. {h.resistencia} · Arr. {h.arranque}{' '}
-                · Temp. {h.temperamento}
+                {t.velCurto} {h.velocidade} · {t.resCurto} {h.resistencia} ·{' '}
+                {t.arrCurto} {h.arranque} · {t.tempCurto} {h.temperamento}
                 <br />
-                🏆 {h.wins} vitórias · Valor {formatG(h.valor_mercado_g)}
+                🏆 {h.wins} {h.wins === 1 ? t.vitoria : t.vitorias} ·{' '}
+                {t.valorLabel} {formatG(h.valor_mercado_g)}
                 <br />
-                ⚡ Energia: {energiaEfetiva(h)}/100
+                ⚡ {t.energiaLabel} {energiaEfetiva(h)}/100
               </p>
             </div>
           ))}
         </div>
       )}
 
-      <h2>Equipe do haras</h2>
+      <h2>{t.equipeTitulo}</h2>
       {cuidadores.length === 0 ? (
-        <p className="muted">Este haras ainda não tem cuidadores.</p>
+        <p className="muted">{t.semCuidadoresVisita}</p>
       ) : (
         <div className="grid">
           {cuidadores.map((c, i) => (
@@ -264,14 +268,12 @@ export default function VisitarHarasPage({
 
       {fazendaVisivel && (
         <>
-          <h2>🌱 Fazendinha</h2>
+          <h2>{t.fazendinhaVisita}</h2>
           {(plantiosVisita.length > 0 || lotesVisita.length > 0) && (
             <CenaFazendinha plantios={plantiosVisita} lotes={lotesVisita} />
           )}
           {plantiosVisita.length === 0 && lotesVisita.length === 0 ? (
-            <p className="muted">
-              Este haras ainda não plantou nada nem criou peixes.
-            </p>
+            <p className="muted">{t.semPlantioVisita}</p>
           ) : (
             <div className="grid">
               {plantiosVisita.map((p) => {
@@ -280,13 +282,12 @@ export default function VisitarHarasPage({
                 return (
                   <div className="card" key={p.id}>
                     <h3>
-                      {cultura?.emoji ?? '🌱'} Canteiro {p.canteiro} —{' '}
-                      {cultura?.nome ?? p.cultura}
+                      {cultura?.emoji ?? '🌱'} {t.canteiro} {p.canteiro} —{' '}
+                      {(lang === 'en' ? cultura?.nomeEn : cultura?.nome) ??
+                        p.cultura}
                     </h3>
                     <p className="small muted">
-                      {pronto
-                        ? '✅ Pronto para o dono colher!'
-                        : '🌱 Crescendo...'}
+                      {pronto ? t.prontoDono : t.crescendo}
                     </p>
                   </div>
                 );
@@ -297,12 +298,17 @@ export default function VisitarHarasPage({
                 return (
                   <div className="card" key={l.id}>
                     <h3>
-                      {especie?.emoji ?? '🐟'} Tanque — {especie?.nome ?? l.especie}{' '}
+                      {especie?.emoji ?? '🐟'} {t.tanque} —{' '}
+                      {(lang === 'en' ? especie?.nomeEn : especie?.nome) ??
+                        l.especie}{' '}
                       × {l.quantidade}
                     </h3>
                     <p className="small muted">
-                      {EMOJI_FASE_PEIXE[fase]} Fase: {ROTULO_FASE_PEIXE[fase]}
-                      {fase === 'adulto' ? ' — prontos para pescar!' : ''}
+                      {EMOJI_FASE_PEIXE[fase]} {t.fase}{' '}
+                      {lang === 'en'
+                        ? ROTULO_FASE_PEIXE_EN[fase]
+                        : ROTULO_FASE_PEIXE[fase]}
+                      {fase === 'adulto' ? ` ${t.prontosPescar}` : ''}
                     </p>
                   </div>
                 );
@@ -312,7 +318,8 @@ export default function VisitarHarasPage({
           {visitanteId && visitanteId !== params.id && (
             <p style={{ marginTop: '0.8rem' }}>
               <button className="btn" onClick={regar} disabled={ajudando}>
-                💧 Regar e ajudar (+{formatG(AJUDA_BONUS_G)})
+                {t.regarBotao}
+                {formatG(AJUDA_BONUS_G)})
               </button>
             </p>
           )}

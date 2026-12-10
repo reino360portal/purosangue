@@ -16,9 +16,9 @@ export default function Cabecalho() {
       <div className="topo-inner">
         <Link className="marca" href="/">
           <span className="nome">
-            Puro <em>Sangue</em>
+            {t.marcaParte1} <em>{t.marcaParte2}</em>
           </span>
-          <span className="sub">Haras &amp; Corridas de Cavalos</span>
+          <span className="sub">{t.marcaSub}</span>
         </Link>
         <nav className="menu">
           <Link href="/">{t.inicio}</Link>

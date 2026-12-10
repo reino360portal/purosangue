@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import RegistrarSW from '../components/RegistrarSW';
 import Cabecalho from '../components/Cabecalho';
+import Rodape from '../components/Rodape';
 import { LanguageProvider } from '../lib/i18n';
 
 export const metadata: Metadata = {
@@ -36,20 +37,7 @@ export default function RootLayout({
         <LanguageProvider>
           <Cabecalho />
           <main>{children}</main>
-          <footer className="rodape">
-          <div className="inner">
-            <p>
-              <strong>Puro Sangue — Haras &amp; Corridas de Cavalos.</strong>{' '}
-              Jogo de criação e corridas de cavalos. As corridas não são
-              aposta em dinheiro; não há depósito nem saque — o G$ é a moeda
-              virtual do jogo, sem conversão para dinheiro real.
-            </p>
-            <p className="small muted">
-              Música da capa: “Hoedown”, de Jason Shaw — audionautix.com
-              (licença CC BY 3.0).
-            </p>
-          </div>
-          </footer>
+          <Rodape />
         </LanguageProvider>
       </body>
     </html>

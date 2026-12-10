@@ -11,10 +11,10 @@ export const ATRIBUTO_MAXIMO = 99;
 
 export type AtributoTreinavel = 'velocidade' | 'resistencia' | 'arranque';
 
-export const ATRIBUTOS_TREINAVEIS: { id: AtributoTreinavel; rotulo: string }[] = [
-  { id: 'velocidade', rotulo: 'Velocidade' },
-  { id: 'resistencia', rotulo: 'Resistência' },
-  { id: 'arranque', rotulo: 'Arranque' },
+export const ATRIBUTOS_TREINAVEIS: { id: AtributoTreinavel; rotulo: string; rotuloEn: string }[] = [
+  { id: 'velocidade', rotulo: 'Velocidade', rotuloEn: 'Speed' },
+  { id: 'resistencia', rotulo: 'Resistência', rotuloEn: 'Stamina' },
+  { id: 'arranque', rotulo: 'Arranque', rotuloEn: 'Start' },
 ];
 
 interface ComTreino {

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
 import { formatG } from '../../lib/catalogo';
+import { useLang } from '../../lib/i18n';
 
 interface HarasResumo {
   id: string;
@@ -17,6 +18,7 @@ interface HarasResumo {
 
 // Lista pública de haras: qualquer pessoa pode visitar o haras dos outros.
 export default function VisitarPage() {
+  const { t } = useLang();
   const [haras, setHaras] = useState<HarasResumo[]>([]);
   const [carregando, setCarregando] = useState(true);
 
@@ -62,15 +64,12 @@ export default function VisitarPage() {
 
   return (
     <>
-      <h1>Visitar Haras</h1>
-      <p className="muted">
-        Conheça os haras da comunidade: plantel, potros, equipe e conquistas.
-        Toque em um haras para visitar.
-      </p>
+      <h1>{t.visite}</h1>
+      <p className="muted">{t.visitarIntro}</p>
       {carregando ? (
-        <p className="muted">Carregando...</p>
+        <p className="muted">{t.carregando}</p>
       ) : haras.length === 0 ? (
-        <p className="notice">Nenhum haras fundado ainda.</p>
+        <p className="notice">{t.nenhumHaras}</p>
       ) : (
         <div className="grid">
           {haras.map((h) => (
@@ -83,16 +82,17 @@ export default function VisitarPage() {
               </h3>
               {h.dono_nome ? (
                 <p className="small" style={{ margin: '0 0 0.3rem' }}>
-                  👤 Proprietário: <strong>{h.dono_nome}</strong>
+                  👤 {t.proprietario}: <strong>{h.dono_nome}</strong>
                 </p>
               ) : null}
               <p className="small muted">
-                🐴 {h.cavalos} cavalos · 🏆 {h.vitorias} vitórias · Patrimônio{' '}
+                🐴 {h.cavalos} {t.cavalosPalavra} · 🏆 {h.vitorias}{' '}
+                {h.vitorias === 1 ? t.vitoria : t.vitorias} · {t.patrimonio}{' '}
                 {formatG(h.patrimonio)}
               </p>
               <p>
                 <Link className="btn" href={`/visitar/${h.id}`}>
-                  Visitar este haras
+                  {t.visitarEste}
                 </Link>
               </p>
             </div>

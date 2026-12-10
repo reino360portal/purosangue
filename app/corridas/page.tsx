@@ -12,6 +12,7 @@ import {
   PREMIOS_POR_CLASSE,
 } from '../../lib/classes';
 import SeloClasse from '../../components/SeloClasse';
+import { useLang } from '../../lib/i18n';
 import { nomeRaca } from '../../lib/racas';
 import type { Horse, Profile } from '../../lib/types';
 
@@ -105,6 +106,7 @@ function proximoDomingoGP(): string {
 }
 
 export default function CorridasPage() {
+  const { lang, t } = useLang();
   const [carregando, setCarregando] = useState(true);
   const [logado, setLogado] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -231,7 +233,7 @@ export default function CorridasPage() {
         setGpUltimo(
           res.map((r) => ({
             posicao: r.posicao as number,
-            horse_nome: nomeCavalo.get(r.horse_id as string) ?? 'Cavalo',
+            horse_nome: nomeCavalo.get(r.horse_id as string) ?? 'Horse',
             haras_nome:
               nomeHaras.get(donoDoCavalo.get(r.horse_id as string) ?? '') ?? '',
             premio_g: r.premio_g as number,
@@ -250,10 +252,10 @@ export default function CorridasPage() {
       p_horse_id: cavaloId,
     });
     if (error) {
-      setGpErro(error.message.replace(/^.*?:\s*/, '') || 'Falha na inscrição.');
+      setGpErro(error.message.replace(/^.*?:\s*/, '') || t.gpFalha);
       return;
     }
-    setGpMsg('✅ Inscrição confirmada! Boa sorte no domingo, às 19h.');
+    setGpMsg(t.gpMsgOk);
     carregar();
   }
 
@@ -271,8 +273,7 @@ export default function CorridasPage() {
     if (error || !data) {
       setCorrendo(false);
       setErro(
-        error?.message?.replace(/^.*?:\s*/, '') ||
-          'Não foi possível realizar a corrida.',
+        error?.message?.replace(/^.*?:\s*/, '') || t.erroCorrida,
       );
       return;
     }
@@ -302,30 +303,31 @@ export default function CorridasPage() {
     }, duracao);
   }
 
-  if (carregando) return <p className="muted">Carregando a arena...</p>;
+  if (carregando) return <p className="muted">{t.carregandoArena}</p>;
+
+  const ordinal = (n: number) => {
+    if (lang !== 'en') return `${n}º`;
+    const sfx = ['th', 'st', 'nd', 'rd'];
+    const v = n % 100;
+    return n + (sfx[(v - 20) % 10] || sfx[v] || sfx[0]);
+  };
 
   const nomeDoCavalo = (id: string) =>
-    horses.find((h) => h.id === id)?.nome || 'Cavalo';
+    horses.find((h) => h.id === id)?.nome || t.cavalo;
 
   return (
     <>
       <div className="hero">
         <h1>
-          Arena de <em>Corridas</em>
+          {t.arenaTituloA} <em>{t.arenaTituloB}</em>
         </h1>
         <p>
-          Ponha seus cavalos na pista: pódio paga prêmio em G$, e o vencedor
-          fica mais valioso no mercado. Quem somar mais vitórias leva o
-          título de <strong>Cavalo de Ouro</strong> da temporada. As corridas
-          não são aposta em dinheiro — prêmios e valorização são em G$.{' '}
-          <strong>
-            Seus adversários são cavalos de outros jogadores reais
-          </strong>{' '}
-          — vença o plantel dos outros haras e faça o seu nome na arena!
+          {t.arenaTextoA} <strong>{t.cavaloDeOuro}</strong> {t.arenaTextoB}{' '}
+          <strong>{t.arenaTextoC}</strong> {t.arenaTextoD}
         </p>
         {profile && (
           <p>
-            <span className="badge">Saldo: {formatG(profile.saldo_g)}</span>{' '}
+            <span className="badge">{t.saldo} {formatG(profile.saldo_g)}</span>{' '}
             <span className="badge">{profile.haras_nome}</span>
           </p>
         )}
@@ -337,25 +339,27 @@ export default function CorridasPage() {
         className="card destaque"
         style={{ margin: '0 0 1.5rem', padding: '1rem 1.2rem' }}
       >
-        <h2 style={{ marginTop: 0 }}>🏆 Grande Prêmio de Domingo — 19h</h2>
+        <h2 style={{ marginTop: 0 }}>{t.gpTitulo}</h2>
         <p>
-          O evento oficial da semana: inscreva <strong>1 cavalo</strong> e
-          dispute com os melhores haras da plataforma. Prêmios: 🥇{' '}
+          {t.gpTextoA} <strong>{t.gpTextoB}</strong> {t.gpTextoC} 🥇{' '}
           {formatG(5000)} · 🥈 {formatG(2000)} · 🥉 {formatG(1000)}. A corrida
           roda sozinha no domingo, às 19h — e o resultado aparece aqui.
         </p>
         <p className="muted">
-          Próxima corrida:{' '}
+          {t.proximaCorrida}{' '}
           <strong>
             {gpDomingo
-              ? new Date(gpDomingo + 'T12:00:00').toLocaleDateString('pt-BR', {
-                  weekday: 'long',
-                  day: '2-digit',
-                  month: 'long',
-                })
+              ? new Date(gpDomingo + 'T12:00:00').toLocaleDateString(
+                  lang === 'en' ? 'en-US' : 'pt-BR',
+                  {
+                    weekday: 'long',
+                    day: '2-digit',
+                    month: 'long',
+                  },
+                )
               : '...'}
           </strong>{' '}
-          · {gpInscritos} cavalo(s) inscrito(s)
+          · {gpInscritos} {t.cavalosInscritos}
         </p>
         {gpMsg && <p className="ok">{gpMsg}</p>}
         {gpErro && <p className="error">{gpErro}</p>}
@@ -364,9 +368,9 @@ export default function CorridasPage() {
             <p>
               ✅{' '}
               <strong>
-                {horses.find((h) => h.id === gpMeuCavalo)?.nome ?? 'Seu cavalo'}
+                {horses.find((h) => h.id === gpMeuCavalo)?.nome ?? t.seuCavalo}
               </strong>{' '}
-              já está inscrito neste Grande Prêmio. Boa sorte!
+              {t.gpInscritoPos}
             </p>
           ) : horses.length > 0 ? (
             <p>
@@ -385,33 +389,33 @@ export default function CorridasPage() {
               >
                 {horses.map((h) => (
                   <option key={h.id} value={h.id}>
-                    {h.nome} · energia {energiaEfetiva(h)}
+                    {h.nome} · {t.energiaPalavra} {energiaEfetiva(h)}
                     {energiaEfetiva(h) < ENERGIA_MINIMA_CORRIDA
-                      ? ' (cansado)'
+                      ? ` ${t.cansado}`
                       : ''}
                   </option>
                 ))}
               </select>{' '}
               <button className="btn" onClick={inscreverGP}>
-                🏆 Inscrever no Grande Prêmio
+                {t.inscreverGP}
               </button>
             </p>
           ) : (
-            <p className="muted">Você precisa de um cavalo para participar.</p>
+            <p className="muted">{t.precisaCavalo}</p>
           )
         ) : (
           <p>
             <Link className="btn" href="/cadastro">
-              Criar conta para participar
+              {t.criarContaParticipar}
             </Link>
           </p>
         )}
         {gpUltimo.length > 0 && (
           <>
             <h3>
-              Resultado do último Grande Prêmio (
+              {t.resultadoUltimoGP}
               {new Date(gpUltimoDomingo + 'T12:00:00').toLocaleDateString(
-                'pt-BR',
+                lang === 'en' ? 'en-US' : 'pt-BR',
               )}
               )
             </h3>
@@ -429,34 +433,34 @@ export default function CorridasPage() {
 
       {!logado ? (
         <div className="notice">
-          <p>Entre na sua conta para colocar seus cavalos na pista.</p>
+          <p>{t.entrarArena}</p>
           <p>
             <Link className="btn" href="/entrar">
-              Entrar
+              {t.entrar}
             </Link>{' '}
             <Link className="btn" href="/cadastro">
-              Criar conta
+              {t.criarConta}
             </Link>
           </p>
         </div>
       ) : horses.length === 0 ? (
         <div className="notice">
-          <p>Você ainda não tem cavalos no haras.</p>
+          <p>{t.semCavalosArena}</p>
           <p>
             <Link className="btn" href="/loja">
-              Ir para a Loja
+              {t.irLoja}
             </Link>
           </p>
         </div>
       ) : (
         <section>
-          <h2>Meus cavalos na pista</h2>
+          <h2>{t.meusCavalosPista}</h2>
           <div style={{ marginBottom: '1rem' }}>
             <p
               className="small"
               style={{ margin: '0 0 6px', fontWeight: 700 }}
             >
-              Distância da prova:
+              {t.distanciaProva}
             </p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {DISTANCIAS.map((d) => (
@@ -466,15 +470,15 @@ export default function CorridasPage() {
                   onClick={() => setDistancia(d.metros)}
                   disabled={correndo}
                 >
-                  {d.rotulo} · {d.apelido}
+                  {lang === 'en' ? d.rotuloEn : d.rotulo} ·{' '}
+                  {lang === 'en' ? d.apelidoEn : d.apelido}
                 </button>
               ))}
             </div>
             <p className="small muted" style={{ margin: '6px 0 0' }}>
-              Tiro curto premia o <strong>arranque</strong>; fundo premia a{' '}
-              <strong>resistência</strong>. Cada cavalo corre na prova da{' '}
-              <strong>própria classe</strong> — e classe alta paga prêmio
-              maior!
+              {t.distNotaA} <strong>{t.distNotaB}</strong>
+              {t.distNotaC} <strong>{t.distNotaD}</strong>
+              {t.distNotaE} <strong>{t.distNotaF}</strong> {t.distNotaG}
             </p>
           </div>
           <div className="grid">
@@ -492,22 +496,27 @@ export default function CorridasPage() {
                     : ''}
                 </h3>
                 <p className="muted">
-                  {nomeRaca(h.breed)} • {h.pelagem} • 🏆 {h.wins} vitória(s) •
-                  Valor: {formatG(h.valor_mercado_g)}
+                  {nomeRaca(h.breed, lang)} • {h.pelagem} • 🏆 {h.wins}{' '}
+                  {h.wins === 1 ? t.vitoria : t.vitorias} • {t.valorLabel}{' '}
+                  {formatG(h.valor_mercado_g)}
                 </p>
                 <p className="small muted">
-                  Prova da {INFO_CLASSE[classe].rotulo} · Prêmios: 🥇{' '}
+                  {t.provaDa}{' '}
+                  {lang === 'en'
+                    ? INFO_CLASSE[classe].rotuloEn
+                    : INFO_CLASSE[classe].rotulo}{' '}
+                  · {t.premiosLabel} 🥇{' '}
                   {formatG(premios[0])} · 🥈 {formatG(premios[1])} · 🥉{' '}
                   {formatG(premios[2])}
                 </p>
                 <p className="small muted">
-                  Velocidade {h.velocidade} • Resistência {h.resistencia} •
-                  Arranque {h.arranque}
+                  {t.velocidade} {h.velocidade} • {t.resistencia}{' '}
+                  {h.resistencia} • {t.arranque} {h.arranque}
                 </p>
                 <p className="small" style={{ fontWeight: 600, color: apto ? '#4ade80' : '#f87171' }}>
                   {apto
-                    ? `✓ Pode correr · energia ${energia}`
-                    : `✗ Precisa descansar · energia ${energia} (mín. ${ENERGIA_MINIMA_CORRIDA})`}
+                    ? `${t.podeCorrer} ${energia}`
+                    : `${t.precisaDescansarCorrida} ${energia} ${t.minEnergia} ${ENERGIA_MINIMA_CORRIDA})`}
                 </p>
                 <button
                   className="btn"
@@ -515,8 +524,8 @@ export default function CorridasPage() {
                   onClick={() => correr(h)}
                 >
                   {apto
-                    ? `🏁 Correr com ${h.nome}`
-                    : `😴 ${h.nome} está descansando`}
+                    ? `${t.correrCom} ${h.nome}`
+                    : `😴 ${h.nome} ${t.estaDescansando}`}
                 </button>
               </article>
               );
@@ -527,7 +536,7 @@ export default function CorridasPage() {
 
       {(correndo || (resultado && faixas.length > 0)) && cavaloCorrida && (
         <section style={{ marginTop: '2rem' }}>
-          <h2>🏁 Corrida — {cavaloCorrida.nome} em pista!</h2>
+          <h2>{t.corridaTitulo} {cavaloCorrida.nome} {t.emPista}</h2>
           <div>
             {faixas.map((f, i) => (
               <div key={`${f.nome}-${i}`} style={{ marginBottom: 10 }}>
@@ -538,7 +547,7 @@ export default function CorridasPage() {
                   {f.meu ? '⭐ ' : ''}
                   {f.nome}
                   {!f.meu && f.real && f.haras ? ` · ${f.haras}` : ''}
-                  {largou && !correndo ? ` — ${f.posicao}º` : ''}
+                  {largou && !correndo ? ` — ${ordinal(f.posicao)}` : ''}
                 </div>
                 <div
                   style={{
@@ -574,22 +583,26 @@ export default function CorridasPage() {
                 {resultado.posicao <= 3
                   ? MEDALHAS[resultado.posicao - 1]
                   : '🏁'}{' '}
-                {cavaloCorrida.nome} chegou em {resultado.posicao}º lugar!
+                {cavaloCorrida.nome} {t.chegouEm} {ordinal(resultado.posicao)}{' '}
+                {t.lugar}
               </strong>
               {resultado.classe && resultado.distancia && (
                 <div className="small" style={{ marginTop: 4 }}>
-                  Prova da Classe {resultado.classe} ·{' '}
-                  {resultado.distancia.toLocaleString('pt-BR')} m
+                  {t.corridaClasseA} {resultado.classe} {t.corridaClasseB} ·{' '}
+                  {resultado.distancia.toLocaleString(
+                    lang === 'en' ? 'en-US' : 'pt-BR',
+                  )}{' '}
+                  m
                 </div>
               )}
               {resultado.premio_g > 0 && (
-                <span> Prêmio: +{formatG(resultado.premio_g)}.</span>
+                <span> {t.premioLabel} +{formatG(resultado.premio_g)}.</span>
               )}
               {resultado.posicao === 1 && (
                 <span>
                   {' '}
-                  Vitória! Valor de mercado subiu +
-                  {formatG(resultado.ganho_valor_g)} (agora{' '}
+                  {t.vitoriaTextoA}
+                  {formatG(resultado.ganho_valor_g)} {t.agoraTexto}{' '}
                   {formatG(resultado.valor_mercado_g)}).
                 </span>
               )}
@@ -599,54 +612,53 @@ export default function CorridasPage() {
       )}
 
       <section style={{ marginTop: '2.5rem' }}>
-        <h2>👑 Ranking da Temporada — Cavalo de Ouro</h2>
+        <h2>{t.rankingTitulo}</h2>
         {ranking.length === 0 ? (
-          <p className="muted">
-            Nenhuma corrida ainda. Seja o primeiro a vencer!
-          </p>
+          <p className="muted">{t.rankingVazio}</p>
         ) : (
           <div className="grid">
             {ranking.map((r, i) => (
               <article className="card" key={`${r.horse_nome}-${i}`}>
                 <h3>
                   {i === 0 && r.wins >= 3 ? '👑 ' : ''}
-                  {i + 1}º — {r.horse_nome}
+                  {ordinal(i + 1)} — {r.horse_nome}
                 </h3>
                 <p className="muted">
-                  {nomeRaca(r.breed)} • Haras {r.haras_nome}
+                  {nomeRaca(r.breed, lang)} • {t.harasPalavra} {r.haras_nome}
                 </p>
                 <p>
-                  🏆 {r.wins} vitória(s) • Valor: {formatG(r.valor_mercado_g)}
+                  🏆 {r.wins} {r.wins === 1 ? t.vitoria : t.vitorias} •{' '}
+                  {t.valorLabel} {formatG(r.valor_mercado_g)}
                 </p>
               </article>
             ))}
           </div>
         )}
         <p className="small muted">
-          O Cavalo de Ouro é o cavalo com mais vitórias da temporada (mínimo
-          de 3 para usar a coroa).
+          {t.rankingNota}
         </p>
       </section>
 
       {logado && historico.length > 0 && (
         <section style={{ marginTop: '2.5rem' }}>
-          <h2>Minhas últimas corridas</h2>
+          <h2>{t.minhasCorridas}</h2>
           <div className="grid">
             {historico.map((r) => (
               <article className="card" key={r.id}>
                 <h3>
                   {r.posicao <= 3 ? MEDALHAS[r.posicao - 1] : '🏁'}{' '}
-                  {nomeDoCavalo(r.horse_id)} — {r.posicao}º lugar
+                  {nomeDoCavalo(r.horse_id)} — {ordinal(r.posicao)}{' '}
+                  {t.lugar.replace('!', '')}
                 </h3>
                 <p className="muted">
-                  {new Date(r.created_at).toLocaleString('pt-BR')}
+                  {new Date(r.created_at).toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')}
                 </p>
                 <p>
                   {r.premio_g > 0
-                    ? `Prêmio: +${formatG(r.premio_g)}`
-                    : 'Sem prêmio'}
+                    ? `${t.premioLabel} +${formatG(r.premio_g)}`
+                    : t.semPremio}
                   {r.ganho_valor_g > 0
-                    ? ` • Valor: +${formatG(r.ganho_valor_g)}`
+                    ? ` • ${t.valorLabel} +${formatG(r.ganho_valor_g)}`
                     : ''}
                 </p>
               </article>

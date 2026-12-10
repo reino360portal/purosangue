@@ -7,6 +7,7 @@ import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
 import { CAVALOS_LOJA_G, ITENS_G, formatG } from '../../lib/catalogo';
 import { energiaEfetiva } from '../../lib/energia';
 import SeloClasse from '../../components/SeloClasse';
+import { useLang } from '../../lib/i18n';
 import {
   ATRIBUTO_MAXIMO,
   ATRIBUTOS_TREINAVEIS,
@@ -41,6 +42,7 @@ interface ListingComCavalo extends MarketListing {
 }
 
 export default function HarasPage() {
+  const { lang, t } = useLang();
   const router = useRouter();
   const [carregando, setCarregando] = useState(true);
   const [logado, setLogado] = useState(false);
@@ -160,7 +162,7 @@ export default function HarasPage() {
     const { error } = await fn();
     setOcupado(false);
     if (error) {
-      setErro(error.message.replace(/^.*?:\s*/, '') || 'Não foi possível concluir.');
+      setErro(error.message.replace(/^.*?:\s*/, '') || t.erroGenerico);
       return;
     }
     setMsg(sucesso);
@@ -178,7 +180,7 @@ export default function HarasPage() {
     });
     setOcupado(false);
     if (error) {
-      setErro(error.message.replace(/^.*?:\s*/, '') || 'Não foi possível cruzar.');
+      setErro(error.message.replace(/^.*?:\s*/, '') || t.erroCruzar);
       return;
     }
     const potro = (
@@ -188,8 +190,8 @@ export default function HarasPage() {
     )?.potro;
     setMsg(
       potro
-        ? `🐴 Nasceu ${potro.sexo === 'M' ? 'o potro' : 'a potra'} ${potro.nome}! Vel. ${potro.velocidade} · Res. ${potro.resistencia} · Arr. ${potro.arranque} — estreia nas pistas aos 12 meses.`
-        : '🐴 O potro nasceu! Veja no plantel abaixo.',
+        ? `${potro.sexo === 'M' ? t.nasceuPotro : t.nasceuPotra} ${potro.nome}! ${t.velCurto} ${potro.velocidade} · ${t.resCurto} ${potro.resistencia} · ${t.arrCurto} ${potro.arranque} ${t.nasceuStats}`
+        : t.potroNasceu,
     );
     setPaiSel('');
     setMaeSel('');
@@ -205,22 +207,19 @@ export default function HarasPage() {
   if (!isSupabaseConfigured()) {
     return (
       <>
-        <h1>Meu Haras</h1>
-        <p className="notice">
-          O painel será ativado quando o banco de dados do Puro Sangue for
-          configurado (ver README — checklist de go-live).
-        </p>
+        <h1>{t.meuHaras}</h1>
+        <p className="notice">{t.painelNaoConfigurado}</p>
       </>
     );
   }
-  if (carregando) return <p className="muted">Carregando seu haras...</p>;
+  if (carregando) return <p className="muted">{t.carregandoHaras}</p>;
   if (!logado) {
     return (
       <>
-        <h1>Meu Haras</h1>
+        <h1>{t.meuHaras}</h1>
         <p className="notice">
-          Você precisa entrar para ver seu haras. <Link href="/entrar">Entrar</Link> ou{' '}
-          <Link href="/cadastro">criar conta</Link>.
+          {t.precisaEntrarHaras} <Link href="/entrar">{t.entrar}</Link>{' '}
+          <Link href="/cadastro">{t.criarContaMin}</Link>.
         </p>
       </>
     );
@@ -243,16 +242,16 @@ export default function HarasPage() {
     const { data, error } = await getSupabase().rpc('resgatar_mesada');
     setOcupado(false);
     if (error) {
-      setErro(error.message.replace(/^.*?:\s*/, '') || 'Não foi possível resgatar.');
+      setErro(error.message.replace(/^.*?:\s*/, '') || t.erroResgatar);
       return;
     }
     const res = data as { ok: boolean; valor_g?: number; motivo?: string };
     if (res.ok) {
-      setMsg(`🎁 Mesada resgatada: +${formatG(res.valor_g ?? 0)} no seu saldo!`);
+      setMsg(`${t.mesadaOkA}${formatG(res.valor_g ?? 0)} ${t.mesadaOkB}`);
     } else if (res.motivo === 'ja_resgatou') {
-      setErro('Você já resgatou a mesada de hoje. Volte amanhã!');
+      setErro(t.mesadaJa);
     } else {
-      setErro('Mesada disponível apenas para assinantes VIP.');
+      setErro(t.mesadaSoVip);
     }
     carregar();
   }
@@ -261,9 +260,9 @@ export default function HarasPage() {
     const link = `https://www.purosangueharas.com.br/cadastro?convite=${profile?.convite_codigo ?? ''}`;
     try {
       await navigator.clipboard.writeText(link);
-      setMsg('🔗 Link de convite copiado! Mande para seus amigos.');
+      setMsg(t.linkCopiado);
     } catch {
-      setMsg(`Seu link de convite: ${link}`);
+      setMsg(`${t.seuLink} ${link}`);
     }
   }
   const meusAnuncios = listings.filter((l) => l.seller_id === userId);
@@ -286,81 +285,79 @@ export default function HarasPage() {
   return (
     <>
       <h1>
-        {profile?.haras_nome || 'Meu Haras'}{' '}
+        {profile?.haras_nome || t.meuHaras}{' '}
         {vipAtivo && (
           <span className="badge vip">{vipOuro ? '👑 VIP OURO' : 'VIP'}</span>
         )}
       </h1>
       {profile?.dono_nome ? (
         <p style={{ marginTop: '-0.4rem' }}>
-          👤 Proprietário: <strong>{profile.dono_nome}</strong>
+          👤 {t.proprietario}: <strong>{profile.dono_nome}</strong>
         </p>
       ) : null}
       <div className="stats">
         {totalJogadores !== null && (
           <div className="stat" style={{ borderColor: 'var(--gold)' }}>
             <b>🏇 {totalJogadores}</b>
-            <span>Jogadores cadastrados (só você vê)</span>
+            <span>{t.jogadoresCadastrados}</span>
           </div>
         )}
         <div className="stat">
           <b>{formatG(profile?.saldo_g ?? 0)}</b>
-          <span>Saldo (moeda do jogo)</span>
+          <span>{t.saldoMoeda}</span>
         </div>
         <div className="stat">
           <b>{horses.length}</b>
-          <span>Cavalos no plantel</span>
+          <span>{t.cavalosPlantel}</span>
         </div>
         <div className="stat">
           <b>{horses.reduce((s, h) => s + h.wins, 0)}</b>
-          <span>Vitórias do haras</span>
+          <span>{t.vitoriasHaras}</span>
         </div>
         <div className="stat">
           <b>{vipAtivo ? new Date(profile!.vip_ate!).toLocaleDateString('pt-BR') : '—'}</b>
-          <span>VIP até</span>
+          <span>{t.vipAte}</span>
         </div>
       </div>
       <p>
         <button className="btn secondary" onClick={sair}>
-          Sair da conta
+          {t.sairConta}
         </button>{' '}
         <Link className="btn secondary" href={`/visitar/${userId}`}>
-          👀 Ver meu haras como visita
+          {t.verComoVisita}
         </Link>
       </p>
 
       <div className="card destaque" style={{ margin: '1rem 0' }}>
-        <h2 style={{ marginTop: 0 }}>🌱 Minha Fazendinha</h2>
+        <h2 style={{ marginTop: 0 }}>{t.fazendinhaTitulo}</h2>
         <p>
-          Plante cenoura, milho, aveia e alfafa, crie peixes no tanque e
-          produza a ração do seu haras: a colheita alimenta os cavalos e o
-          excedente vira G$!
+          {t.fazendinhaCardTexto}
         </p>
         <Link className="btn" href="/fazendinha">
-          🌱 Cuidar da fazendinha
+          {t.cuidarFazendinha}
         </Link>
       </div>
       {vipAtivo && (
         <p>
           <button className="btn" onClick={resgatarMesada} disabled={ocupado || Boolean(mesadaHoje)}>
             {mesadaHoje
-              ? '🎁 Mesada de hoje já resgatada'
-              : `🎁 Resgatar mesada do dia (${formatG(mesadaValor)})`}
+              ? t.mesadaResgatada
+              : `${t.mesadaResgatar}${formatG(mesadaValor)})`}
           </button>{' '}
           <span className="muted small">
-            Assinante {vipOuro ? 'VIP Ouro' : 'VIP'}: {descPct}% de desconto já aplicado
-            nos preços da Loja em G$.
+            {t.assinante} {vipOuro ? 'VIP Ouro' : 'VIP'}: {descPct}%{' '}
+            {t.descontoAplicado}
           </span>
         </p>
       )}
 
       {profile?.convite_codigo && (
         <div className="card destaque" style={{ margin: '1rem 0' }}>
-          <h2 style={{ marginTop: 0 }}>🎁 Convide e ganhe {formatG(200)}</h2>
+          <h2 style={{ marginTop: 0 }}>{t.convideTitulo} {formatG(200)}</h2>
           <p>
-            Para cada amigo que se cadastrar com o seu link, você ganha{' '}
-            <b>{formatG(200)}</b> na hora. Você já trouxe <b>{convidados}</b>{' '}
-            {convidados === 1 ? 'jogador' : 'jogadores'} para o Puro Sangue.
+            {t.convideTextoA} <b>{formatG(200)}</b> {t.convideTextoB}{' '}
+            <b>{convidados}</b>{' '}
+            {convidados === 1 ? t.jogador : t.jogadores} {t.convideTextoC}
           </p>
           <p style={{ wordBreak: 'break-all' }}>
             <b>
@@ -369,21 +366,25 @@ export default function HarasPage() {
             </b>
           </p>
           <button className="btn" onClick={copiarConvite}>
-            🔗 Copiar meu link de convite
+            {t.copiarLink}
           </button>
           {progressoDiv && (
             <div style={{ marginTop: '1rem' }}>
               {progressoDiv.proximo_marco != null ? (
                 <p className="small" style={{ margin: '0 0 4px' }}>
-                  📣 Próximo marco: <b>{progressoDiv.proximo_marco} convidados</b>{' '}
-                  — faltam <b>{progressoDiv.faltam}</b>. Você também ganha{' '}
-                  <b>10% de comissão</b> sobre os pacotes de G$ dos seus
-                  convidados!
+                  {t.marcoProximo}{' '}
+                  <b>
+                    {progressoDiv.proximo_marco} {t.convidados}
+                  </b>{' '}
+                  {t.marcoFaltam} <b>{progressoDiv.faltam}</b>
+                  {t.marcoFaltamPos ? ` ${t.marcoFaltamPos}` : ''}{' '}
+                  {t.marcoComissaoA} <b>{t.marcoComissao}</b>{' '}
+                  {t.marcoComissaoB}
                 </p>
               ) : (
                 <p className="small" style={{ margin: '0 0 4px' }}>
-                  👑 Você atingiu <b>todos os marcos</b> do Programa de
-                  Divulgadores!
+                  {t.todosMarcosA} <b>{t.todosMarcosB}</b>{' '}
+                  {t.todosMarcosProgramaPS}
                 </p>
               )}
               <div
@@ -415,7 +416,7 @@ export default function HarasPage() {
               </div>
               <p style={{ marginTop: 8 }}>
                 <Link className="btn secondary" href="/divulgue">
-                  📣 Ver o Programa de Divulgadores
+                  {t.verPrograma}
                 </Link>
               </p>
             </div>
@@ -425,7 +426,7 @@ export default function HarasPage() {
 
       {profile?.video_url ? (
         <>
-          <h2>🎬 Vídeo do haras</h2>
+          <h2>{t.videoHaras}</h2>
           <video
             src={profile.video_url}
             autoPlay
@@ -444,17 +445,14 @@ export default function HarasPage() {
             }}
           />
           <p className="small muted" style={{ textAlign: 'center' }}>
-            Toque no 🔊 do vídeo para assistir com som.
+            {t.toqueSom}
           </p>
         </>
       ) : null}
 
-      <h2>Equipe do haras</h2>
+      <h2>{t.equipeTitulo}</h2>
       {cuidadores.length === 0 ? (
-        <p className="muted">
-          Nenhum cuidador contratado ainda. Em breve: contrate tratadores e
-          treinadores para cuidar do seu plantel.
-        </p>
+        <p className="muted">{t.semCuidador}</p>
       ) : (
         <div className="grid">
           {cuidadores.map((c, i) => (
@@ -471,9 +469,9 @@ export default function HarasPage() {
       {msg && <p className="ok">{msg}</p>}
       {erro && <p className="error">{erro}</p>}
 
-      <h2>Meu plantel</h2>
+      <h2>{t.meuPlantel}</h2>
       {horses.length === 0 ? (
-        <p className="muted">Nenhum cavalo ainda. Compre o primeiro exemplar na Loja abaixo.</p>
+        <p className="muted">{t.semCavalo}</p>
       ) : (
         <div className="grid">
           {horses.map((h) => {
@@ -509,45 +507,47 @@ export default function HarasPage() {
                 {idadeEf < 12 &&
                   (nascidoNoJogo ? (
                     <span className="badge">
-                      🐣 Potro — {idadeEf} meses (estreia aos 12)
+                      {t.potroEstreiaA} {idadeEf} {t.potroEstreiaB}
                     </span>
                   ) : (
-                    <span className="badge">Potro</span>
+                    <span className="badge">{t.potro}</span>
                   ))}{' '}
-                {h.wins >= 3 && <span className="badge vip">Cavalo de Ouro</span>}
+                {h.wins >= 3 && <span className="badge vip">{t.cavaloDeOuro}</span>}
               </h3>
               <p className="small muted">
-                {nomeRaca(h.breed)} — {h.pelagem} — {h.sexo === 'M' ? 'Garanhão' : 'Égua'} —{' '}
-                {textoIdade(idadeEf)}
+                {nomeRaca(h.breed, lang)} — {h.pelagem} —{' '}
+                {h.sexo === 'M' ? t.garanhao : t.egua} — {textoIdade(idadeEf, lang)}
               </p>
               <p className="small">
                 {nascidoNoJogo ? (
                   <>
-                    {h.sexo === 'M' ? 'Filho' : 'Filha'} de {nomePai} × {nomeMae}
+                    {h.sexo === 'M' ? t.filhoDe : t.filhaDe} {nomePai} × {nomeMae}
                   </>
                 ) : (
-                  <>Pai: {h.sire_name || '—'} · Mãe: {h.dam_name || '—'}</>
+                  <>
+                    {t.paiLabel} {h.sire_name || '—'} · {t.maeLabel}{' '}
+                    {h.dam_name || '—'}
+                  </>
                 )}
                 <br />
-                Vel. {h.velocidade} · Res. {h.resistencia} · Arr. {h.arranque} · Temp.{' '}
-                {h.temperamento}
+                {t.velCurto} {h.velocidade} · {t.resCurto} {h.resistencia} ·{' '}
+                {t.arrCurto} {h.arranque} · {t.tempCurto} {h.temperamento}
                 <br />
-                Vitórias: {h.wins} (+{formatG(winBonusDaRaca(h.breed))} por vitória)
+                {t.vitoriasLabel} {h.wins} (+{formatG(winBonusDaRaca(h.breed))}{' '}
+                {t.porVitoria})
               </p>
               <p>
-                Valor de mercado: <span className="preco-g">{formatG(h.valor_mercado_g)}</span>
+                {t.valorMercado}{' '}
+                <span className="preco-g">{formatG(h.valor_mercado_g)}</span>
               </p>
               {temEnergia && (
                 <div style={{ margin: '0.4rem 0 0.7rem' }}>
                   <p className="small" style={{ margin: '0 0 4px' }}>
-                    ⚡ Energia: <b>{energia}</b>/100
+                    ⚡ {t.energiaLabel} <b>{energia}</b>/100
                     {energia < 30 ? (
-                      <span style={{ color: '#f87171' }}>
-                        {' '}
-                        — precisa descansar (mín. 30 p/ correr)
-                      </span>
+                      <span style={{ color: '#f87171' }}> {t.precisaDescansar}</span>
                     ) : (
-                      <span className="muted"> — pronto para correr</span>
+                      <span className="muted"> {t.prontoCorrer}</span>
                     )}
                   </p>
                   <div
@@ -584,11 +584,11 @@ export default function HarasPage() {
                                   p_slug: 'racao-premium',
                                   p_horse_id: h.id,
                                 }),
-                              `🍽️ ${h.nome} comeu a ração: energia restaurada!`,
+                              `🍽️ ${h.nome} ${t.comeuRacao}`,
                             )
                           }
                         >
-                          🍽️ Usar ração (+30) · x{qtdRacao}
+                          {t.usarRacao} · x{qtdRacao}
                         </button>
                       )}{' '}
                       {qtdSupl > 0 && (
@@ -602,20 +602,18 @@ export default function HarasPage() {
                                   p_slug: 'suplemento-performance',
                                   p_horse_id: h.id,
                                 }),
-                              `💊 ${h.nome} tomou o suplemento: energia restaurada!`,
+                              `💊 ${h.nome} ${t.tomouSuplemento}`,
                             )
                           }
                         >
-                          💊 Usar suplemento (+60) · x{qtdSupl}
+                          {t.usarSuplemento} · x{qtdSupl}
                         </button>
                       )}
                     </p>
                   )}
                   {energia < 100 && qtdRacao === 0 && qtdSupl === 0 && (
                     <p className="small muted" style={{ marginTop: 6 }}>
-                      Sem ração/suplemento no inventário — compre na Loja em G$
-                      abaixo ou deixe o cavalo descansar (a energia volta
-                      sozinha, +10 por hora).
+                      {t.semRacaoTexto}
                     </p>
                   )}
                 </div>
@@ -628,10 +626,10 @@ export default function HarasPage() {
                   return (
                     <div style={{ margin: '0.2rem 0 0.7rem' }}>
                       <p className="small" style={{ margin: '0 0 4px' }}>
-                        🏋️ <b>Treinar</b>{' '}
+                        🏋️ <b>{t.treinar}</b>{' '}
                         <span className="muted">
-                          · treinos hoje: {feitos}/{TREINOS_MAX_DIA} · cada
-                          treino +1 no atributo e ⚡{CUSTO_ENERGIA_TREINO}
+                          · {t.treinosHojeLabel} {feitos}/{TREINOS_MAX_DIA} ·{' '}
+                          {t.cadaTreino} ⚡{CUSTO_ENERGIA_TREINO}
                         </span>
                       </p>
                       <p style={{ margin: 0 }}>
@@ -653,36 +651,36 @@ export default function HarasPage() {
                                     p_horse_id: h.id,
                                     p_atributo: a.id,
                                   }),
-                                `🏋️ ${h.nome} treinou ${a.rotulo}: ${h[a.id]} → ${h[a.id] + 1}!`,
+                                `🏋️ ${h.nome} ${t.treinou} ${lang === 'en' ? a.rotuloEn : a.rotulo}: ${h[a.id]} → ${h[a.id] + 1}!`,
                               )
                             }
                           >
-                            {a.rotulo} +1 · ⚡{CUSTO_ENERGIA_TREINO}
+                            {lang === 'en' ? a.rotuloEn : a.rotulo} +1 · ⚡
+                            {CUSTO_ENERGIA_TREINO}
                           </button>
                         ))}
                       </p>
                       {noLimite ? (
                         <p className="small muted" style={{ margin: 0 }}>
-                          Limite de treinos de hoje atingido — volte amanhã!
+                          {t.limiteTreinos}
                         </p>
                       ) : semEnergia ? (
                         <p className="small muted" style={{ margin: 0 }}>
-                          Energia baixa para treinar (mín.{' '}
-                          {ENERGIA_MINIMA_TREINO}) — descanse ou use
-                          ração/suplemento.
+                          {t.energiaBaixaTreinoA} {ENERGIA_MINIMA_TREINO}
+                          {t.energiaBaixaTreinoB}
                         </p>
                       ) : null}
                     </div>
                   );
                 })()}
               {anunciados.has(h.id) ? (
-                <p className="small muted">Anunciado no Mercado</p>
+                <p className="small muted">{t.anunciadoMercado}</p>
               ) : (
                 <p>
                   <input
                     type="number"
                     min={1}
-                    placeholder="Preço em G$"
+                    placeholder={t.precoG}
                     value={precos[h.id] || ''}
                     onChange={(e) => setPrecos({ ...precos, [h.id]: e.target.value })}
                     style={{ width: 130, padding: '0.45rem', marginRight: 8, background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)' }}
@@ -697,11 +695,11 @@ export default function HarasPage() {
                             p_horse_id: h.id,
                             p_preco_g: Number(precos[h.id] || 0),
                           }),
-                        'Cavalo anunciado no Mercado.',
+                        t.msgAnunciado,
                       )
                     }
                   >
-                    Anunciar
+                    {t.anunciar}
                   </button>
                 </p>
               )}
@@ -713,17 +711,14 @@ export default function HarasPage() {
 
       {coberturaAtiva && (
         <>
-          <h2>🐴 Cobertura — criar um potro</h2>
+          <h2>{t.coberturaTitulo}</h2>
           <div className="card" style={{ maxWidth: 560 }}>
             <p className="small muted" style={{ marginTop: 0 }}>
-              Cruze um garanhão e uma égua do seu plantel — os dois adultos
-              (24 meses ou mais, contando o tempo de jogo). O potro herda a
-              genética dos pais e só estreia nas corridas aos 12 meses. A
-              égua gasta 30 de energia e descansa 7 dias entre coberturas.
+              {t.coberturaTexto}
             </p>
             <p className="small" style={{ margin: '0.4rem 0' }}>
               <label>
-                Garanhão (pai)
+                {t.garanhaoPai}
                 <select
                   value={paiSel}
                   onChange={(e) => setPaiSel(e.target.value)}
@@ -738,12 +733,12 @@ export default function HarasPage() {
                     color: 'var(--text)',
                   }}
                 >
-                  <option value="">Selecione o garanhão…</option>
+                  <option value="">{t.selecioneGaranhao}</option>
                   {garanhoes.map((h) => {
-                    const motivo = motivoPai(h);
+                    const motivo = motivoPai(h, lang);
                     return (
                       <option key={h.id} value={h.id} disabled={Boolean(motivo)}>
-                        {h.nome} — {textoIdade(idadeEfetivaMeses(h))}
+                        {h.nome} — {textoIdade(idadeEfetivaMeses(h), lang)}
                         {motivo ? ` · ${motivo}` : ''}
                       </option>
                     );
@@ -753,7 +748,7 @@ export default function HarasPage() {
             </p>
             <p className="small" style={{ margin: '0.4rem 0' }}>
               <label>
-                Égua (mãe)
+                {t.eguaMae}
                 <select
                   value={maeSel}
                   onChange={(e) => setMaeSel(e.target.value)}
@@ -768,12 +763,12 @@ export default function HarasPage() {
                     color: 'var(--text)',
                   }}
                 >
-                  <option value="">Selecione a égua…</option>
+                  <option value="">{t.selecioneEgua}</option>
                   {eguas.map((h) => {
-                    const motivo = motivoMae(h);
+                    const motivo = motivoMae(h, lang);
                     return (
                       <option key={h.id} value={h.id} disabled={Boolean(motivo)}>
-                        {h.nome} — {textoIdade(idadeEfetivaMeses(h))} · ⚡{' '}
+                        {h.nome} — {textoIdade(idadeEfetivaMeses(h), lang)} · ⚡{' '}
                         {energiaEfetiva(h)}
                         {motivo ? ` · ${motivo}` : ''}
                       </option>
@@ -784,12 +779,12 @@ export default function HarasPage() {
             </p>
             <p className="small" style={{ margin: '0.4rem 0' }}>
               <label>
-                Nome do potro
+                {t.nomePotro}
                 <input
                   type="text"
                   value={nomePotro}
                   maxLength={40}
-                  placeholder="Ex.: Herdeiro do Trovão"
+                  placeholder={t.nomePotroPh}
                   onChange={(e) => setNomePotro(e.target.value)}
                   style={{
                     display: 'block',
@@ -806,31 +801,31 @@ export default function HarasPage() {
             </p>
             <p style={{ margin: '0.6rem 0 0' }}>
               <button className="btn" disabled={ocupado || !podeCruzar} onClick={cruzar}>
-                🐴 Cruzar — {formatG(CUSTO_COBERTURA_G)}
+                {t.cruzar} {formatG(CUSTO_COBERTURA_G)}
               </button>{' '}
               {(profile?.saldo_g ?? 0) < CUSTO_COBERTURA_G && (
                 <span className="small" style={{ color: '#f87171' }}>
-                  Saldo insuficiente (você tem {formatG(profile?.saldo_g ?? 0)}).
+                  {t.saldoInsuficienteA} {formatG(profile?.saldo_g ?? 0)}).
                 </span>
               )}
             </p>
             {garanhoes.length === 0 && (
-              <p className="small muted">Você não tem nenhum garanhão no plantel.</p>
+              <p className="small muted">{t.semGaranhao}</p>
             )}
             {eguas.length === 0 && (
-              <p className="small muted">Você não tem nenhuma égua no plantel.</p>
+              <p className="small muted">{t.semEgua}</p>
             )}
           </div>
         </>
       )}
 
-      <h2>Inventário</h2>
+      <h2>{t.inventario}</h2>
       {inventario.length === 0 ? (
-        <p className="muted">Nenhum item ainda.</p>
+        <p className="muted">{t.nenhumItem}</p>
       ) : (
         <table>
           <thead>
-            <tr><th>Item</th><th>Quantidade</th></tr>
+            <tr><th>{t.item}</th><th>{t.quantidade}</th></tr>
           </thead>
           <tbody>
             {inventario.map((e) => (
@@ -843,7 +838,7 @@ export default function HarasPage() {
         </table>
       )}
 
-      <h2>Loja em G$ — cavalos</h2>
+      <h2>{t.lojaGCavalos}</h2>
       <div className="grid">
         {catalogo.map((c) => (
           <div className="card" key={c.id}>
@@ -851,10 +846,12 @@ export default function HarasPage() {
               {c.nome} <SeloClasse cavalo={c} />
             </h3>
             <p className="small muted">
-              {nomeRaca(c.breed)} — {c.pelagem} — Pai: {c.sire_name} · Mãe: {c.dam_name}
+              {nomeRaca(c.breed, lang)} — {c.pelagem} — {t.paiLabel}{' '}
+              {c.sire_name} · {t.maeLabel} {c.dam_name}
             </p>
             <p className="small">
-              Vel. {c.velocidade} · Res. {c.resistencia} · Arr. {c.arranque} · Temp. {c.temperamento}
+              {t.velCurto} {c.velocidade} · {t.resCurto} {c.resistencia} ·{' '}
+              {t.arrCurto} {c.arranque} · {t.tempCurto} {c.temperamento}
             </p>
             <p className="preco">{formatG(precoG(c.preco_g))}</p>
             <button
@@ -863,17 +860,17 @@ export default function HarasPage() {
               onClick={() =>
                 acao(
                   () => getSupabase().rpc('comprar_cavalo_g', { p_catalog_id: c.id }),
-                  `${c.nome} agora é do seu haras!`,
+                  `${c.nome} ${t.agoraSeu}`,
                 )
               }
             >
-              Comprar com G$
+              {t.comprarComG}
             </button>
           </div>
         ))}
       </div>
 
-      <h2>Loja em G$ — itens</h2>
+      <h2>{t.lojaGItens}</h2>
       <div className="grid">
         {itens.map((item) => (
           <div className="card" key={item.id}>
@@ -886,28 +883,27 @@ export default function HarasPage() {
               onClick={() =>
                 acao(
                   () => getSupabase().rpc('comprar_item_g', { p_item_id: item.id }),
-                  `${item.nome} adicionado ao inventário.`,
+                  `${item.nome} ${t.adicionadoInventario}`,
                 )
               }
             >
-              Comprar com G$
+              {t.comprarComG}
             </button>
           </div>
         ))}
       </div>
 
-      <h2>Mercado entre jogadores (G$)</h2>
+      <h2>{t.mercadoSecao}</h2>
       <p className="muted small">
-        Comissão do Mercado: 5% em G$ sobre a venda (queimada — não é
-        dinheiro real). Negociações são somente em G$.
+        {t.mercadoNota}
       </p>
       {mercado.length === 0 ? (
-        <p className="muted">Nenhum cavalo de outros criadores à venda no momento.</p>
+        <p className="muted">{t.semMercado}</p>
       ) : (
         <div className="grid">
           {mercado.map((l) => {
             const ref = l.cavalo
-              ? refPreco(l.preco_g, l.cavalo.valor_mercado_g)
+              ? refPreco(l.preco_g, l.cavalo.valor_mercado_g, lang)
               : null;
             return (
             <div className="card" key={l.id}>
@@ -916,7 +912,9 @@ export default function HarasPage() {
                 {l.cavalo && <SeloClasse cavalo={l.cavalo} />}
               </h3>
               <p className="small muted">
-                {l.cavalo ? `${nomeRaca(l.cavalo.breed)} — ${l.cavalo.pelagem} — ${l.cavalo.wins} vitórias` : ''}
+                {l.cavalo
+                  ? `${nomeRaca(l.cavalo.breed, lang)} — ${l.cavalo.pelagem} — ${l.cavalo.wins} ${l.cavalo.wins === 1 ? t.vitoria : t.vitorias}`
+                  : ''}
               </p>
               <p className="preco">
                 {formatG(l.preco_g)}{' '}
@@ -944,7 +942,7 @@ export default function HarasPage() {
                   )
                 }
               >
-                Comprar
+                {t.comprar}
               </button>
             </div>
             );
@@ -953,10 +951,10 @@ export default function HarasPage() {
       )}
       {meusAnuncios.filter((l) => l.status === 'ativo').length > 0 && (
         <>
-          <h3>Meus anúncios ativos</h3>
+          <h3>{t.meusAnuncios}</h3>
           <table>
             <thead>
-              <tr><th>Cavalo</th><th>Preço</th><th></th></tr>
+              <tr><th>{t.cavalo}</th><th>{t.thPreco}</th><th></th></tr>
             </thead>
             <tbody>
               {meusAnuncios
@@ -972,11 +970,11 @@ export default function HarasPage() {
                         onClick={() =>
                           acao(
                             () => getSupabase().rpc('cancelar_anuncio', { p_listing_id: l.id }),
-                            'Anúncio cancelado.',
+                            t.msgCancelado,
                           )
                         }
                       >
-                        Cancelar
+                        {t.cancelar}
                       </button>
                     </td>
                   </tr>

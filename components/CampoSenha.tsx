@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useLang } from '../lib/i18n';
 
 // Campo de senha com botãozinho de mostrar/ocultar (olhinho).
 export default function CampoSenha({
@@ -14,6 +15,7 @@ export default function CampoSenha({
   minLength?: number;
   autoComplete?: string;
 }) {
+  const { t } = useLang();
   const [visivel, setVisivel] = useState(false);
   return (
     <span className="campo-senha">
@@ -29,8 +31,8 @@ export default function CampoSenha({
         type="button"
         className="btn-ver-senha"
         onClick={() => setVisivel((v) => !v)}
-        aria-label={visivel ? 'Ocultar senha' : 'Mostrar senha'}
-        title={visivel ? 'Ocultar senha' : 'Mostrar senha'}
+        aria-label={visivel ? t.ocultarSenha : t.mostrarSenha}
+        title={visivel ? t.ocultarSenha : t.mostrarSenha}
       >
         {visivel ? '🙈' : '👁️'}
       </button>

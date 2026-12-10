@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useLang } from '../lib/i18n';
 
 // Música da capa: country acelerado (Jason Shaw — audionautix.com, CC BY).
 // O navegador proíbe som automático sem interação: tentamos tocar na
 // abertura e, se bloquear, a música começa no primeiro toque/clique.
 // O botão flutuante liga/desliga.
 export default function MusicaCapa() {
+  const { t } = useLang();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [tocando, setTocando] = useState(false);
 
@@ -46,8 +48,8 @@ export default function MusicaCapa() {
       <audio ref={audioRef} src="/musica-capa.mp3" loop preload="auto" />
       <button
         onClick={alternar}
-        aria-label={tocando ? 'Desligar a música' : 'Ligar a música'}
-        title={tocando ? 'Desligar a música' : 'Ligar a música'}
+        aria-label={tocando ? t.desligarMusica : t.ligarMusica}
+        title={tocando ? t.desligarMusica : t.ligarMusica}
         style={{
           position: 'fixed',
           right: 14,

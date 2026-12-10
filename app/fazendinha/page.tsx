@@ -14,6 +14,7 @@ import {
   MILHO_PARA_RACAO,
   PRECO_RACAO_PEIXE_G,
   ROTULO_FASE_PEIXE,
+  ROTULO_FASE_PEIXE_EN,
   culturaPorSlug,
   especiePorSlug,
   fasePeixe,
@@ -34,6 +35,7 @@ import {
 } from '../../lib/galinheiro';
 import type { Horse, Profile } from '../../lib/types';
 import CenaFazendinha from '../../components/CenaFazendinha';
+import { useLang } from '../../lib/i18n';
 
 // Barra de progresso no mesmo padrão visual do Programa de Divulgadores.
 function BarraProgresso({ fracao }: { fracao: number }) {
@@ -67,6 +69,9 @@ function mensagemDeExcecao(message: string): string {
 }
 
 export default function FazendinhaPage() {
+  const { lang, t } = useLang();
+  const en = lang === 'en';
+  const nomeCultura = (c: { nome: string; nomeEn: string }) => (en ? c.nomeEn : c.nome);
   const [carregando, setCarregando] = useState(true);
   const [logado, setLogado] = useState(false);
   const [semMigracao, setSemMigracao] = useState(false);
@@ -100,7 +105,7 @@ export default function FazendinhaPage() {
     }
     const res = data as { ok?: boolean; erro?: string } | null;
     if (res && res.ok === false) {
-      setMsgGalinha({ texto: mensagemErroFazendinha(res.erro), erro: true });
+      setMsgGalinha({ texto: mensagemErroFazendinha(res.erro, lang), erro: true });
       return;
     }
     setMsgGalinha({ texto: sucesso, erro: false });
@@ -124,10 +129,10 @@ export default function FazendinhaPage() {
     }
     const res = data as { ok?: boolean; erro?: string } | null;
     if (res && res.ok === false) {
-      setMsgPeixe({ slug, texto: mensagemErroFazendinha(res.erro), erro: true });
+      setMsgPeixe({ slug, texto: mensagemErroFazendinha(res.erro, lang), erro: true });
       return;
     }
-    setMsgPeixe({ slug, texto: `${emoji} Alevinos de ${nome.toLowerCase()} no tanque!`, erro: false });
+    setMsgPeixe({ slug, texto: `${emoji} ${t.alevinosPrefixo ? `${t.alevinosPrefixo} ` : ''}${nome}${t.alevinosSufixo ? ` ${t.alevinosSufixo}` : ''}`, erro: false });
     carregar();
   }
   const [agora, setAgora] = useState(() => new Date());
@@ -215,7 +220,7 @@ export default function FazendinhaPage() {
     }
     const res = data as { ok?: boolean; erro?: string } | null;
     if (res && res.ok === false) {
-      setErro(mensagemErroFazendinha(res.erro));
+      setErro(mensagemErroFazendinha(res.erro, lang));
       return;
     }
     if (sucesso) setMsg(sucesso);
@@ -225,7 +230,7 @@ export default function FazendinhaPage() {
   // usar_item usa o padrão antigo (exceção com prefixo "codigo: msg").
   async function alimentarCavalo(slug: string) {
     if (!cavaloSel) {
-      setErro('Escolha um cavalo para alimentar.');
+      setErro(t.escolhaCavalo);
       return;
     }
     setErro('');
@@ -243,7 +248,7 @@ export default function FazendinhaPage() {
     const cavalo = horses.find((h) => h.id === cavaloSel);
     const energia = (data as { energia?: number })?.energia;
     setMsg(
-      `🐴 ${cavalo?.nome ?? 'Cavalo'} alimentado! Energia agora: ${energia ?? '?'}/100.`,
+      `🐴 ${cavalo?.nome ?? t.cavalo} ${t.alimentado} ${energia ?? '?'}/100.`,
     );
     carregar();
   }
@@ -251,23 +256,19 @@ export default function FazendinhaPage() {
   if (!isSupabaseConfigured()) {
     return (
       <>
-        <h1>🌱 Minha Fazendinha</h1>
-        <p className="notice">
-          A Fazendinha será ativada quando o banco de dados do Puro Sangue
-          for configurado (ver README — checklist de go-live).
-        </p>
+        <h1>{t.fazendinhaTitulo}</h1>
+        <p className="notice">{t.fazendinhaNaoConfigurada}</p>
       </>
     );
   }
-  if (carregando) return <p className="muted">Carregando sua fazendinha...</p>;
+  if (carregando) return <p className="muted">{t.carregandoFazendinha}</p>;
   if (!logado) {
     return (
       <>
-        <h1>🌱 Minha Fazendinha</h1>
+        <h1>{t.fazendinhaTitulo}</h1>
         <p className="notice">
-          Você precisa entrar para cuidar da sua fazendinha.{' '}
-          <Link href="/entrar">Entrar</Link> ou{' '}
-          <Link href="/cadastro">criar conta</Link>.
+          {t.precisaEntrarFazendinha} <Link href="/entrar">{t.entrar}</Link>{' '}
+          <Link href="/cadastro">{t.criarContaMin}</Link>.
         </p>
       </>
     );
@@ -275,10 +276,8 @@ export default function FazendinhaPage() {
   if (semMigracao) {
     return (
       <>
-        <h1>🌱 Minha Fazendinha</h1>
-        <p className="notice">
-          🌧️ A Fazendinha está sendo plantada... volte em instantes!
-        </p>
+        <h1>{t.fazendinhaTitulo}</h1>
+        <p className="notice">{t.fazendinhaPlantando}</p>
       </>
     );
   }
@@ -296,7 +295,7 @@ export default function FazendinhaPage() {
         getSupabase().rpc('colher_plantio', {
           p_plantio_id: plantio.id,
         }),
-      `${cultura?.emoji} Colheita feita! +${cultura?.colheitaQtd} ${cultura?.nome.toLowerCase()} no estoque.`,
+      `${cultura?.emoji} ${t.colheitaFeita} +${cultura?.colheitaQtd} ${(cultura ? nomeCultura(cultura) : '').toLowerCase()} ${t.noEstoque}`,
     );
   }
 
@@ -311,10 +310,9 @@ export default function FazendinhaPage() {
 
   return (
     <>
-      <h1>🌱 Minha Fazendinha</h1>
+      <h1>{t.fazendinhaTitulo}</h1>
       <p className="muted">
-        Plante, colha e crie peixes: a produção alimenta seus cavalos e o
-        excedente vira G$. Saldo atual: <b>{formatG(profile?.saldo_g ?? 0)}</b>
+        {t.fazendinhaIntro} <b>{formatG(profile?.saldo_g ?? 0)}</b>
       </p>
       {msg && <p className="notice">{msg}</p>}
       {erro && (
@@ -325,15 +323,15 @@ export default function FazendinhaPage() {
 
       <CenaFazendinha plantios={plantios} lotes={lotes} onColher={colherDaVista} />
 
-      <h2>🌱 Minha Plantação</h2>
+      <h2>{t.minhaPlantacao}</h2>
       <div className="grid">
         {Array.from({ length: CANTEIROS_TOTAL }, (_, i) => i + 1).map((n) => {
           const plantio = plantios.find((p) => p.canteiro === n);
           if (!plantio) {
             return (
               <div className="card" key={n}>
-                <h3>🟫 Canteiro {n} — livre</h3>
-                <p className="small muted">O que você quer plantar?</p>
+                <h3>🟫 {t.canteiro} {n} — {t.livre}</h3>
+                <p className="small muted">{t.plantarPergunta}</p>
                 {CULTURAS.map((c) => (
                   <p key={c.slug} style={{ margin: '0.3rem 0' }}>
                     <button
@@ -346,11 +344,12 @@ export default function FazendinhaPage() {
                               p_canteiro: n,
                               p_cultura: c.slug,
                             }),
-                          `${c.emoji} ${c.nome} plantado no canteiro ${n}!`,
+                          `${c.emoji} ${nomeCultura(c)} ${t.plantadoEm} ${n}!`,
                         )
                       }
                     >
-                      {c.emoji} {c.nome} — {formatG(c.custoSemente)} · {c.tempoHoras}h
+                      {c.emoji} {nomeCultura(c)} — {formatG(c.custoSemente)} ·{' '}
+                      {c.tempoHoras}h
                     </button>
                   </p>
                 ))}
@@ -362,13 +361,16 @@ export default function FazendinhaPage() {
           return (
             <div className="card" key={n}>
               <h3>
-                {cultura?.emoji ?? '🌱'} Canteiro {n} — {cultura?.nome ?? plantio.cultura}
+                {cultura?.emoji ?? '🌱'} {t.canteiro} {n} —{' '}
+                {cultura ? nomeCultura(cultura) : plantio.cultura}
               </h3>
               <BarraProgresso fracao={prog.fracao} />
               {prog.pronto ? (
                 <>
-                  <p className="small">✅ Pronto para colher: {cultura?.colheitaQtd}{' '}
-                    {cultura?.emoji} {cultura?.nome.toLowerCase()}!</p>
+                  <p className="small">
+                    {t.prontoColher} {cultura?.colheitaQtd} {cultura?.emoji}{' '}
+                    {(cultura ? nomeCultura(cultura) : '').toLowerCase()}!
+                  </p>
                   <button
                     className="btn"
                     disabled={ocupado}
@@ -378,16 +380,16 @@ export default function FazendinhaPage() {
                           getSupabase().rpc('colher_plantio', {
                             p_plantio_id: plantio.id,
                           }),
-                        `${cultura?.emoji} Colheita feita! +${cultura?.colheitaQtd} ${cultura?.nome.toLowerCase()} no estoque.`,
+                        `${cultura?.emoji} ${t.colheitaFeita} +${cultura?.colheitaQtd} ${(cultura ? nomeCultura(cultura) : '').toLowerCase()} ${t.noEstoque}`,
                       )
                     }
                   >
-                    🧺 Colher
+                    {t.colher}
                   </button>
                 </>
               ) : (
                 <p className="small muted">
-                  ⏳ Falta {formatarContagem(prog.restanteMs)} para colher.
+                  {t.falta} {formatarContagem(prog.restanteMs)} {t.paraColher}
                 </p>
               )}
             </div>
@@ -395,11 +397,9 @@ export default function FazendinhaPage() {
         })}
       </div>
 
-      <h2>🐟 Meu Tanque</h2>
+      <h2>{t.meuTanque}</h2>
       {lotes.length === 0 ? (
-        <p className="muted">
-          Nenhum peixe no tanque ainda. Compre alevinos abaixo para começar!
-        </p>
+        <p className="muted">{t.semPeixesTanque}</p>
       ) : (
         <div className="grid">
           {lotes.map((lote) => {
@@ -414,36 +414,37 @@ export default function FazendinhaPage() {
                   ) : (
                     (especie?.emoji ?? '🐟')
                   )}{' '}
-                  {especie?.nome ?? lote.especie} ×{' '}
+                  {(especie ? nomeCultura(especie) : lote.especie)} ×{' '}
                   {lote.quantidade}
                 </h3>
                 <p className="small">
-                  {EMOJI_FASE_PEIXE[fase]} Fase: <b>{ROTULO_FASE_PEIXE[fase]}</b>
+                  {EMOJI_FASE_PEIXE[fase]} {t.fase}{' '}
+                  <b>
+                    {en
+                      ? ROTULO_FASE_PEIXE_EN[fase]
+                      : ROTULO_FASE_PEIXE[fase]}
+                  </b>
                   {prog.pronto
-                    ? ' — prontos para pescar!'
-                    : ` · ⏳ adulto em ${formatarContagem(prog.restanteMs)}`}
+                    ? ` ${t.prontosPescar}`
+                    : ` ${t.adultoEm} ${formatarContagem(prog.restanteMs)}`}
                 </p>
                 <BarraProgresso fracao={prog.fracao} />
                 <p style={{ margin: '0.3rem 0' }}>
                   <button
                     className="btn secondary"
                     disabled={ocupado || racaoPeixe < 1}
-                    title={
-                      racaoPeixe < 1
-                        ? 'Sem ração de peixe no estoque'
-                        : 'Consome 1 ração e adianta 20% do crescimento'
-                    }
+                    title={racaoPeixe < 1 ? t.semRacaoPeixe : t.consomeRacao}
                     onClick={() =>
                       executar(
                         () =>
                           getSupabase().rpc('alimentar_peixes', {
                             p_lote_id: lote.id,
                           }),
-                        '🐟 Peixes alimentados! Crescimento adiantado.',
+                        t.peixesAlimentados,
                       )
                     }
                   >
-                    🍽️ Alimentar (1 ração)
+                    {t.alimentarRacao}
                   </button>{' '}
                   {prog.pronto && (
                     <button
@@ -455,11 +456,12 @@ export default function FazendinhaPage() {
                             getSupabase().rpc('pescar_lote', {
                               p_lote_id: lote.id,
                             }),
-                          `🎣 Pescaria feita! ${lote.quantidade} ${especie?.nome.toLowerCase()} vendidos.`,
+                          `🎣 ${t.pescariaFeita.replace('🎣 ', '')} ${lote.quantidade} ${(especie ? nomeCultura(especie) : '').toLowerCase()} ${t.vendidos}`,
                         )
                       }
                     >
-                      🎣 Pescar ({formatG((especie?.precoVenda ?? 0) * lote.quantidade)})
+                      {t.pescar}
+                      {formatG((especie?.precoVenda ?? 0) * lote.quantidade)})
                     </button>
                   )}
                 </p>
@@ -470,10 +472,12 @@ export default function FazendinhaPage() {
       )}
 
       <div className="card" style={{ margin: '1rem 0' }}>
-        <h3 style={{ marginTop: 0 }}>🐟 Ração de peixe: {racaoPeixe} no estoque</h3>
+        <h3 style={{ marginTop: 0 }}>
+          {t.racaoPeixe} {racaoPeixe} {t.noEstoque.replace('.', '')}
+        </h3>
         <p className="small muted">
-          Produza com o milho da fazenda ({MILHO_PARA_RACAO} 🌽 → 1 ração) ou
-          compre na Loja em G$ por {formatG(PRECO_RACAO_PEIXE_G)}.
+          {t.racaoTextoA}
+          {MILHO_PARA_RACAO} {t.racaoTextoB} {formatG(PRECO_RACAO_PEIXE_G)}.
         </p>
         <button
           className="btn secondary"
@@ -481,15 +485,16 @@ export default function FazendinhaPage() {
           onClick={() =>
             executar(
               () => getSupabase().rpc('produzir_racao_peixe'),
-              '🐟 Ração de peixe produzida! (3 🌽 → 1 ração)',
+              t.racaoProduzida,
             )
           }
         >
-          🌽 Produzir ração ({milhoEstoque} milho no estoque)
+          {t.produzirRacao}
+          {milhoEstoque} {t.milhoEstoque}
         </button>
       </div>
 
-      <h3>Comprar alevinos</h3>
+      <h3>{t.comprarAlevinos}</h3>
       <div className="grid">
         {ESPECIES_PEIXE.map((e) => (
           <div className="card" key={e.slug}>
@@ -499,14 +504,15 @@ export default function FazendinhaPage() {
               ) : (
                 e.emoji
               )}{' '}
-              {e.nome}
+              {nomeCultura(e)}
             </h3>
             <p className="small muted">
-              Cresce em {e.tempoHoras}h · adulto vende por {formatG(e.precoVenda)}
+              {t.cresceEm} {e.tempoHoras}h {t.adultoVende}{' '}
+              {formatG(e.precoVenda)}
             </p>
             <p>
               <label className="small">
-                Quantidade{' '}
+                {t.quantidade}{' '}
                 <input
                   type="number"
                   min={1}
@@ -521,11 +527,11 @@ export default function FazendinhaPage() {
               <button
                 className="btn"
                 disabled={comprandoSlug === e.slug}
-                onClick={() => comprarPeixe(e.slug, e.nome, e.emoji)}
+                onClick={() => comprarPeixe(e.slug, nomeCultura(e), e.emoji)}
               >
                 {comprandoSlug === e.slug
-                  ? '⏳ Comprando...'
-                  : `Comprar (${formatG(e.precoCompra)}/un)`}
+                  ? t.comprando
+                  : `${t.comprarTexto}${formatG(e.precoCompra)}${t.porUn}`}
               </button>
             </p>
             {msgPeixe && msgPeixe.slug === e.slug && (
@@ -545,19 +551,22 @@ export default function FazendinhaPage() {
         ))}
       </div>
 
-      <h2>🐔 Galinheiro</h2>
+      <h2>{t.galinheiroTitulo}</h2>
       <div className="card" style={{ margin: '1rem 0' }}>
         <h3 style={{ marginTop: 0 }}>
-          🐔 {numGalinhas} {numGalinhas === 1 ? 'galinha' : 'galinhas'} · 🥚{' '}
-          {ovosProntosQtd} {ovosProntosQtd === 1 ? 'ovo pronto' : 'ovos prontos'}
+          🐔 {numGalinhas} {numGalinhas === 1 ? t.galinha : t.galinhas} · 🥚{' '}
+          {ovosProntosQtd} {ovosProntosQtd === 1 ? t.ovoPronto : t.ovosProntos}
           {ovosEstoque > 0 && (
-            <span className="small muted"> · {ovosEstoque} no estoque</span>
+            <span className="small muted">
+              {' '}
+              · {ovosEstoque} {t.noEstoque.replace('.', '')}
+            </span>
           )}
         </h3>
         <p className="small muted">
-          Cada galinha põe 1 ovo a cada 6h, acumulando até {TETO_OVOS} ovos.
-          Os ovos coletados vão para o estoque e vendem por{' '}
-          {formatG(PRECO_VENDA_OVO_G)}/un. Máximo de {MAX_GALINHAS} galinhas.
+          {t.galinheiroTextoA} {TETO_OVOS} {t.galinheiroTextoB}{' '}
+          {formatG(PRECO_VENDA_OVO_G)}
+          {t.galinheiroTextoC} {MAX_GALINHAS} {t.galinhas}.
         </p>
         <p style={{ margin: '0.3rem 0' }}>
           <button
@@ -565,38 +574,35 @@ export default function FazendinhaPage() {
             disabled={ocupadoGalinha || numGalinhas >= MAX_GALINHAS}
             title={
               numGalinhas >= MAX_GALINHAS
-                ? 'Galinheiro cheio (máximo de 10 galinhas)'
-                : 'Compra uma galinha poedeira'
+                ? t.tituloGalinheiroCheio
+                : t.tituloComprarGalinha
             }
             onClick={() =>
               acaoGalinha(
                 () => getSupabase().rpc('comprar_galinha'),
-                '🐔 Galinha nova no galinheiro!',
+                t.galinhaNova,
               )
             }
           >
             {ocupadoGalinha
-              ? '⏳ Processando...'
+              ? t.processando
               : numGalinhas >= MAX_GALINHAS
-                ? `🐔 Galinheiro cheio (${MAX_GALINHAS}/${MAX_GALINHAS})`
-                : `🐔 Comprar galinha — ${formatG(PRECO_GALINHA_G)}`}
+                ? `${t.galinheiroCheio}${MAX_GALINHAS}/${MAX_GALINHAS})`
+                : `${t.comprarGalinha} ${formatG(PRECO_GALINHA_G)}`}
           </button>{' '}
           <button
             className="btn secondary"
             disabled={ocupadoGalinha || ovosProntosQtd < 1}
-            title={
-              ovosProntosQtd < 1
-                ? 'Ainda não há ovos prontos (1 ovo por galinha a cada 6h)'
-                : 'Coleta os ovos prontos para o estoque'
-            }
+            title={ovosProntosQtd < 1 ? t.tituloSemOvos : t.tituloColetarOvos}
             onClick={() =>
               acaoGalinha(
                 () => getSupabase().rpc('coletar_ovos'),
-                `🥚 Coletou ${ovosProntosQtd} ${ovosProntosQtd === 1 ? 'ovo' : 'ovos'}! Já estão no estoque.`,
+                `${t.coletou} ${ovosProntosQtd} ${ovosProntosQtd === 1 ? t.ovo : t.ovos}${t.jaNoEstoque}`,
               )
             }
           >
-            🥚 Coletar ovos ({ovosProntosQtd})
+            {t.coletarOvos}
+            {ovosProntosQtd})
           </button>
         </p>
         {msgGalinha && (
@@ -610,17 +616,18 @@ export default function FazendinhaPage() {
         )}
       </div>
 
-      <h2>🎒 Meu Estoque da Fazenda</h2>
+      <h2>{t.estoqueFazenda}</h2>
       <div className="grid">
         {CULTURAS.map((c) => {
           const qtd = estoque[c.slug] ?? 0;
           return (
             <div className="card" key={c.slug}>
               <h3>
-                {c.emoji} {c.nome} × {qtd}
+                {c.emoji} {nomeCultura(c)} × {qtd}
               </h3>
               <p className="small muted">
-                Vende por {formatG(c.precoVenda)}/un · alimenta cavalo com +
+                {t.vendePor} {formatG(c.precoVenda)}
+                {t.porUn.replace(')', '')} {t.alimentaCom}
                 {c.energiaCavalo}⚡
               </p>
               <button
@@ -633,19 +640,21 @@ export default function FazendinhaPage() {
                         p_slug: c.slug,
                         p_qtd: qtd,
                       }),
-                    `${c.emoji} Vendeu ${qtd} ${c.nome.toLowerCase()} por ${formatG(c.precoVenda * qtd)}!`,
+                    `${c.emoji} ${t.vendeu} ${qtd} ${nomeCultura(c).toLowerCase()} ${t.por} ${formatG(c.precoVenda * qtd)}!`,
                   )
                 }
               >
-                💰 Vender tudo ({formatG(c.precoVenda * qtd)})
+                {t.venderTudo}
+                {formatG(c.precoVenda * qtd)})
               </button>
             </div>
           );
         })}
         <div className="card">
-          <h3>🥚 Ovos × {ovosEstoque}</h3>
+          <h3>{t.ovosCardTitulo} {ovosEstoque}</h3>
           <p className="small muted">
-            Coletados no galinheiro · vende por {formatG(PRECO_VENDA_OVO_G)}/un
+            {t.ovosCardTexto} {formatG(PRECO_VENDA_OVO_G)}
+            {t.porUn.replace(')', '')}
           </p>
           <button
             className="btn secondary"
@@ -657,24 +666,25 @@ export default function FazendinhaPage() {
                     p_slug: 'ovos',
                     p_qtd: ovosEstoque,
                   }),
-                `🥚 Vendeu ${ovosEstoque} ovos por ${formatG(PRECO_VENDA_OVO_G * ovosEstoque)}!`,
+                `🥚 ${t.vendeu} ${ovosEstoque} ${t.ovos} ${t.por} ${formatG(PRECO_VENDA_OVO_G * ovosEstoque)}!`,
               )
             }
           >
-            💰 Vender tudo ({formatG(PRECO_VENDA_OVO_G * ovosEstoque)})
+            {t.venderTudo}
+            {formatG(PRECO_VENDA_OVO_G * ovosEstoque)})
           </button>
         </div>
       </div>
 
       <div className="card" style={{ margin: '1rem 0' }}>
-        <h3 style={{ marginTop: 0 }}>🐴 Alimentar um cavalo com a colheita</h3>
+        <h3 style={{ marginTop: 0 }}>{t.alimentarCavaloTitulo}</h3>
         {horses.length === 0 ? (
-          <p className="muted">Você ainda não tem cavalos no plantel.</p>
+          <p className="muted">{t.semCavalosPlantel}</p>
         ) : (
           <>
             <p>
               <label className="small">
-                Cavalo{' '}
+                {t.cavalo}{' '}
                 <select
                   value={cavaloSel}
                   onChange={(ev) => setCavaloSel(ev.target.value)}
@@ -689,7 +699,7 @@ export default function FazendinhaPage() {
               {cavaloSelecionado && (
                 <span className="small muted">
                   {' '}
-                  Energia atual: ⚡ {energiaEfetiva(cavaloSelecionado)}/100
+                  {t.energiaAtual} ⚡ {energiaEfetiva(cavaloSelecionado)}/100
                 </span>
               )}
             </p>
@@ -702,8 +712,9 @@ export default function FazendinhaPage() {
                   disabled={ocupado || (estoque[c.slug] ?? 0) < 1 || !cavaloSel}
                   onClick={() => alimentarCavalo(c.slug)}
                 >
-                  {c.emoji} Dar {c.nome.toLowerCase()} (+{c.energiaCavalo}⚡) —{' '}
-                  {estoque[c.slug] ?? 0} no estoque
+                  {c.emoji} {t.dar} {nomeCultura(c).toLowerCase()} (+
+                  {c.energiaCavalo}⚡) — {estoque[c.slug] ?? 0}{' '}
+                  {t.noEstoque.replace('.', '')}
                 </button>
               ))}
             </p>
@@ -712,9 +723,8 @@ export default function FazendinhaPage() {
       </div>
 
       <p className="small muted">
-        💡 Dica: visite outros haras em <Link href="/visitar">Visitar Haras</Link>{' '}
-        e regue a fazendinha deles — você ganha {formatG(5)} e adianta a
-        colheita do amigo em 30 minutos!
+        {t.dicaA} <Link href="/visitar">{t.visite}</Link> {t.dicaB}{' '}
+        {formatG(5)} {t.dicaC}
       </p>
     </>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import type { CSSProperties } from 'react';
+import { useLang } from '../lib/i18n';
 import PeixePirarucu from './PeixePirarucu';
 import {
   CANTEIROS_TOTAL,
@@ -58,6 +59,7 @@ export default function VistaFazendinha({
   lotes,
   onColher,
 }: VistaFazendinhaProps) {
+  const { lang, t } = useLang();
   const agora = new Date();
 
   // Peixinhos da cena: no máximo 8 nadando. A distribuição é em
@@ -123,7 +125,7 @@ export default function VistaFazendinha({
   const plantados = plantios.length;
 
   return (
-    <div className="vista-fazenda" aria-label="Vista da fazendinha">
+    <div className="vista-fazenda" aria-label={t.vistaAria}>
       <div className="vista-fazenda-ceu">
         <span className="vista-fazenda-sol">🌞</span>
         <span className="vista-fazenda-nuvem nuvem-1">☁️</span>
@@ -210,14 +212,14 @@ export default function VistaFazendinha({
                 title={
                   pronto
                     ? clicavel
-                      ? 'Toque para colher!'
-                      : 'Pronto para colher!'
+                      ? t.vistaToqueColher
+                      : t.vistaProntoColher
                     : undefined
                 }
               >
                 <div className={`vista-fazenda-bb${bbClasse}`}>
                   {pronto && (
-                    <span className="vista-fazenda-selo-pronto">PRONTO!</span>
+                    <span className="vista-fazenda-selo-pronto">{t.vistaPronto}</span>
                   )}
                   <span className={`vista-fazenda-plantas ${faseClasse}`}>
                     {Array.from({ length: 15 }, (_, k) => (
@@ -227,7 +229,7 @@ export default function VistaFazendinha({
                     ))}
                   </span>
                   <span className="vista-fazenda-legenda">
-                    {cultura?.nome ?? plantio.cultura}
+                    {(lang === 'en' ? cultura?.nomeEn : cultura?.nome) ?? plantio.cultura}
                     {pronto
                       ? ''
                       : ` · ${formatarContagem(prog.restanteMs)}`}
@@ -253,7 +255,7 @@ export default function VistaFazendinha({
           </span>
           <span className="vista-fazenda-tanque-planta">🪷</span>
           {peixes.length === 0 ? (
-            <span className="vista-fazenda-tanque-vazio">sem peixes</span>
+            <span className="vista-fazenda-tanque-vazio">{t.vistaSemPeixes}</span>
           ) : (
             peixes.map((p, i) => (
               <span className={p.classe} style={p.estilo} key={i}>

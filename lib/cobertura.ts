@@ -37,7 +37,16 @@ export function idadeEfetivaMeses(h: ComIdade, agora: Date = new Date()): number
 }
 
 // "8 meses" · "1 ano" · "3 anos e 4 meses"
-export function textoIdade(meses: number): string {
+export function textoIdade(meses: number, lang: 'pt' | 'en' = 'pt'): string {
+  if (lang === 'en') {
+    if (meses < 12) return `${meses} ${meses === 1 ? 'month' : 'months'}`;
+    const anosEn = Math.floor(meses / 12);
+    const restoEn = meses % 12;
+    const baseEn = `${anosEn} ${anosEn === 1 ? 'year' : 'years'}`;
+    return restoEn > 0
+      ? `${baseEn} and ${restoEn} ${restoEn === 1 ? 'month' : 'months'}`
+      : baseEn;
+  }
   if (meses < 12) return `${meses} ${meses === 1 ? 'mês' : 'meses'}`;
   const anos = Math.floor(meses / 12);
   const resto = meses % 12;
@@ -75,28 +84,32 @@ export function diasDesdeCobertura(
 }
 
 // Motivo de inelegibilidade do garanhão (null = pode cobrir)
-export function motivoPai(h: ComCobertura): string | null {
+export function motivoPai(h: ComCobertura, lang: 'pt' | 'en' = 'pt'): string | null {
   const idade = idadeEfetivaMeses(h);
   if (idade < IDADE_MINIMA_COBERTURA_MESES) {
-    return `jovem demais (${idade} meses — mín. ${IDADE_MINIMA_COBERTURA_MESES})`;
+    return lang === 'en'
+      ? `too young (${idade} months — min. ${IDADE_MINIMA_COBERTURA_MESES})`
+      : `jovem demais (${idade} meses — mín. ${IDADE_MINIMA_COBERTURA_MESES})`;
   }
   return null;
 }
 
 // Motivo de inelegibilidade da égua (null = pode cobrir)
-export function motivoMae(h: ComCobertura): string | null {
+export function motivoMae(h: ComCobertura, lang: 'pt' | 'en' = 'pt'): string | null {
   const idade = idadeEfetivaMeses(h);
   if (idade < IDADE_MINIMA_COBERTURA_MESES) {
-    return `jovem demais (${idade} meses — mín. ${IDADE_MINIMA_COBERTURA_MESES})`;
+    return lang === 'en'
+      ? `too young (${idade} months — min. ${IDADE_MINIMA_COBERTURA_MESES})`
+      : `jovem demais (${idade} meses — mín. ${IDADE_MINIMA_COBERTURA_MESES})`;
   }
   const energia = energiaEfetiva(h);
   if (energia < ENERGIA_MINIMA_COBERTURA) {
-    return `energia baixa (⚡ ${energia} — mín. ${ENERGIA_MINIMA_COBERTURA})`;
+    return lang === 'en' ? `low energy (⚡ ${energia} — min. ${ENERGIA_MINIMA_COBERTURA})` : `energia baixa (⚡ ${energia} — mín. ${ENERGIA_MINIMA_COBERTURA})`;
   }
   const dias = diasDesdeCobertura(h);
   if (dias !== null && dias < COOLDOWN_COBERTURA_DIAS) {
     const faltam = COOLDOWN_COBERTURA_DIAS - dias;
-    return `cobriu há ${dias} ${dias === 1 ? 'dia' : 'dias'} — faltam ${faltam} ${faltam === 1 ? 'dia' : 'dias'}`;
+    return lang === 'en' ? `bred ${dias} ${dias === 1 ? 'day' : 'days'} ago — ${faltam} ${faltam === 1 ? 'day' : 'days'} to go` : `cobriu há ${dias} ${dias === 1 ? 'dia' : 'dias'} — faltam ${faltam} ${faltam === 1 ? 'dia' : 'dias'}`;
   }
   return null;
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
+import { useLang } from '../lib/i18n';
 import PeixePirarucu from './PeixePirarucu';
 import VistaFazendinha, {
   type LoteVista,
@@ -93,6 +94,7 @@ export default function CenaFazendinha({
   lotes,
   onColher,
 }: CenaFazendinhaProps) {
+  const { lang, t } = useLang();
   // Começa em 'foto' (também no SSR) e hidrata a preferência salva.
   const [cena, setCena] = useState<Cena>('foto');
 
@@ -118,13 +120,13 @@ export default function CenaFazendinha({
   return (
     <div>
       <p className="cena-dica">
-        👇 Escolha o seu jeito de ver a fazendinha: 🧩{' '}
-        <strong>Maquete</strong> ou 🎨 <strong>Desenho</strong>!
+        {t.cenaDicaA}{' '}
+        <strong>{t.cenaMaquete}</strong> ou 🎨 <strong>{t.cenaDesenho}</strong>!
       </p>
       <div
         className="cena-toggle"
         role="group"
-        aria-label="Escolher a vista da fazendinha"
+        aria-label={t.cenaAria}
       >
         <button
           type="button"
@@ -132,7 +134,7 @@ export default function CenaFazendinha({
           aria-pressed={cena === 'foto'}
           onClick={() => trocar('foto')}
         >
-          🧩 Maquete
+          🧩 {t.cenaMaquete}
         </button>
         <button
           type="button"
@@ -140,7 +142,7 @@ export default function CenaFazendinha({
           aria-pressed={cena === 'desenho'}
           onClick={() => trocar('desenho')}
         >
-          🎨 Desenho
+          🎨 {t.cenaDesenho}
         </button>
       </div>
 
@@ -158,7 +160,7 @@ export default function CenaFazendinha({
               muted
               loop
               playsInline
-              aria-label="A maquete viva do haras: patinhos nadando, cavalinhos e galinhas se mexendo"
+              aria-label={t.cenaFotoAria}
             />
 
             {/* PEIXINHOS nadando na lagoa da maquete (os peixes
@@ -229,7 +231,7 @@ export default function CenaFazendinha({
                       </span>
                       {prog.pronto && (
                         <span className="foto-fazenda-selo-pronto">
-                          ✓ PRONTO
+                          {t.cenaPronto}
                         </span>
                       )}
                     </>
@@ -245,8 +247,10 @@ export default function CenaFazendinha({
                         }
                         title={
                           prog.pronto
-                            ? 'Toque para colher!'
-                            : (cultura?.nome ?? plantio.cultura)
+                            ? t.vistaToqueColher
+                            : ((lang === 'en'
+                                ? cultura?.nomeEn
+                                : cultura?.nome) ?? plantio.cultura)
                         }
                       >
                         {conteudo}
@@ -263,9 +267,7 @@ export default function CenaFazendinha({
             </div>
           </div>
           <p className="foto-fazenda-legenda">
-            {onColher
-              ? '🧩 A maquete do haras — toque num canteiro pronto para colher'
-              : '🧩 A maquete do haras'}
+            {onColher ? t.cenaFotoLegendaToque : t.cenaFotoLegenda}
           </p>
         </>
       )}

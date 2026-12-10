@@ -6,12 +6,31 @@ import {
   CATEGORIAS_AFILIADOS,
   type CategoriaAfiliado,
 } from '../../lib/afiliados';
+import { useLang } from '../../lib/i18n';
+
+const CATEGORIAS_EN: Record<string, string> = {
+  'Rações e Suplementos': 'Feed & Supplements',
+  'Selas e Arreios': 'Saddles & Tack',
+  'Equipamentos de Haras': 'Stable Equipment',
+  'Cuidados e Veterinário': 'Care & Veterinary',
+  'Vestuário Country': 'Country Clothing',
+  'Cercas e Energia': 'Fences & Energy',
+  'Ferramentas e Campo': 'Tools & Farm',
+  'Irrigação e Horta': 'Irrigation & Garden',
+  'Pecuária': 'Livestock',
+  'Máquinas Leves': 'Light Machinery',
+  'Sementes e Plantio': 'Seeds & Planting',
+  'Agro e Utilidades': 'Agro & Utilities',
+};
 
 // Seção de produtos REAIS (afiliados): vitrine de produtos de verdade
 // para cavalos, haras e campo, vendidos no TikTok Shop da AgroShop.
 // A compra acontece lá, pelo link de cada produto (botão
 // "APERTE AQUI PARA COMPRAR"). Espelha a Loja de produtos do Reino360.
 export default function ProdutosReaisPage() {
+  const { lang, t } = useLang();
+  const nomeCategoria = (c: string) =>
+    lang === 'en' ? CATEGORIAS_EN[c] ?? c : c;
   const [categoria, setCategoria] = useState<CategoriaAfiliado>(
     CATEGORIAS_AFILIADOS[0],
   );
@@ -21,14 +40,10 @@ export default function ProdutosReaisPage() {
 
   return (
     <>
-      <h1>Produtos Reais</h1>
-      <p className="muted">
-        Produtos de verdade para o seu haras e para o campo, selecionados
-        pela AgroShop. A compra é feita no TikTok Shop, no link de cada
-        produto — é só tocar em &ldquo;APERTE AQUI PARA COMPRAR&rdquo;.
-      </p>
+      <h1>{t.produtosReais}</h1>
+      <p className="muted">{t.produtosIntro}</p>
 
-      <div className="tabs" role="tablist" aria-label="Categorias de produtos reais">
+      <div className="tabs" role="tablist" aria-label={t.categoriasAria}>
         {CATEGORIAS_AFILIADOS.map((c) => {
           const total = AFILIADOS.filter((p) => p.categoria === c).length;
           return (
@@ -40,24 +55,19 @@ export default function ProdutosReaisPage() {
               className={categoria === c ? 'active' : ''}
               onClick={() => setCategoria(c)}
             >
-              {c}
+              {nomeCategoria(c)}
               {total > 0 ? ` (${total})` : ''}
             </button>
           );
         })}
       </div>
 
-      <h2>{categoria}</h2>
+      <h2>{nomeCategoria(categoria)}</h2>
 
       {catalogoVazio ? (
-        <p className="notice">
-          Catálogo em preparação — em breve produtos selecionados para o
-          seu haras.
-        </p>
+        <p className="notice">{t.catalogoPreparacao}</p>
       ) : produtos.length === 0 ? (
-        <p className="notice">
-          Em breve: produtos desta categoria chegarão aqui.
-        </p>
+        <p className="notice">{t.categoriaVazia}</p>
       ) : (
         <div className="products-grid">
           {produtos.map((p) => (
@@ -75,7 +85,7 @@ export default function ProdutosReaisPage() {
                   {p.precoAntigo ? (
                     <>
                       <span className="product-price-old">
-                        de {p.precoAntigo} por{' '}
+                        {t.precoDe} {p.precoAntigo} {t.precoPor}{' '}
                       </span>
                       <strong>{p.preco}</strong>
                     </>
@@ -90,7 +100,7 @@ export default function ProdutosReaisPage() {
                 target="_blank"
                 rel="noopener noreferrer sponsored"
               >
-                APERTE AQUI PARA COMPRAR
+                {t.comprarBotao}
               </a>
             </article>
           ))}

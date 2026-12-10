@@ -8,14 +8,18 @@ export interface RefPreco {
   cor: string;
 }
 
-export function refPreco(precoG: number, valorG: number): RefPreco | null {
+export function refPreco(
+  precoG: number,
+  valorG: number,
+  lang: 'pt' | 'en' = 'pt',
+): RefPreco | null {
   if (!valorG || valorG <= 0) return null;
   const pct = Math.round((precoG / valorG) * 100);
   if (pct <= 100) {
-    return { pct, rotulo: `${pct}% do valor · preço justo`, cor: '#4ade80' };
+    return { pct, rotulo: lang === 'en' ? `${pct}% of value · fair price` : `${pct}% do valor · preço justo`, cor: '#4ade80' };
   }
   if (pct <= 130) {
-    return { pct, rotulo: `${pct}% do valor`, cor: '#d8c690' };
+    return { pct, rotulo: lang === 'en' ? `${pct}% of value` : `${pct}% do valor`, cor: '#d8c690' };
   }
-  return { pct, rotulo: `${pct}% do valor · acima do valor`, cor: '#f87171' };
+  return { pct, rotulo: lang === 'en' ? `${pct}% of value · above value` : `${pct}% do valor · acima do valor`, cor: '#f87171' };
 }

@@ -62,7 +62,7 @@ export default function InstalarApp() {
       <div style={{ display: 'flex', gap: 9, alignItems: 'center' }}>
         <img
           src="/icon-192.png"
-          alt="Ícone do aplicativo Puro Sangue"
+          alt={t.instaleAlt}
           width={36}
           height={36}
           style={{ borderRadius: 9, flexShrink: 0 }}
@@ -94,15 +94,15 @@ export default function InstalarApp() {
         <p className="small" style={{ marginTop: 10 }}>
           {ehIOS ? (
             <>
-              No iPhone: toque em <strong>Compartilhar</strong> (o quadrado
-              com a seta para cima) e depois em{' '}
-              <strong>Adicionar à Tela de Início</strong>.
+              {t.passosIOSA} <strong>{t.passosCompartilhar}</strong>{' '}
+              {t.passosIOSB}{' '}
+              <strong>{t.passosAdicionar}</strong>.
             </>
           ) : (
             <>
-              No menu do navegador (os <strong>três pontinhos</strong>),
-              toque em <strong>Instalar app</strong> ou{' '}
-              <strong>Adicionar à tela inicial</strong>.
+              {t.passosAndroidA} <strong>{t.passosPontinhos}</strong>
+              {t.passosAndroidB} <strong>{t.passosInstalarApp}</strong>{' '}
+              {t.passosOu} <strong>{t.passosAdicionarInicial}</strong>.
             </>
           )}
         </p>

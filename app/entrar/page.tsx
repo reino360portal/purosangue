@@ -5,8 +5,10 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
 import CampoSenha from '../../components/CampoSenha';
+import { useLang } from '../../lib/i18n';
 
 export default function EntrarPage() {
+  const { t } = useLang();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
@@ -17,7 +19,7 @@ export default function EntrarPage() {
     e.preventDefault();
     setErro('');
     if (!isSupabaseConfigured()) {
-      setErro('O login ainda não foi ativado (banco não configurado).');
+      setErro(t.loginNaoAtivado);
       return;
     }
     setEnviando(true);
@@ -26,7 +28,7 @@ export default function EntrarPage() {
       password: senha,
     });
     if (error) {
-      setErro('E-mail ou senha inválidos.');
+      setErro(t.emailSenhaInvalidos);
       setEnviando(false);
       return;
     }
@@ -35,14 +37,13 @@ export default function EntrarPage() {
 
   return (
     <>
-      <h1>Entrar</h1>
+      <h1>{t.entrar}</h1>
       <p className="muted">
-        Acesse o painel do seu haras. Ainda não tem conta?{' '}
-        <Link href="/cadastro">Criar conta</Link>
+        {t.entrarIntroA} <Link href="/cadastro">{t.criarConta}</Link>
       </p>
       <form className="form-box" onSubmit={submit}>
         <label>
-          E-mail
+          {t.email}
           <input
             type="email"
             value={email}
@@ -51,7 +52,7 @@ export default function EntrarPage() {
           />
         </label>
         <label>
-          Senha
+          {t.senha}
           <CampoSenha
             valor={senha}
             onChange={setSenha}
@@ -60,7 +61,7 @@ export default function EntrarPage() {
         </label>
         {erro && <p className="error">{erro}</p>}
         <button className="btn" type="submit" disabled={enviando}>
-          {enviando ? 'Entrando...' : 'Entrar'}
+          {enviando ? t.entrando : t.entrar}
         </button>
       </form>
     </>

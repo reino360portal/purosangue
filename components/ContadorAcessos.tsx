@@ -86,7 +86,7 @@ export default function ContadorAcessos() {
         <div>👥 {stats.acessos.toLocaleString('pt-BR')} {t.acessos}</div>
         <div>🟢 {stats.online} {t.onlineAgora}</div>
         <div>
-          📲 {stats.apps.toLocaleString('pt-BR')} aplicativos baixados
+          📲 {stats.apps.toLocaleString('pt-BR')} {t.appsBaixados}
         </div>
       </div>
     </div>

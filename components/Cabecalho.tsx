@@ -21,7 +21,7 @@ export default function Cabecalho() {
           <span className="sub">{t.marcaSub}</span>
         </Link>
         <nav className="menu">
-          <Link href="/">{t.inicio}</Link>
+          <Link href="/" className="menu-inicio">🏠 {t.inicio}</Link>
           <Link href="/noticias">{t.noticias}</Link>
           <Link href="/corridas">{t.corridas}</Link>
           <Link href="/hall">{t.hall}</Link>

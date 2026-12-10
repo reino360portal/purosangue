@@ -1269,3 +1269,15 @@ button.foto-fazenda-canteiro:focus-visible {
 .lang-capa button.ativo span {
   color: #231a02;
 }
+
+/* Destaque do Início no menu (pedido do Waldir, 2026-12-10): quem cai
+   do TikTok na pagina de cadastro acha facil o caminho da pagina inicial */
+.menu-inicio {
+  border: 2px solid #f0b93e;
+  color: #ffd968 !important;
+  font-weight: 800;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: rgba(240, 185, 62, 0.12);
+  white-space: nowrap;
+}

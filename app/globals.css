@@ -387,3 +387,237 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
     animation: none !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Vista visual da Fazendinha (components/VistaFazendinha.tsx):
+   cena estilo Colheita Feliz — céu, gramado, cerca de madeira,
+   canteiros de terra com plantas em fases e tanque com peixes.
+   É um "quadro" claro dentro do tema escuro do site; CSS puro.
+   ------------------------------------------------------------------ */
+.vista-fazenda {
+  border: 2px solid #6f4c27;
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 1rem 0;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.vista-fazenda-ceu {
+  position: relative;
+  height: 54px;
+  background: linear-gradient(180deg, #7ec8f7 0%, #aee3fb 70%, #d8f3fd 100%);
+  overflow: hidden;
+}
+.vista-fazenda-sol {
+  position: absolute;
+  top: 6px;
+  right: 14px;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.vista-fazenda-nuvem {
+  position: absolute;
+  line-height: 1;
+  opacity: 0.9;
+}
+.vista-fazenda-nuvem.nuvem-1 {
+  top: 8px;
+  left: 12%;
+  font-size: 1.3rem;
+  animation: vista-nuvem 26s linear infinite;
+}
+.vista-fazenda-nuvem.nuvem-2 {
+  top: 20px;
+  left: 55%;
+  font-size: 0.95rem;
+  animation: vista-nuvem 34s linear infinite reverse;
+}
+@keyframes vista-nuvem {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(26px); }
+}
+.vista-fazenda-campo {
+  background: linear-gradient(180deg, #79c25f 0%, #5da244 55%, #4c8a38 100%);
+  padding: 10px 12px 14px;
+}
+.vista-fazenda-cerca {
+  height: 12px;
+  border-radius: 3px;
+  margin: 2px 0 10px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px),
+    repeating-linear-gradient(
+      90deg,
+      #9a6b3a 0 16px,
+      #7c5227 16px 18px,
+      #8a6238 18px 34px,
+      #6f4c27 34px 36px
+    );
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+}
+.vista-fazenda-grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.vista-fazenda-canteiro {
+  position: relative;
+  min-height: 92px;
+  border-radius: 12px;
+  padding: 8px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.20) 0 5px,
+      transparent 5px 15px
+    ),
+    linear-gradient(180deg, #8a5a33 0%, #74471f 60%, #5f3a18 100%);
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.45),
+    inset 0 -2px 3px rgba(255, 235, 190, 0.12),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.vista-fazenda-canteiro.vazio {
+  justify-content: center;
+  opacity: 0.85;
+}
+.vista-fazenda-vazio-mais {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: rgba(255, 244, 214, 0.55);
+  line-height: 1;
+}
+.vista-fazenda-canteiro.clicavel { cursor: pointer; }
+.vista-fazenda-canteiro.pronto {
+  animation: vista-pronto-pulso 1.4s ease-in-out infinite;
+}
+@keyframes vista-pronto-pulso {
+  0%, 100% {
+    box-shadow:
+      inset 0 3px 6px rgba(0, 0, 0, 0.45),
+      0 0 0 2px rgba(247, 197, 74, 0.55),
+      0 0 10px 2px rgba(247, 197, 74, 0.45);
+  }
+  50% {
+    box-shadow:
+      inset 0 3px 6px rgba(0, 0, 0, 0.45),
+      0 0 0 3px rgba(247, 197, 74, 0.95),
+      0 0 20px 6px rgba(247, 197, 74, 0.75);
+  }
+}
+.vista-fazenda-planta {
+  line-height: 1;
+  transform-origin: 50% 100%;
+  animation: vista-balanco 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+.vista-fazenda-planta.broto { font-size: 1.15rem; }
+.vista-fazenda-planta.muda { font-size: 1.7rem; }
+.vista-fazenda-planta.grande { font-size: 2.4rem; }
+@keyframes vista-balanco {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.vista-fazenda-legenda {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  line-height: 1.15;
+  text-align: center;
+  color: #fff6da;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+.vista-fazenda-selo-pronto {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: linear-gradient(180deg, #f7c54a, #d99a16);
+  color: #4a2f05;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  animation: vista-selo-pulso 1.4s ease-in-out infinite;
+}
+@keyframes vista-selo-pulso {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.vista-fazenda-tanque {
+  position: relative;
+  height: 112px;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 26% at 30% 0%, rgba(255, 255, 255, 0.5), transparent 70%),
+    linear-gradient(180deg, #5fc3e8 0%, #2f8fc4 55%, #1f6da3 100%);
+  box-shadow:
+    inset 0 4px 10px rgba(255, 255, 255, 0.35),
+    inset 0 -8px 14px rgba(0, 40, 80, 0.35),
+    0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.vista-fazenda-tanque-planta {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  font-size: 1.3rem;
+  opacity: 0.9;
+}
+.vista-fazenda-tanque-vazio {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: rgba(235, 248, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 40, 80, 0.6);
+}
+.vista-fazenda-peixe {
+  position: absolute;
+  line-height: 1;
+  animation-name: vista-nado;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 2px 2px rgba(0, 40, 80, 0.35));
+  will-change: transform;
+}
+.vista-fazenda-peixe.pequeno {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  filter: grayscale(70%) drop-shadow(0 1px 1px rgba(0, 40, 80, 0.3));
+}
+.vista-fazenda-peixe.medio { font-size: 1.25rem; }
+.vista-fazenda-peixe.grande { font-size: 1.8rem; }
+/* Nada vai-e-volta: o peixe (que "olha" para a esquerda no emoji)
+   parte virado para a direita (scaleX -1), atravessa o tanque e
+   volta virado para a esquerda. */
+@keyframes vista-nado {
+  0% { transform: translateX(0) scaleX(-1); }
+  48% { transform: translateX(var(--nado, 120px)) scaleX(-1); }
+  52% { transform: translateX(var(--nado, 120px)) scaleX(1); }
+  100% { transform: translateX(0) scaleX(1); }
+}
+.vista-fazenda-rodape {
+  background: linear-gradient(180deg, #5f3a18, #4c2d11);
+  color: #ffeec2;
+  text-align: center;
+  font-size: 0.78rem;
+  padding: 6px 10px;
+  letter-spacing: 0.02em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vista-fazenda-planta,
+  .vista-fazenda-peixe,
+  .vista-fazenda-canteiro.pronto,
+  .vista-fazenda-selo-pronto,
+  .vista-fazenda-nuvem {
+    animation: none !important;
+  }
+}

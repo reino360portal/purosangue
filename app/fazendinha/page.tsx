@@ -24,6 +24,7 @@ import {
   type Plantio,
 } from '../../lib/fazendinha';
 import type { Horse, Profile } from '../../lib/types';
+import VistaFazendinha from '../../components/VistaFazendinha';
 
 // Barra de progresso no mesmo padrão visual do Programa de Divulgadores.
 function BarraProgresso({ fracao }: { fracao: number }) {
@@ -222,6 +223,23 @@ export default function FazendinhaPage() {
     );
   }
 
+  // Colheita a partir da vista visual: tocar num canteiro PRONTO na
+  // cena chama a mesma lógica do botão "🧺 Colher" dos cards.
+  function colherDaVista(p: { canteiro: number; cultura: string }) {
+    const plantio = plantios.find(
+      (pl) => pl.canteiro === p.canteiro && pl.cultura === p.cultura,
+    );
+    if (!plantio) return;
+    const cultura = culturaPorSlug(plantio.cultura);
+    executar(
+      () =>
+        getSupabase().rpc('colher_plantio', {
+          p_plantio_id: plantio.id,
+        }),
+      `${cultura?.emoji} Colheita feita! +${cultura?.colheitaQtd} ${cultura?.nome.toLowerCase()} no estoque.`,
+    );
+  }
+
   const racaoPeixe = estoque['racao-peixe'] ?? 0;
   const milhoEstoque = estoque['milho'] ?? 0;
   const cavaloSelecionado = horses.find((h) => h.id === cavaloSel);
@@ -239,6 +257,8 @@ export default function FazendinhaPage() {
           {erro}
         </p>
       )}
+
+      <VistaFazendinha plantios={plantios} lotes={lotes} onColher={colherDaVista} />
 
       <h2>🌱 Minha Plantação</h2>
       <div className="grid">

@@ -6,6 +6,7 @@ import { getSupabase, isSupabaseConfigured } from '../../../lib/supabase';
 import { formatG } from '../../../lib/catalogo';
 import { energiaEfetiva } from '../../../lib/energia';
 import SeloClasse from '../../../components/SeloClasse';
+import VistaFazendinha from '../../../components/VistaFazendinha';
 import { nomeRaca } from '../../../lib/racas';
 import { fotoRaca } from '../../../lib/fotos-racas';
 import {
@@ -264,6 +265,9 @@ export default function VisitarHarasPage({
       {fazendaVisivel && (
         <>
           <h2>🌱 Fazendinha</h2>
+          {(plantiosVisita.length > 0 || lotesVisita.length > 0) && (
+            <VistaFazendinha plantios={plantiosVisita} lotes={lotesVisita} />
+          )}
           {plantiosVisita.length === 0 && lotesVisita.length === 0 ? (
             <p className="muted">
               Este haras ainda não plantou nada nem criou peixes.

@@ -1,0 +1,188 @@
+'use client';
+
+import type { CSSProperties } from 'react';
+import {
+  CANTEIROS_TOTAL,
+  culturaPorSlug,
+  fasePeixe,
+  formatarContagem,
+  progressoPlantio,
+  type FasePeixe,
+} from '../lib/fazendinha';
+
+// Vista VISUAL da Fazendinha, estilo Colheita Feliz: uma "cena" com
+// céu, gramado, cercadinho, os 6 canteiros de terra com as plantas
+// crescendo em fases e o tanque com peixinhos nadando. É só a camada
+// visual — toda a lógica (plantar/colher/pescar) continua nas páginas.
+// Os tipos das props são o mínimo que a cena precisa; as páginas passam
+// as linhas completas das tabelas (que têm esses campos e mais).
+
+export interface PlantioVista {
+  canteiro: number;
+  cultura: string;
+  plantado_em: string;
+}
+
+export interface LoteVista {
+  especie: string;
+  quantidade: number;
+  iniciado_em: string;
+  bonus_horas: number;
+}
+
+interface VistaFazendinhaProps {
+  plantios: PlantioVista[];
+  lotes: LoteVista[];
+  onColher?: (plantio: PlantioVista) => void;
+}
+
+// Emoji do peixe adulto por espécie (mais colorido/visível no tanque).
+const EMOJI_PEIXE_ADULTO: Record<string, string> = {
+  tilapia: '🐟',
+  tambaqui: '🐠',
+  pirarucu: '🐡',
+};
+
+interface PeixeCena {
+  emoji: string;
+  classe: string;
+  estilo: CSSProperties;
+}
+
+export default function VistaFazendinha({
+  plantios,
+  lotes,
+  onColher,
+}: VistaFazendinhaProps) {
+  const agora = new Date();
+
+  // Peixinhos da cena: no máximo 8 nadando, com tamanho/emoji pela
+  // fase predominante de cada lote (alevino = pequeno e acinzentado).
+  const totalPeixes = lotes.reduce((s, l) => s + l.quantidade, 0);
+  const peixes: PeixeCena[] = [];
+  for (const lote of lotes) {
+    if (peixes.length >= 8) break;
+    const fase: FasePeixe = fasePeixe(lote, agora);
+    const qtd = Math.min(lote.quantidade, 8 - peixes.length);
+    for (let i = 0; i < qtd; i++) {
+      const idx = peixes.length;
+      let emoji = '🐟';
+      let classe = 'vista-fazenda-peixe medio';
+      if (fase === 'alevino') {
+        emoji = '🐟';
+        classe = 'vista-fazenda-peixe pequeno';
+      } else if (fase === 'adulto') {
+        emoji = EMOJI_PEIXE_ADULTO[lote.especie] ?? '🐠';
+        classe = 'vista-fazenda-peixe grande';
+      }
+      peixes.push({
+        emoji,
+        classe,
+        estilo: {
+          top: `${10 + ((idx * 29) % 58)}%`,
+          left: `${3 + ((idx * 11) % 22)}%`,
+          animationDuration: `${7.5 + (idx % 4) * 1.6}s`,
+          animationDelay: `${-idx * 1.35}s`,
+          ['--nado' as string]: `${110 + ((idx * 41) % 120)}px`,
+        } as CSSProperties,
+      });
+    }
+  }
+
+  const plantados = plantios.length;
+
+  return (
+    <div className="vista-fazenda" aria-label="Vista da fazendinha">
+      <div className="vista-fazenda-ceu">
+        <span className="vista-fazenda-sol">🌞</span>
+        <span className="vista-fazenda-nuvem nuvem-1">☁️</span>
+        <span className="vista-fazenda-nuvem nuvem-2">☁️</span>
+      </div>
+
+      <div className="vista-fazenda-campo">
+        <div className="vista-fazenda-cerca" aria-hidden="true" />
+        <div className="vista-fazenda-grade">
+          {Array.from({ length: CANTEIROS_TOTAL }, (_, i) => i + 1).map((n) => {
+            const plantio = plantios.find((p) => p.canteiro === n);
+            if (!plantio) {
+              return (
+                <div className="vista-fazenda-canteiro vazio" key={n}>
+                  <span className="vista-fazenda-vazio-mais">＋</span>
+                  <span className="vista-fazenda-legenda">vazio</span>
+                </div>
+              );
+            }
+            const cultura = culturaPorSlug(plantio.cultura);
+            const prog = progressoPlantio(plantio, agora);
+            const pronto = prog.pronto;
+            // Fase visual da planta: broto → muda → planta da cultura.
+            const faseClasse = pronto
+              ? 'grande'
+              : prog.fracao < 0.35
+                ? 'broto'
+                : prog.fracao <= 0.75
+                  ? 'muda'
+                  : 'grande';
+            const emojiPlanta = pronto
+              ? (cultura?.emoji ?? '🌾')
+              : prog.fracao < 0.35
+                ? '🌱'
+                : prog.fracao <= 0.75
+                  ? '🌿'
+                  : (cultura?.emoji ?? '🌾');
+            const clicavel = pronto && !!onColher;
+            return (
+              <div
+                className={`vista-fazenda-canteiro${pronto ? ' pronto' : ''}${
+                  clicavel ? ' clicavel' : ''
+                }`}
+                key={n}
+                onClick={clicavel ? () => onColher(plantio) : undefined}
+                role={clicavel ? 'button' : undefined}
+                title={
+                  pronto
+                    ? clicavel
+                      ? 'Toque para colher!'
+                      : 'Pronto para colher!'
+                    : undefined
+                }
+              >
+                <span className={`vista-fazenda-planta ${faseClasse}`}>
+                  {emojiPlanta}
+                </span>
+                <span className="vista-fazenda-legenda">
+                  {cultura?.nome ?? plantio.cultura}
+                  {pronto
+                    ? ''
+                    : ` · ${formatarContagem(prog.restanteMs)}`}
+                </span>
+                {pronto && (
+                  <span className="vista-fazenda-selo-pronto">PRONTO!</span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div className="vista-fazenda-cerca" aria-hidden="true" />
+
+        <div className="vista-fazenda-tanque">
+          <span className="vista-fazenda-tanque-planta">🪷</span>
+          {peixes.length === 0 ? (
+            <span className="vista-fazenda-tanque-vazio">sem peixes</span>
+          ) : (
+            peixes.map((p, i) => (
+              <span className={p.classe} style={p.estilo} key={i}>
+                {p.emoji}
+              </span>
+            ))
+          )}
+        </div>
+      </div>
+
+      <div className="vista-fazenda-rodape">
+        🌱 {plantados} {plantados === 1 ? 'canteiro plantado' : 'canteiros plantados'}
+        {' · '}🐟 {totalPeixes} {totalPeixes === 1 ? 'peixe' : 'peixes'} no tanque
+      </div>
+    </div>
+  );
+}

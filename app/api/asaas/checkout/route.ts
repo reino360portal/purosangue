@@ -8,6 +8,7 @@ import {
 import { getProdutoReal } from '../../../../lib/produtos-reais';
 import {
   getSupabaseServer,
+  getSupabaseUser,
   getUserFromRequest,
 } from '../../../../lib/supabase-server';
 
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const supabase = getSupabaseServer();
+  const supabase = getSupabaseUser(request) ?? getSupabaseServer();
 
   // Nome do pagador: o informado no checkout ou o nome do haras.
   let nome = typeof body.nome === 'string' ? body.nome.trim() : '';

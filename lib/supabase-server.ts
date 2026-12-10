@@ -54,3 +54,20 @@ export async function getUserFromRequest(
   if (error || !data.user) return null;
   return { id: data.user.id, email: data.user.email ?? undefined };
 }
+
+// Cliente com o token do jogador (cabecalho Authorization da requisicao):
+// as escritas acontecem como o proprio usuario (role authenticated) e o
+// RLS valida que ele so mexe nos dados dele. Usado no checkout da Loja.
+export function getSupabaseUser(request: Request): SupabaseClient | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const auth = request.headers.get('authorization') || '';
+  const token = auth.toLowerCase().startsWith('bearer ')
+    ? auth.slice(7).trim()
+    : '';
+  if (!url || !anonKey || !token) return null;
+  return createClient(url, anonKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { headers: { Authorization: 'Bearer ' + token } },
+  });
+}

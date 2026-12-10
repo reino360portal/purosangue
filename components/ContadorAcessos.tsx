@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useLang } from '../lib/i18n';
 import { getSupabase } from '../lib/supabase';
 
 // Contador minúsculo no rodapé da página inicial:
@@ -25,6 +26,7 @@ function getSessao(): string {
 }
 
 export default function ContadorAcessos() {
+  const { t } = useLang();
   const [stats, setStats] = useState<Stats | null>(null);
 
   useEffect(() => {
@@ -81,8 +83,8 @@ export default function ContadorAcessos() {
           textAlign: 'left',
         }}
       >
-        <div>👥 {stats.acessos.toLocaleString('pt-BR')} acessos</div>
-        <div>🟢 {stats.online} online agora</div>
+        <div>👥 {stats.acessos.toLocaleString('pt-BR')} {t.acessos}</div>
+        <div>🟢 {stats.online} {t.onlineAgora}</div>
         <div>
           📲 {stats.apps.toLocaleString('pt-BR')} aplicativos baixados
         </div>

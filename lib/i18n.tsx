@@ -36,6 +36,17 @@ const TEXTOS_PT = {
   sair: 'Sair',
   produtosReais: 'Produtos Reais',
   meuHaras: 'Meu Haras',
+  instaleTitulo: 'Instale o aplicativo',
+  instaleFrase:
+    'O Puro Sangue na tela inicial do seu celular: seu haras, as corridas e a loja a um toque de distância. É grátis.',
+  baixarApp: '📲 Baixar o Aplicativo',
+  appInstalado: '✓ Aplicativo instalado',
+  acessos: 'acessos',
+  onlineAgora: 'online agora',
+  transmissao: 'TRANSMISSÃO PURO SANGUE',
+  gpDomingo: '🏆 Grande Prêmio domingo 19h',
+  corridasDiarias: '🏇 Corridas todos os dias · Grande Prêmio domingo às 19h',
+  ultimasNoticias: 'Últimas notícias',
 } as const;
 
 export type TextoKey = keyof typeof TEXTOS_PT;
@@ -56,6 +67,17 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   sair: 'Log out',
   produtosReais: 'Real Products',
   meuHaras: 'My Stable',
+  instaleTitulo: 'Install the app',
+  instaleFrase:
+    'Puro Sangue on your phone home screen: your stable, the races and the store one tap away. It is free.',
+  baixarApp: '📲 Download the App',
+  appInstalado: '✓ App installed',
+  acessos: 'visits',
+  onlineAgora: 'online now',
+  transmissao: 'PURO SANGUE LIVE',
+  gpDomingo: '🏆 Grand Prix Sunday 7 PM',
+  corridasDiarias: '🏇 Races every day · Grand Prix Sunday at 7 PM',
+  ultimasNoticias: 'Latest news',
 };
 
 export const TEXTOS: Record<Lang, Record<TextoKey, string>> = {

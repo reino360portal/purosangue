@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useLang } from '../lib/i18n';
 import ContadorAcessos from './ContadorAcessos';
 
 // Cartão "Instale o aplicativo" (PWA) — página inicial.
@@ -11,6 +12,7 @@ interface BIPEvent extends Event {
 }
 
 export default function InstalarApp() {
+  const { t } = useLang();
   const [deferred, setDeferred] = useState<BIPEvent | null>(null);
   const [instalado, setInstalado] = useState(false);
   const [ehIOS, setEhIOS] = useState(false);
@@ -66,13 +68,12 @@ export default function InstalarApp() {
           style={{ borderRadius: 9, flexShrink: 0 }}
         />
         <div>
-          <h3 style={{ margin: '0 0 1px', fontSize: 15 }}>Instale o aplicativo</h3>
+          <h3 style={{ margin: '0 0 1px', fontSize: 15 }}>{t.instaleTitulo}</h3>
           <p
             className="muted"
             style={{ margin: 0, fontSize: 10.5, lineHeight: 1.25 }}
           >
-            O Puro Sangue na tela inicial do seu celular: seu haras, as
-            corridas e a loja a um toque de distância. É grátis.
+            {t.instaleFrase}
           </p>
         </div>
       </div>
@@ -87,7 +88,7 @@ export default function InstalarApp() {
           fontSize: 14,
         }}
       >
-        {instalado ? '✓ Aplicativo instalado' : '📲 Baixar o Aplicativo'}
+        {instalado ? t.appInstalado : t.baixarApp}
       </button>
       {mostrarPassos && !instalado && (
         <p className="small" style={{ marginTop: 10 }}>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useLang } from '../lib/i18n';
 import { getSupabase, isSupabaseConfigured } from '../lib/supabase';
 
 // CAPA VIVA — faixa de "transmissão" logo após o cartão de instalação.
@@ -50,6 +51,7 @@ function formataContagem(ms: number): string {
 }
 
 export default function CapaViva() {
+  const { t } = useLang();
   const [contagem, setContagem] = useState('');
   const [vencedor, setVencedor] = useState<string | null>(null);
 
@@ -100,14 +102,14 @@ export default function CapaViva() {
       <div className="capa-viva-topo">
         <span className="capa-viva-selo">
           <span className="capa-viva-ponto" aria-hidden="true" />
-          TRANSMISSÃO PURO SANGUE
+          {t.transmissao}
         </span>
         <span className="capa-viva-gp">
-          🏆 Grande Prêmio domingo 19h{contagem ? ` — ${contagem}` : ''}
+          {t.gpDomingo}{contagem ? ` — ${contagem}` : ''}
         </span>
       </div>
       <p className="capa-viva-ticker">
-        🏇 Corridas todos os dias · Grande Prêmio domingo às 19h
+        {t.corridasDiarias}
         {vencedor && (
           <>
             {' '}

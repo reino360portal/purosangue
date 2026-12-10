@@ -102,8 +102,8 @@ export default function CenaFazendinha({
             {/* A FOTO VIVA: os bichos DA PRÓPRIA FOTO se mexem
                 (vídeo gerado a partir da foto, em loop vai-e-volta). */}
             <video
-              src="/fazendinha-viva.mp4?v=3"
-              poster="/fazendinha-foto.jpg?v=3"
+              src="/fazendinha-viva.mp4?v=4"
+              poster="/fazendinha-foto.jpg?v=4"
               autoPlay
               muted
               loop
@@ -122,10 +122,6 @@ export default function CenaFazendinha({
                   if (!plantio) {
                     return (
                       <div className="maquete-canteiro" key={n}>
-                        <span className="maquete-patch">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src="/maquete/vazio.jpg" alt="" />
-                        </span>
                         <span className="foto-fazenda-mais">＋</span>
                       </div>
                     );
@@ -133,44 +129,23 @@ export default function CenaFazendinha({
                   const cultura = culturaPorSlug(plantio.cultura);
                   const prog = progressoPlantio(plantio, agora);
                   const jovem = prog.fracao < 0.35;
-                  // Posição da célula na cena (grade 3×2 sobre a
-                  // horta): usada pra recortar o pedaço EXATO da
-                  // própria maquete na fase de crescimento.
-                  const colM = (n - 1) % 3;
-                  const rowM = Math.floor((n - 1) / 3);
-                  const cenaX = 0.13 + colM * 0.18;
-                  const cenaY = 0.46 + rowM * 0.26;
                   const conteudo = (
                     <>
-                      {jovem ? (
-                        <span className="maquete-patch">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src="/maquete/broto.jpg"
-                            alt={cultura?.nome ?? plantio.cultura}
-                            style={{
-                              transform: `scale(${0.62 + 0.48 * prog.fracao})`,
-                              filter: `saturate(${0.72 + 0.45 * prog.fracao}) brightness(${0.95 + 0.11 * prog.fracao})`,
-                            }}
-                          />
-                        </span>
-                      ) : (
-                        <span className="maquete-cresce">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src="/fazendinha-foto.jpg?v=3"
-                            alt={cultura?.nome ?? plantio.cultura}
-                            style={{
-                              width: '556%',
-                              height: '385%',
-                              left: `${-(cenaX / 0.18) * 100}%`,
-                              top: `${-(cenaY / 0.26) * 100}%`,
-                              transform: `scale(${0.8 + 0.2 * prog.fracao})`,
-                              filter: `saturate(${0.8 + 0.3 * prog.fracao}) brightness(${0.94 + 0.08 * prog.fracao})`,
-                            }}
-                          />
-                        </span>
-                      )}
+                      <span className="maquete-patch">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={
+                            jovem
+                              ? '/maquete/broto.jpg'
+                              : `/maquete/${plantio.cultura}.jpg`
+                          }
+                          alt={cultura?.nome ?? plantio.cultura}
+                          style={{
+                            transform: `scale(${0.62 + 0.48 * prog.fracao})`,
+                            filter: `saturate(${0.72 + 0.45 * prog.fracao}) brightness(${0.92 + 0.14 * prog.fracao})`,
+                          }}
+                        />
+                      </span>
                       {prog.pronto && (
                         <span className="foto-fazenda-selo-pronto">
                           ✓ PRONTO

@@ -1102,10 +1102,10 @@ button.foto-fazenda-canteiro:focus-visible {
    canteiros pintados na cena, embaixo à esquerda/centro). */
 .maquete-canteiros {
   position: absolute;
-  left: 13%;
-  top: 46%;
-  width: 54%;
-  height: 52%;
+  left: 9.5%;
+  top: 52.5%;
+  width: 68.5%;
+  height: 35.5%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);

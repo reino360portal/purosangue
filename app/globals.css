@@ -550,6 +550,16 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   36% { transform: rotate(14deg) translateY(1px); }
   46% { transform: rotate(0deg) translateY(0); }
 }
+/* A galinha: mesmo desenho do galo, menor e amarronzada (filtro),
+   ciscando junto com ele. */
+.vista-fazenda-hen {
+  display: inline-block;
+  font-size: 1.08rem;
+  line-height: 1;
+  transform-origin: 50% 90%;
+  animation: vista-ciscar 2.6s ease-in-out -1.2s infinite;
+  filter: sepia(0.65) hue-rotate(-18deg) brightness(1.06) drop-shadow(0 1px 1px rgba(46, 94, 30, 0.4));
+}
 .vista-fazenda-pintinho {
   display: inline-block;
   font-size: 0.8rem;

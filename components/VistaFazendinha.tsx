@@ -149,10 +149,13 @@ export default function VistaFazendinha({
       </div>
 
       <div className="vista-fazenda-campo">
-        {/* Galinha ciscando junto à cerca, com o pintinho atrás. */}
+        {/* Família passeando junto à cerca: galo, galinha e 3 pintinhos. */}
         <span className="vista-fazenda-galinha" aria-hidden="true">
           <span className="vista-fazenda-galinha-corpo">🐓</span>
+          <span className="vista-fazenda-hen">🐓</span>
           <span className="vista-fazenda-pintinho">🐤</span>
+          <span className="vista-fazenda-pintinho" style={{ animationDelay: '-0.45s', fontSize: '0.7rem' }}>🐤</span>
+          <span className="vista-fazenda-pintinho" style={{ animationDelay: '-0.95s', fontSize: '0.6rem' }}>🐤</span>
         </span>
         <div className="vista-fazenda-cerca" aria-hidden="true" />
         <div className="vista-fazenda-palco">

@@ -127,7 +127,11 @@ export default function CenaFazendinha({
                     );
                   }
                   const cultura = culturaPorSlug(plantio.cultura);
-                  const prog = progressoPlantio(plantio, agora);
+                  const progBruto = progressoPlantio(plantio, agora);
+                  const prog = {
+                    ...progBruto,
+                    fracao: Math.round(progBruto.fracao * 20) / 20,
+                  };
                   const jovem = prog.fracao < 0.35;
                   const conteudo = (
                     <>

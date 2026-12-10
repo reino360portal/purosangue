@@ -969,7 +969,6 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 1.2s ease, filter 1.2s ease;
 }
 button.foto-fazenda-canteiro.clicavel {
   cursor: pointer;
@@ -1102,10 +1101,10 @@ button.foto-fazenda-canteiro:focus-visible {
    canteiros pintados na cena, embaixo à esquerda/centro). */
 .maquete-canteiros {
   position: absolute;
-  left: 9.5%;
-  top: 52.5%;
-  width: 68.5%;
-  height: 35.5%;
+  left: 10.5%;
+  top: 51.5%;
+  width: 65.5%;
+  height: 33.4%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);
@@ -1143,7 +1142,6 @@ button.foto-fazenda-canteiro:focus-visible {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 1.2s ease, filter 1.2s ease;
 }
 
 /* Crescimento sobre a PRÓPRIA cena: o recorte mostra o pedaço

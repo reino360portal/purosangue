@@ -1162,6 +1162,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLangState(detectado);
   }, []);
 
+  // App instalável no idioma atual: troca o manifest (nome/descrição do
+  // app) conforme a língua — EN instala como "Pure Blood".
+  useEffect(() => {
+    try {
+      const link = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+      if (link) {
+        link.href = lang === 'en' ? '/manifest-en.json' : '/manifest.json';
+      }
+    } catch {
+      // Sem manifest dinâmico, o app instala com o manifest padrão (PT).
+    }
+  }, [lang]);
+
   const setLang = useCallback((novo: Lang) => {
     setLangState(novo);
     try {

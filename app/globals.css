@@ -1101,10 +1101,10 @@ button.foto-fazenda-canteiro:focus-visible {
    canteiros pintados na cena, embaixo à esquerda/centro). */
 .maquete-canteiros {
   position: absolute;
-  left: 10.5%;
-  top: 51.5%;
-  width: 65.5%;
-  height: 33.4%;
+  left: 11%;
+  top: 52.3%;
+  width: 64%;
+  height: 32.6%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);
@@ -1131,11 +1131,11 @@ button.foto-fazenda-canteiro:focus-visible {
    pra miniatura se fundir na cena — sem cara de adesivo. */
 .maquete-patch {
   position: absolute;
-  inset: 0;
+  inset: 5% 6.5%;
   overflow: hidden;
-  border-radius: 14px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 52%, transparent 80%);
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 52%, transparent 80%);
+  border-radius: 6px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 93%, transparent 100%);
+  mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 93%, transparent 100%);
 }
 .maquete-patch img {
   width: 100%;

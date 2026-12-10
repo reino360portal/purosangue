@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import SeletorIdiomaCapa from '../components/SeletorIdiomaCapa';
+import CapaImagem from '../components/CapaImagem';
 import MusicaCapa from '../components/MusicaCapa';
 import InicioConteudo from '../components/InicioConteudo';
 
@@ -18,11 +19,7 @@ export default function HomePage() {
             recalculadas para a nova altura (1080x1989).
             No computador, a .capa-wrap centraliza a capa (ver globals.css). */}
         <div className="capa-wrap" style={{ position: 'relative', width: '100%' }}>
-          <img
-            src="/capa-poster.png"
-            alt="Puro Sangue — Haras & Corridas de Cavalos"
-            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 0 }}
-          />
+          <CapaImagem />
           <SeletorIdiomaCapa />
           <video
             src="/galope-v2.mp4"

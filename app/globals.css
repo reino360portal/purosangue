@@ -1231,3 +1231,41 @@ button.foto-fazenda-canteiro:focus-visible {
   color: #23180a;
   border-color: #8a6420;
 }
+
+/* Seletor de idioma sobre a capa: bandeirinhas BR/US bem visiveis */
+.lang-capa {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(6, 26, 15, 0.88);
+  border: 2px solid #f7c54a;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+}
+.lang-capa button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.75;
+}
+.lang-capa button span {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+.lang-capa button.ativo {
+  background: linear-gradient(180deg, #ffd968, #e9a820);
+  opacity: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.lang-capa button.ativo span {
+  color: #231a02;
+}

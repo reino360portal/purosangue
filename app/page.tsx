@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import SeletorIdiomaCapa from '../components/SeletorIdiomaCapa';
 import InstalarApp from '../components/InstalarApp';
 import CapaViva from '../components/CapaViva';
 import MusicaCapa from '../components/MusicaCapa';
@@ -27,6 +28,7 @@ export default function HomePage() {
             alt="Puro Sangue — Haras & Corridas de Cavalos"
             style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 0 }}
           />
+          <SeletorIdiomaCapa />
           <video
             src="/galope-v2.mp4"
             poster="/galope-v2-poster.jpg"

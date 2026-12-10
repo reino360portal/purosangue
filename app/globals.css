@@ -643,7 +643,7 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   left: 50%;
   bottom: 12%;
   width: max-content;
-  max-width: 150%;
+  max-width: 112%;
   transform: translateX(-50%) rotateX(-48deg);
   transform-origin: 50% 100%;
   display: flex;
@@ -687,7 +687,7 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
 .vista-fazenda-plantas {
   display: grid;
   grid-template-columns: repeat(5, auto);
-  gap: 1px 3px;
+  gap: 1px 2px;
   line-height: 0.85;
   justify-items: center;
 }
@@ -702,19 +702,23 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
 .vista-fazenda-plantinha:nth-child(4n) { animation-delay: -2s; }
 .vista-fazenda-plantas.broto { font-size: 0.62rem; }
 .vista-fazenda-plantas.muda { font-size: 0.88rem; }
-.vista-fazenda-plantas.grande { font-size: 1.12rem; }
+.vista-fazenda-plantas.grande { font-size: 1rem; }
 @keyframes vista-balanco {
   0%, 100% { transform: rotate(-3deg); }
   50% { transform: rotate(3deg); }
 }
 .vista-fazenda-legenda {
   margin-top: 2px;
-  font-size: 0.66rem;
+  font-size: 0.6rem;
+  max-width: 98%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   line-height: 1.15;
   text-align: center;
   color: #fff6da;
   background: rgba(43, 25, 12, 0.55);
-  padding: 1px 7px;
+  padding: 1px 5px;
   border-radius: 999px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }

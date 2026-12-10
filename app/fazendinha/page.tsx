@@ -86,6 +86,26 @@ export default function FazendinhaPage() {
   const [erro, setErro] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const [comprandoSlug, setComprandoSlug] = useState<string | null>(null);
+  const [ocupadoGalinha, setOcupadoGalinha] = useState(false);
+  const [msgGalinha, setMsgGalinha] = useState<{ texto: string; erro: boolean } | null>(null);
+
+  async function acaoGalinha(fn: () => PromiseLike<{ data: unknown; error: { message: string } | null }>, sucesso: string) {
+    setOcupadoGalinha(true);
+    setMsgGalinha(null);
+    const { data, error } = await fn();
+    setOcupadoGalinha(false);
+    if (error) {
+      setMsgGalinha({ texto: mensagemDeExcecao(error.message), erro: true });
+      return;
+    }
+    const res = data as { ok?: boolean; erro?: string } | null;
+    if (res && res.ok === false) {
+      setMsgGalinha({ texto: mensagemErroFazendinha(res.erro), erro: true });
+      return;
+    }
+    setMsgGalinha({ texto: sucesso, erro: false });
+    carregar();
+  }
   const [msgPeixe, setMsgPeixe] = useState<{ slug: string; texto: string; erro: boolean } | null>(null);
 
   // Compra de alevinos INDEPENDENTE por especie: cada botao tem seu
@@ -542,31 +562,35 @@ export default function FazendinhaPage() {
         <p style={{ margin: '0.3rem 0' }}>
           <button
             className="btn"
-            disabled={ocupado || numGalinhas >= MAX_GALINHAS}
+            disabled={ocupadoGalinha || numGalinhas >= MAX_GALINHAS}
             title={
               numGalinhas >= MAX_GALINHAS
                 ? 'Galinheiro cheio (máximo de 10 galinhas)'
                 : 'Compra uma galinha poedeira'
             }
             onClick={() =>
-              executar(
+              acaoGalinha(
                 () => getSupabase().rpc('comprar_galinha'),
                 '🐔 Galinha nova no galinheiro!',
               )
             }
           >
-            🐔 Comprar galinha — {formatG(PRECO_GALINHA_G)}
+            {ocupadoGalinha
+              ? '⏳ Processando...'
+              : numGalinhas >= MAX_GALINHAS
+                ? `🐔 Galinheiro cheio (${MAX_GALINHAS}/${MAX_GALINHAS})`
+                : `🐔 Comprar galinha — ${formatG(PRECO_GALINHA_G)}`}
           </button>{' '}
           <button
             className="btn secondary"
-            disabled={ocupado || ovosProntosQtd < 1}
+            disabled={ocupadoGalinha || ovosProntosQtd < 1}
             title={
               ovosProntosQtd < 1
                 ? 'Ainda não há ovos prontos (1 ovo por galinha a cada 6h)'
                 : 'Coleta os ovos prontos para o estoque'
             }
             onClick={() =>
-              executar(
+              acaoGalinha(
                 () => getSupabase().rpc('coletar_ovos'),
                 `🥚 Coletou ${ovosProntosQtd} ${ovosProntosQtd === 1 ? 'ovo' : 'ovos'}! Já estão no estoque.`,
               )
@@ -575,6 +599,15 @@ export default function FazendinhaPage() {
             🥚 Coletar ovos ({ovosProntosQtd})
           </button>
         </p>
+        {msgGalinha && (
+          <p
+            className="small"
+            style={{ fontWeight: 700, color: msgGalinha.erro ? '#ff9c9c' : '#8be89b', margin: '0.2rem 0 0' }}
+          >
+            {msgGalinha.erro ? '⚠️ ' : '✅ '}
+            {msgGalinha.texto}
+          </p>
+        )}
       </div>
 
       <h2>🎒 Meu Estoque da Fazenda</h2>

@@ -45,7 +45,7 @@ export default function Cabecalho() {
             aria-pressed={lang === 'pt'}
             onClick={() => setLang('pt')}
           >
-            PT
+            BR
           </button>
           <button
             type="button"

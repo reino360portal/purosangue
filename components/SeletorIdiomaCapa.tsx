@@ -30,7 +30,7 @@ export default function SeletorIdiomaCapa() {
         aria-label="Português"
         onClick={() => setLang('pt')}
       >
-        🇧🇷 <span>PT</span>
+        🇧🇷 <span>BR</span>
       </button>
       <button
         type="button"

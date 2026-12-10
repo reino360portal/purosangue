@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'pellegrini-trio-brasileiro-2026',
+    data: '2026-12-10',
+    titulo: 'Três cavalos nascidos no Brasil desafiam o Pellegrini neste sábado',
+    texto:
+      'O Brasil vai torcer forte neste sábado (12/12) em San Isidro, na Argentina! Na maior prova do turfe argentino, o Gran Premio Carlos Pellegrini (G1), em 2.400 metros de grama, três nascidos aqui entram na raia entre os 21 inscritos: Olympic Olympic, do Haras Regina, Camadigato e Phanton. A bolsa gira em torno de US$ 320 mil, com quase US$ 160 mil para o vencedor, e a largada está marcada para as 19h30. Em 2025 quem venceu foi o brasileiro Obataye — será que vem o bi para o nosso turfe?',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'meeting-linneo-27-pareos-2026',
+    data: '2026-12-10',
+    titulo: 'Festival do Linneo terá 27 páreos e 9 provas clássicas na Gávea',
+    texto:
+      'Prepare o coração: o Meeting de dezembro da Gávea promete um fim de semana gigante! Serão 27 páreos entre domingo (13/12) e terça-feira (15/12), com nove provas do calendário clássico. Além do GP Linneo de Paula Machado (G1), o domingo do Domingo no Jockey – Especial de Natal ainda traz quatro provas de Grupo 2: Almirante Tamandaré, nos 2.400 metros, Oswaldo Aranha, para as éguas nos 2.000 metros, Julio Cápua, na milha, e Cordeiro da Graça, no tiro curto de 1.000 metros. É turfe de alto nível para fechar 2026 em grande estilo!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'cristal-reuniao-2342-hoje',
+    data: '2026-12-10',
+    titulo: 'Hoje tem turfe no Cristal: reunião 2342 em Porto Alegre',
+    texto:
+      'Quinta-feira é dia sagrado para quem ama o turfe gaúcho! O Hipódromo do Cristal, em Porto Alegre, realiza hoje (10/12) a sua reunião de número 2342, e o programa Turfe Em Alto Estilo, com Marcos Rizzon ao lado de Carlos Mathias Henz e Rogério Arias, já analisou o retrospecto completo de cada páreo. Boa oportunidade para acompanhar de perto os cavalos do Sul e aquecer para as grandes provas do fim de semana.',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'sobralense-encerramento-2026',
+    data: '2026-12-10',
+    titulo: 'Derby Club Sobralense encerra a temporada sábado com dois Grandes Prêmios',
+    texto:
+      'No sertão do Ceará, a paixão pelo cavalo segue viva e forte! O Derby Club Sobralense, fundado em outubro de 1893 e berço de studs históricos como o Sampaio e o Rancho Flash, faz neste sábado (12/12) a sua festa de encerramento da temporada 2026. Serão quatro páreos com 19 animais inscritos, com destaque para os Grandes Prêmios José Maria Sampaio, nos 1.600 metros, e Ricardo Barreto Dias, nos 1.100 metros, além do Clássico Manoel Klier Sá. Tradição que atravessa gerações!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'linneo-2026',
     data: '2026-12-09',
     titulo: 'Domingo é dia do GP Linneo de Paula Machado, o último G1 de 2026',

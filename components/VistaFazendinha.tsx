@@ -155,8 +155,12 @@ export default function VistaFazendinha({
                   {pronto && (
                     <span className="vista-fazenda-selo-pronto">PRONTO!</span>
                   )}
-                  <span className={`vista-fazenda-planta ${faseClasse}`}>
-                    {emojiPlanta}
+                  <span className={`vista-fazenda-plantas ${faseClasse}`}>
+                    {Array.from({ length: 9 }, (_, k) => (
+                      <span className="vista-fazenda-plantinha" key={k}>
+                        {emojiPlanta}
+                      </span>
+                    ))}
                   </span>
                   <span className="vista-fazenda-legenda">
                     {cultura?.nome ?? plantio.cultura}

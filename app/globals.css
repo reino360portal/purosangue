@@ -554,6 +554,27 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
 .vista-fazenda-planta.broto { font-size: 1.15rem; }
 .vista-fazenda-planta.muda { font-size: 1.7rem; }
 .vista-fazenda-planta.grande { font-size: 2.4rem; }
+/* Canteiro CHEIO, estilo Colheita Feliz: 9 plantinhas em grade 3x3,
+   cada uma balançando no seu ritmo. A fase muda o tamanho do tufo. */
+.vista-fazenda-plantas {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0 2px;
+  line-height: 0.82;
+  justify-items: center;
+}
+.vista-fazenda-plantinha {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: vista-balanco 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+.vista-fazenda-plantinha:nth-child(2n) { animation-delay: -0.7s; }
+.vista-fazenda-plantinha:nth-child(3n) { animation-delay: -1.3s; }
+.vista-fazenda-plantinha:nth-child(4n) { animation-delay: -2s; }
+.vista-fazenda-plantas.broto { font-size: 0.72rem; }
+.vista-fazenda-plantas.muda { font-size: 1rem; }
+.vista-fazenda-plantas.grande { font-size: 1.35rem; }
 @keyframes vista-balanco {
   0%, 100% { transform: rotate(-3deg); }
   50% { transform: rotate(3deg); }

@@ -104,7 +104,7 @@ export default function CenaFazendinha({
         fase: fasePeixe(lote, agora),
         estilo: {
           left: `${(idx * 37) % 78}%`,
-          top: `${(idx * 29) % 62}%`,
+          top: `${22 + ((idx * 29) % 55)}%`,
           animationDuration: `${6 + (idx % 4) * 1.4}s`,
           animationDelay: `${-idx * 1.2}s`,
           ['--nado' as string]: '22px',
@@ -146,7 +146,7 @@ export default function CenaFazendinha({
           <div className="foto-fazenda">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/fazendinha-foto.jpg"
+              src="/fazendinha-foto.jpg?v=2"
               alt="A fazenda do haras: casa sede, horta, lago e estábulo"
             />
 

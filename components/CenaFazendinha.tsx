@@ -144,10 +144,16 @@ export default function CenaFazendinha({
       ) : (
         <>
           <div className="foto-fazenda">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/fazendinha-foto.jpg?v=2"
-              alt="A fazenda do haras: casa sede, horta, lago e estábulo"
+            {/* A FOTO VIVA: os bichos DA PRÓPRIA FOTO se mexem
+                (vídeo gerado a partir da foto, em loop vai-e-volta). */}
+            <video
+              src="/fazendinha-viva.mp4"
+              poster="/fazendinha-foto.jpg?v=2"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-label="A fazenda viva do haras: patos nadando, cavalos e galinhas se mexendo"
             />
 
             {/* Canteiros sobre a horta da foto (esquerda/centro). */}

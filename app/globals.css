@@ -598,6 +598,9 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   perspective: 640px;
   perspective-origin: 50% 15%;
   margin-bottom: 4px;
+  /* Margens laterais IGUAIS: os canteiros ficam centralizados,
+     sem encostar nas bordas da cena. */
+  padding: 0 16px;
 }
 .vista-fazenda-grade {
   display: grid;
@@ -653,7 +656,7 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   left: 50%;
   bottom: 12%;
   width: max-content;
-  max-width: 112%;
+  max-width: 98%;
   transform: translateX(-50%) rotateX(-48deg);
   transform-origin: 50% 100%;
   display: flex;

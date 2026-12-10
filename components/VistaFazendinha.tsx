@@ -40,7 +40,7 @@ interface VistaFazendinhaProps {
 const EMOJI_PEIXE_ADULTO: Record<string, string> = {
   tilapia: '🐟',
   tambaqui: '🐠',
-  pirarucu: '🐡',
+  pirarucu: '🐟',
 };
 
 interface PeixeCena {

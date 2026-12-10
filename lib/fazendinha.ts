@@ -47,7 +47,7 @@ export interface EspeciePeixe {
 
 export const ESPECIES_PEIXE: EspeciePeixe[] = [
   { slug: 'tilapia', nome: 'Tilápia', emoji: '🐟', tempoHoras: 24, precoCompra: 15, precoVenda: 40 },
-  { slug: 'tambaqui', nome: 'Tambaqui', emoji: '🐡', tempoHoras: 48, precoCompra: 40, precoVenda: 120 },
+  { slug: 'tambaqui', nome: 'Tambaqui', emoji: '🐠', tempoHoras: 48, precoCompra: 40, precoVenda: 120 },
   { slug: 'pirarucu', nome: 'Pirarucu', emoji: '🦈', tempoHoras: 96, precoCompra: 120, precoVenda: 400 },
 ];
 

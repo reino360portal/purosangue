@@ -8,6 +8,18 @@ import { energiaEfetiva } from '../../../lib/energia';
 import SeloClasse from '../../../components/SeloClasse';
 import { nomeRaca } from '../../../lib/racas';
 import { fotoRaca } from '../../../lib/fotos-racas';
+import {
+  AJUDA_BONUS_G,
+  EMOJI_FASE_PEIXE,
+  ROTULO_FASE_PEIXE,
+  culturaPorSlug,
+  especiePorSlug,
+  fasePeixe,
+  mensagemErroFazendinha,
+  progressoPlantio,
+  type PeixeLote,
+  type Plantio,
+} from '../../../lib/fazendinha';
 import type { Horse } from '../../../lib/types';
 
 interface Cuidador {
@@ -32,6 +44,15 @@ export default function VisitarHarasPage({
   const [estado, setEstado] = useState<'carregando' | 'ok' | 'nao-encontrado'>(
     'carregando',
   );
+  // Fazendinha do haras visitado (se a migration não foi aplicada, a
+  // seção simplesmente não aparece).
+  const [plantiosVisita, setPlantiosVisita] = useState<Plantio[]>([]);
+  const [lotesVisita, setLotesVisita] = useState<PeixeLote[]>([]);
+  const [fazendaVisivel, setFazendaVisivel] = useState(false);
+  const [visitanteId, setVisitanteId] = useState('');
+  const [msgAjuda, setMsgAjuda] = useState('');
+  const [erroAjuda, setErroAjuda] = useState('');
+  const [ajudando, setAjudando] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -66,8 +87,49 @@ export default function VisitarHarasPage({
       setHorses((hs.data as Horse[]) || []);
       setCuidadores((cuid.data as Cuidador[]) || []);
       setEstado('ok');
+
+      // Fazendinha (opcional): sessão do visitante + plantios e peixes
+      // do dono. Se as tabelas não existirem, a seção fica escondida.
+      const { data: sess } = await supabase.auth.getSession();
+      if (sess.session) setVisitanteId(sess.session.user.id);
+      try {
+        const [plt, pq] = await Promise.all([
+          supabase.from('plantios').select('*').eq('owner_id', params.id).order('canteiro'),
+          supabase.from('peixes_lotes').select('*').eq('owner_id', params.id).order('iniciado_em'),
+        ]);
+        if (!plt.error && !pq.error) {
+          setPlantiosVisita((plt.data as Plantio[]) || []);
+          setLotesVisita((pq.data as PeixeLote[]) || []);
+          setFazendaVisivel(true);
+        }
+      } catch {
+        setFazendaVisivel(false);
+      }
     })();
   }, [params.id]);
+
+  // Regar a fazendinha do haras visitado: +G$ 5 e plantios -30 min.
+  async function regar() {
+    setMsgAjuda('');
+    setErroAjuda('');
+    setAjudando(true);
+    const { data, error } = await getSupabase().rpc('ajudar_fazenda', {
+      p_dono_id: params.id,
+    });
+    setAjudando(false);
+    if (error) {
+      setErroAjuda('Não foi possível regar agora. Tente de novo.');
+      return;
+    }
+    const res = data as { ok?: boolean; erro?: string } | null;
+    if (res && res.ok === false) {
+      setErroAjuda(mensagemErroFazendinha(res.erro));
+      return;
+    }
+    setMsgAjuda(
+      `💧 Você regou a fazendinha e ganhou ${formatG(AJUDA_BONUS_G)}! Os plantios foram adiantados em 30 minutos.`,
+    );
+  }
 
   if (estado === 'carregando') return <p className="muted">Carregando...</p>;
   if (estado === 'nao-encontrado')
@@ -197,6 +259,66 @@ export default function VisitarHarasPage({
             </div>
           ))}
         </div>
+      )}
+
+      {fazendaVisivel && (
+        <>
+          <h2>🌱 Fazendinha</h2>
+          {plantiosVisita.length === 0 && lotesVisita.length === 0 ? (
+            <p className="muted">
+              Este haras ainda não plantou nada nem criou peixes.
+            </p>
+          ) : (
+            <div className="grid">
+              {plantiosVisita.map((p) => {
+                const cultura = culturaPorSlug(p.cultura);
+                const pronto = progressoPlantio(p).pronto;
+                return (
+                  <div className="card" key={p.id}>
+                    <h3>
+                      {cultura?.emoji ?? '🌱'} Canteiro {p.canteiro} —{' '}
+                      {cultura?.nome ?? p.cultura}
+                    </h3>
+                    <p className="small muted">
+                      {pronto
+                        ? '✅ Pronto para o dono colher!'
+                        : '🌱 Crescendo...'}
+                    </p>
+                  </div>
+                );
+              })}
+              {lotesVisita.map((l) => {
+                const especie = especiePorSlug(l.especie);
+                const fase = fasePeixe(l);
+                return (
+                  <div className="card" key={l.id}>
+                    <h3>
+                      {especie?.emoji ?? '🐟'} Tanque — {especie?.nome ?? l.especie}{' '}
+                      × {l.quantidade}
+                    </h3>
+                    <p className="small muted">
+                      {EMOJI_FASE_PEIXE[fase]} Fase: {ROTULO_FASE_PEIXE[fase]}
+                      {fase === 'adulto' ? ' — prontos para pescar!' : ''}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {visitanteId && visitanteId !== params.id && (
+            <p style={{ marginTop: '0.8rem' }}>
+              <button className="btn" onClick={regar} disabled={ajudando}>
+                💧 Regar e ajudar (+{formatG(AJUDA_BONUS_G)})
+              </button>
+            </p>
+          )}
+          {msgAjuda && <p className="notice">{msgAjuda}</p>}
+          {erroAjuda && (
+            <p className="notice" style={{ borderColor: '#a33' }}>
+              {erroAjuda}
+            </p>
+          )}
+        </>
       )}
     </>
   );

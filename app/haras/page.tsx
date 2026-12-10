@@ -328,6 +328,18 @@ export default function HarasPage() {
           👀 Ver meu haras como visita
         </Link>
       </p>
+
+      <div className="card destaque" style={{ margin: '1rem 0' }}>
+        <h2 style={{ marginTop: 0 }}>🌱 Minha Fazendinha</h2>
+        <p>
+          Plante cenoura, milho, aveia e alfafa, crie peixes no tanque e
+          produza a ração do seu haras: a colheita alimenta os cavalos e o
+          excedente vira G$!
+        </p>
+        <Link className="btn" href="/fazendinha">
+          🌱 Cuidar da fazendinha
+        </Link>
+      </div>
       {vipAtivo && (
         <p>
           <button className="btn" onClick={resgatarMesada} disabled={ocupado || Boolean(mesadaHoje)}>

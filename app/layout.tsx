@@ -49,6 +49,7 @@ export default function RootLayout({
               <Link href="/loja">Loja</Link>
               <Link href="/produtos-reais">Produtos Reais</Link>
               <Link href="/haras">Meu Haras</Link>
+              <Link href="/fazendinha">Fazendinha</Link>
               <Link href="/divulgue">Divulgue e Ganhe</Link>
               <Link href="/visitar">Visitar Haras</Link>
               <Link href="/anuncios">Anuncie Aqui</Link>

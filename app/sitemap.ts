@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/cadastro', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/entrar', priority: 0.5, changeFrequency: 'monthly' },
     { path: '/visitar', priority: 0.7, changeFrequency: 'daily' },
+    { path: '/fazendinha', priority: 0.7, changeFrequency: 'daily' },
   ]
   return rotas.map((r) => ({
     url: `${BASE}${r.path}`,

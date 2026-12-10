@@ -85,6 +85,31 @@ export default function FazendinhaPage() {
   const [msg, setMsg] = useState('');
   const [erro, setErro] = useState('');
   const [ocupado, setOcupado] = useState(false);
+  const [comprandoSlug, setComprandoSlug] = useState<string | null>(null);
+  const [msgPeixe, setMsgPeixe] = useState<{ slug: string; texto: string; erro: boolean } | null>(null);
+
+  // Compra de alevinos INDEPENDENTE por especie: cada botao tem seu
+  // proprio estado (sem travar os outros) e o retorno aparece no cartao.
+  async function comprarPeixe(slug: string, nome: string, emoji: string) {
+    setComprandoSlug(slug);
+    setMsgPeixe(null);
+    const { data, error } = await getSupabase().rpc('comprar_alevinos', {
+      p_especie: slug,
+      p_qtd: Math.max(1, Math.floor(Number(qtdCompra[slug]) || 1)),
+    });
+    setComprandoSlug(null);
+    if (error) {
+      setMsgPeixe({ slug, texto: mensagemDeExcecao(error.message), erro: true });
+      return;
+    }
+    const res = data as { ok?: boolean; erro?: string } | null;
+    if (res && res.ok === false) {
+      setMsgPeixe({ slug, texto: mensagemErroFazendinha(res.erro), erro: true });
+      return;
+    }
+    setMsgPeixe({ slug, texto: `${emoji} Alevinos de ${nome.toLowerCase()} no tanque!`, erro: false });
+    carregar();
+  }
   const [agora, setAgora] = useState(() => new Date());
 
   // Relógio da página: atualiza as contagens regressivas a cada 30s.

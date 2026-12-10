@@ -455,59 +455,94 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
     );
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
 }
+/* Palco com perspectiva: a grade de canteiros vira um "campo"
+   inclinado (rotateX), como olhar a plantação de um ângulo alto —
+   os quadrados de terra viram losangos achatados com grama entre
+   eles, igual à Colheita Feliz. */
+.vista-fazenda-palco {
+  perspective: 640px;
+  perspective-origin: 50% 15%;
+  margin-bottom: 4px;
+}
 .vista-fazenda-grade {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 12px;
+  transform: rotateX(48deg);
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  /* A projeção achata a altura (cos 48° ≈ 0,67); a margem negativa
+     compensa o vão para a cerca e o tanque não ficarem longe. */
+  margin-bottom: -19%;
 }
 .vista-fazenda-canteiro {
   position: relative;
-  min-height: 92px;
-  border-radius: 12px;
-  padding: 8px 4px 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 6px;
+  transform-style: preserve-3d;
+  /* Terra marrom-escura "chocolate" com leiras horizontais
+     bem marcadas (sulco escuro + lombada clara), como no jogo. */
   background:
     repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.20) 0 5px,
-      transparent 5px 15px
+      180deg,
+      rgba(28, 16, 7, 0.55) 0 5px,
+      rgba(255, 226, 170, 0.14) 5px 8px,
+      transparent 8px 17px
     ),
-    linear-gradient(180deg, #8a5a33 0%, #74471f 60%, #5f3a18 100%);
+    linear-gradient(180deg, #6f4527 0%, #5b3a22 55%, #452a15 100%);
   box-shadow:
-    inset 0 3px 6px rgba(0, 0, 0, 0.45),
-    inset 0 -2px 3px rgba(255, 235, 190, 0.12),
-    0 2px 4px rgba(0, 0, 0, 0.3);
+    inset 0 0 0 2px rgba(43, 25, 12, 0.6),
+    inset 0 8px 10px rgba(0, 0, 0, 0.4),
+    inset 0 -8px 10px rgba(255, 224, 175, 0.07),
+    0 4px 5px rgba(0, 0, 0, 0.35);
 }
-.vista-fazenda-canteiro.vazio {
-  justify-content: center;
-  opacity: 0.85;
-}
+.vista-fazenda-canteiro.vazio { opacity: 0.92; }
 .vista-fazenda-vazio-mais {
-  font-size: 1.25rem;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
   font-weight: 700;
-  color: rgba(255, 244, 214, 0.55);
+  color: rgba(255, 244, 214, 0.5);
   line-height: 1;
 }
 .vista-fazenda-canteiro.clicavel { cursor: pointer; }
+/* Billboard: planta, selo e legenda ficam EM PÉ. O wrapper é
+   ancorado na base-centro do canteiro e contra-rotacionado
+   (-48°) para cancelar a inclinação do campo — por isso a
+   cadeia grade → canteiro usa transform-style: preserve-3d. */
+.vista-fazenda-bb {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: max-content;
+  max-width: 150%;
+  transform: translateX(-50%) rotateX(-48deg);
+  transform-origin: 50% 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
 .vista-fazenda-canteiro.pronto {
   animation: vista-pronto-pulso 1.4s ease-in-out infinite;
 }
 @keyframes vista-pronto-pulso {
   0%, 100% {
     box-shadow:
-      inset 0 3px 6px rgba(0, 0, 0, 0.45),
+      inset 0 0 0 2px rgba(43, 25, 12, 0.6),
+      inset 0 8px 10px rgba(0, 0, 0, 0.4),
       0 0 0 2px rgba(247, 197, 74, 0.55),
-      0 0 10px 2px rgba(247, 197, 74, 0.45);
+      0 0 12px 3px rgba(247, 197, 74, 0.45);
   }
   50% {
     box-shadow:
-      inset 0 3px 6px rgba(0, 0, 0, 0.45),
+      inset 0 0 0 2px rgba(247, 197, 74, 0.85),
+      inset 0 8px 10px rgba(0, 0, 0, 0.4),
       0 0 0 3px rgba(247, 197, 74, 0.95),
-      0 0 20px 6px rgba(247, 197, 74, 0.75);
+      0 0 22px 7px rgba(247, 197, 74, 0.75);
   }
 }
 .vista-fazenda-planta {
@@ -524,17 +559,17 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   50% { transform: rotate(3deg); }
 }
 .vista-fazenda-legenda {
-  margin-top: 4px;
-  font-size: 0.68rem;
+  margin-top: 2px;
+  font-size: 0.66rem;
   line-height: 1.15;
   text-align: center;
   color: #fff6da;
+  background: rgba(43, 25, 12, 0.55);
+  padding: 1px 7px;
+  border-radius: 999px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
 .vista-fazenda-selo-pronto {
-  position: absolute;
-  top: 5px;
-  right: 5px;
   background: linear-gradient(180deg, #f7c54a, #d99a16);
   color: #4a2f05;
   font-size: 0.58rem;
@@ -544,6 +579,7 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
   border-radius: 999px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
   animation: vista-selo-pulso 1.4s ease-in-out infinite;
+  margin-bottom: 2px;
 }
 @keyframes vista-selo-pulso {
   0%, 100% { transform: scale(1); }

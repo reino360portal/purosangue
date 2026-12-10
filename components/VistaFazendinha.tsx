@@ -101,6 +101,7 @@ export default function VistaFazendinha({
 
       <div className="vista-fazenda-campo">
         <div className="vista-fazenda-cerca" aria-hidden="true" />
+        <div className="vista-fazenda-palco">
         <div className="vista-fazenda-grade">
           {Array.from({ length: CANTEIROS_TOTAL }, (_, i) => i + 1).map((n) => {
             const plantio = plantios.find((p) => p.canteiro === n);
@@ -108,7 +109,6 @@ export default function VistaFazendinha({
               return (
                 <div className="vista-fazenda-canteiro vazio" key={n}>
                   <span className="vista-fazenda-vazio-mais">＋</span>
-                  <span className="vista-fazenda-legenda">vazio</span>
                 </div>
               );
             }
@@ -147,21 +147,24 @@ export default function VistaFazendinha({
                     : undefined
                 }
               >
-                <span className={`vista-fazenda-planta ${faseClasse}`}>
-                  {emojiPlanta}
-                </span>
-                <span className="vista-fazenda-legenda">
-                  {cultura?.nome ?? plantio.cultura}
-                  {pronto
-                    ? ''
-                    : ` · ${formatarContagem(prog.restanteMs)}`}
-                </span>
-                {pronto && (
-                  <span className="vista-fazenda-selo-pronto">PRONTO!</span>
-                )}
+                <div className="vista-fazenda-bb">
+                  {pronto && (
+                    <span className="vista-fazenda-selo-pronto">PRONTO!</span>
+                  )}
+                  <span className={`vista-fazenda-planta ${faseClasse}`}>
+                    {emojiPlanta}
+                  </span>
+                  <span className="vista-fazenda-legenda">
+                    {cultura?.nome ?? plantio.cultura}
+                    {pronto
+                      ? ''
+                      : ` · ${formatarContagem(prog.restanteMs)}`}
+                  </span>
+                </div>
               </div>
             );
           })}
+        </div>
         </div>
         <div className="vista-fazenda-cerca" aria-hidden="true" />
 

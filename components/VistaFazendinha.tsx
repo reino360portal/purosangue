@@ -60,15 +60,22 @@ export default function VistaFazendinha({
 }: VistaFazendinhaProps) {
   const agora = new Date();
 
-  // Peixinhos da cena: no máximo 8 nadando, com tamanho/emoji pela
-  // fase predominante de cada lote (alevino = pequeno e acinzentado).
+  // Peixinhos da cena: no máximo 8 nadando. A distribuição é em
+  // RODÍZIO pelos lotes (1 de cada por volta) — assim TODA espécie
+  // presente aparece no tanque, mesmo que um lote seja gigante
+  // (ex.: 97 tilápias não escondem o tambaqui e o pirarucu!).
   const totalPeixes = lotes.reduce((s, l) => s + l.quantidade, 0);
   const peixes: PeixeCena[] = [];
-  for (const lote of lotes) {
-    if (peixes.length >= 8) break;
-    const fase: FasePeixe = fasePeixe(lote, agora);
-    const qtd = Math.min(lote.quantidade, 8 - peixes.length);
-    for (let i = 0; i < qtd; i++) {
+  const filas = lotes.map((lote) => ({ lote, restantes: lote.quantidade }));
+  while (peixes.length < 8) {
+    let adicionou = false;
+    for (const fila of filas) {
+      if (peixes.length >= 8) break;
+      if (fila.restantes <= 0) continue;
+      fila.restantes--;
+      adicionou = true;
+      const lote = fila.lote;
+      const fase: FasePeixe = fasePeixe(lote, agora);
       const idx = peixes.length;
       // A CARA é da espécie (em toda fase); a fase muda só o tamanho.
       const emoji = EMOJI_PEIXE_ESPECIE[lote.especie] ?? '🐟';
@@ -91,6 +98,7 @@ export default function VistaFazendinha({
         } as CSSProperties,
       });
     }
+    if (!adicionou) break;
   }
 
   const plantados = plantios.length;

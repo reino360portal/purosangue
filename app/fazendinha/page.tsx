@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
+import PeixePirarucu from '../../components/PeixePirarucu';
 import { formatG } from '../../lib/catalogo';
 import { energiaEfetiva } from '../../lib/energia';
 import {
@@ -344,7 +345,12 @@ export default function FazendinhaPage() {
             return (
               <div className="card" key={lote.id}>
                 <h3>
-                  {especie?.emoji ?? '🐟'} {especie?.nome ?? lote.especie} ×{' '}
+                  {lote.especie === 'pirarucu' ? (
+                    <PeixePirarucu largura={36} />
+                  ) : (
+                    (especie?.emoji ?? '🐟')
+                  )}{' '}
+                  {especie?.nome ?? lote.especie} ×{' '}
                   {lote.quantidade}
                 </h3>
                 <p className="small">
@@ -424,7 +430,12 @@ export default function FazendinhaPage() {
         {ESPECIES_PEIXE.map((e) => (
           <div className="card" key={e.slug}>
             <h3>
-              {e.emoji} {e.nome}
+              {e.slug === 'pirarucu' ? (
+                <PeixePirarucu largura={36} />
+              ) : (
+                e.emoji
+              )}{' '}
+              {e.nome}
             </h3>
             <p className="small muted">
               Cresce em {e.tempoHoras}h · adulto vende por {formatG(e.precoVenda)}

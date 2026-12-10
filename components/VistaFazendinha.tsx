@@ -1,6 +1,7 @@
 'use client';
 
 import type { CSSProperties } from 'react';
+import PeixePirarucu from './PeixePirarucu';
 import {
   CANTEIROS_TOTAL,
   culturaPorSlug,
@@ -45,6 +46,7 @@ const EMOJI_PEIXE_ADULTO: Record<string, string> = {
 
 interface PeixeCena {
   emoji: string;
+  pirarucu?: boolean;
   classe: string;
   estilo: CSSProperties;
 }
@@ -77,6 +79,7 @@ export default function VistaFazendinha({
       }
       peixes.push({
         emoji,
+        pirarucu: lote.especie === 'pirarucu',
         classe,
         estilo: {
           top: `${10 + ((idx * 29) % 58)}%`,
@@ -175,7 +178,19 @@ export default function VistaFazendinha({
           ) : (
             peixes.map((p, i) => (
               <span className={p.classe} style={p.estilo} key={i}>
-                {p.emoji}
+                {p.pirarucu ? (
+                  <PeixePirarucu
+                    largura={
+                      p.classe.includes('grande')
+                        ? 46
+                        : p.classe.includes('pequeno')
+                          ? 24
+                          : 34
+                    }
+                  />
+                ) : (
+                  p.emoji
+                )}
               </span>
             ))
           )}

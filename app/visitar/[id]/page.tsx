@@ -266,6 +266,11 @@ export default function VisitarHarasPage({
         <>
           <h2>🌱 Fazendinha</h2>
           {(plantiosVisita.length > 0 || lotesVisita.length > 0) && (
+            <figure className="fazendinha-foto">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/fazendinha-foto.jpg" alt="A fazenda deste haras: casa sede, horta, lago e estábulo" />
+              <figcaption>📸 A fazenda do haras</figcaption>
+            </figure>
             <VistaFazendinha plantios={plantiosVisita} lotes={lotesVisita} />
           )}
           {plantiosVisita.length === 0 && lotesVisita.length === 0 ? (

@@ -863,3 +863,22 @@ main:has(> .hero-capa) { max-width: none; padding: 0; }
     animation: none !important;
   }
 }
+
+/* Foto oficial da fazendinha (quadro no topo da página). */
+.fazendinha-foto {
+  margin: 0 0 14px;
+}
+.fazendinha-foto img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  border: 3px solid #c9a227;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.fazendinha-foto figcaption {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #d8c690;
+}

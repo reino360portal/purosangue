@@ -259,6 +259,11 @@ export default function FazendinhaPage() {
         </p>
       )}
 
+      <figure className="fazendinha-foto">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/fazendinha-foto.jpg" alt="A fazenda do haras: casa sede, horta, lago e estábulo" />
+        <figcaption>📸 A fazenda do haras — casa, horta, lago e estábulo</figcaption>
+      </figure>
       <VistaFazendinha plantios={plantios} lotes={lotes} onColher={colherDaVista} />
 
       <h2>🌱 Minha Plantação</h2>

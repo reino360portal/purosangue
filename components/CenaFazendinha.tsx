@@ -216,23 +216,6 @@ export default function CenaFazendinha({
 
             {/* Peixes sobre o lago da foto (direita). */}
             <div className="foto-fazenda-lago" aria-hidden="true">
-              {peixes.map((p, i) => (
-                <span
-                  key={i}
-                  className={`foto-fazenda-peixe ${p.fase}`}
-                  style={p.estilo}
-                >
-                  {p.especie === 'pirarucu' ? (
-                    <PeixePirarucu
-                      largura={
-                        p.fase === 'adulto' ? 42 : p.fase === 'juvenil' ? 30 : 20
-                      }
-                    />
-                  ) : (
-                    (EMOJI_PEIXE_ESPECIE[p.especie] ?? '🐟')
-                  )}
-                </span>
-              ))}
               {totalPeixes > 0 && (
                 <span className="foto-fazenda-badge">
                   🐟 {totalPeixes} {totalPeixes === 1 ? 'peixe' : 'peixes'}
@@ -240,21 +223,7 @@ export default function CenaFazendinha({
               )}
             </div>
 
-            {/* Cavalos galopando junto ao estábulo da foto (canto superior direito). */}
-            <div className="foto-fazenda-cavalos" aria-hidden="true">
-              <span className="foto-fazenda-cavalo">🐎</span>
-              <span className="foto-fazenda-cavalo cavalo-2">🐎</span>
             </div>
-
-            {/* Família de galinhas passeando na grama, na margem do lago. */}
-            <div className="foto-fazenda-familia" aria-hidden="true">
-              <span className="vista-fazenda-galinha-corpo" style={{ fontSize: '1.05rem' }}>🐓</span>
-              <span className="vista-fazenda-hen" style={{ fontSize: '0.85rem' }}>🐓</span>
-              <span className="vista-fazenda-pintinho" style={{ fontSize: '0.55rem' }}>🐤</span>
-              <span className="vista-fazenda-pintinho" style={{ animationDelay: '-0.45s', fontSize: '0.48rem' }}>🐤</span>
-              <span className="vista-fazenda-pintinho" style={{ animationDelay: '-0.95s', fontSize: '0.42rem' }}>🐤</span>
-            </div>
-          </div>
           <p className="foto-fazenda-legenda">
             {onColher
               ? '📸 A fazenda do haras — toque num canteiro pronto para colher'

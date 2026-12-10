@@ -164,7 +164,7 @@ export default function VistaFazendinha({
                     <span className="vista-fazenda-selo-pronto">PRONTO!</span>
                   )}
                   <span className={`vista-fazenda-plantas ${faseClasse}`}>
-                    {Array.from({ length: 9 }, (_, k) => (
+                    {Array.from({ length: 15 }, (_, k) => (
                       <span className="vista-fazenda-plantinha" key={k}>
                         {emojiPlanta}
                       </span>

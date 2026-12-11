@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'maximal-recorde-cristal-2026',
+    data: '2026-12-11',
+    titulo: 'Maximal volta voando e quebra o recorde dos 1.600 metros no Cristal',
+    texto:
+      'Que retorno espetacular! Fora das pistas desde julho, o alazão Maximal, de 7 anos, reapareceu nesta quinta-feira (10/12) no Hipódromo do Cristal e venceu o Clássico Tribunal de Justiça do Estado cravando 1min40s nos 1.600 metros — três décimos abaixo do recorde anterior da distância em Porto Alegre. Com Claudinei Farias no comando e preparo de Rogério Arias, o defensor do Stud Rancho Flash ainda derrubou a invencibilidade do favorito Motocycliste, que ficou em segundo. Turfe gaúcho em festa!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'leilao-apps-microphone-52500',
+    data: '2026-12-11',
+    titulo: 'Potranca filha de Microphone é o maior preço do leilão da APPS: R$ 52.500',
+    texto:
+      'O martelo bateu forte na noite de quarta-feira (09/12) no Leilão Virtual de Reprodução & Treinamento da APPS! O maior preço foi o lote 24, uma potranca castanha filha de Microphone com menos de dois meses de vida, arrematada por R$ 52.500 pelo Haras São Pedro do Alto. No total, o leilão movimentou R$ 736.500, com 44 dos 60 lotes vendidos — sinal de mercado aquecido para quem cria e investe em cavalos de corrida!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'linneo-horarios-domingo-1312',
+    data: '2026-12-11',
+    titulo: 'Anote na agenda: GP Linneo larga às 18h10 neste domingo na Gávea',
+    texto:
+      'O Jockey Club Brasileiro confirmou os horários do festival de fim de ano na Gávea! No domingo (13/12), a reunião começa às 15h20 e o momento mais esperado, o GP Linneo de Paula Machado (G1), é o 6º páreo, com largada às 18h10. Na segunda (14/12) e na terça (15/12), os nove páreos de cada dia começam às 18h. Programe-se para não perder nenhum metro dessa festa do turfe!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'linneo-campo-seleto-favoritos',
+    data: '2026-12-11',
+    titulo: 'Estados Unidos e Talento do Iguassu puxam o campo de craques do Linneo',
+    texto:
+      'O campo do GP Linneo de Paula Machado (G1) deste domingo está de encher os olhos! Estados Unidos, do Stud Quintella, chega credenciado por uma exibição impressionante no GP Sandpit (G3), enquanto Talento do Iguassu, do Haras Rio Iguassu, é o único vencedor de Grupo 1 entre os dez inscritos, dono de três vitórias na campanha. Paid In Full, também com três triunfos, completa o trio de favoritos. Quem leva o último G1 do ano?',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
     id: 'pellegrini-trio-brasileiro-2026',
     data: '2026-12-10',
     titulo: 'Três cavalos nascidos no Brasil desafiam o Pellegrini neste sábado',
@@ -56,14 +88,6 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     titulo: 'Jorge Ricardo amplia o recorde mundial: 13.388 vitórias',
     texto:
       'O brasileiro Jorge Ricardo, maior vencedor da história do turfe mundial, venceu mais uma na Gávea, montando Gretta Tiger, e elevou seu recorde para 13.388 vitórias na carreira. Uma lenda viva das pistas — e brasileiro!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'gp-parana-2026',
-    data: '2026-12-06',
-    titulo: 'Acesso Negado surpreende e conquista o GP Paraná no Tarumã',
-    texto:
-      'O festival do 82º Grande Prêmio Paraná, no Hipódromo do Tarumã (Curitiba), terminou com zebra: Acesso Negado, do Stud H.D., surpreendeu os favoritos e ficou com o título da prova máxima do turfe paranaense.',
     fonte: 'Raia Leve',
   },
   {

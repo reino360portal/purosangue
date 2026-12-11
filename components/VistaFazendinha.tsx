@@ -36,6 +36,12 @@ interface VistaFazendinhaProps {
   plantios: PlantioVista[];
   lotes: LoteVista[];
   onColher?: (plantio: PlantioVista) => void;
+  // Cestinhas de coleta da cena: ovos prontos (perto das galinhas) e
+  // peixes adultos (perto do tanque). Sem handler, são só o aviso
+  // visual (ex.: na visita ao haras de outro jogador).
+  ovosProntosQtd?: number;
+  onColetarOvos?: () => void;
+  onPescarProntos?: () => void;
 }
 
 // Emoji por ESPÉCIE (cada peixe se parece com a sua espécie em
@@ -58,9 +64,32 @@ export default function VistaFazendinha({
   plantios,
   lotes,
   onColher,
+  ovosProntosQtd = 0,
+  onColetarOvos,
+  onPescarProntos,
 }: VistaFazendinhaProps) {
   const { lang, t } = useLang();
   const agora = new Date();
+
+  // Peixes ADULTOS (prontos para pescar) somados de todos os lotes.
+  const peixesProntosQtd = lotes
+    .filter((l) => fasePeixe(l, agora) === 'adulto')
+    .reduce((s, l) => s + l.quantidade, 0);
+
+  const cestinhaOvos = (
+    <>
+      <span className="cesta-emoji">🧺</span>
+      <span className="cesta-extra">🥚</span>
+      <span className="cesta-num">{ovosProntosQtd}</span>
+    </>
+  );
+  const cestinhaPeixes = (
+    <>
+      <span className="cesta-emoji">🧺</span>
+      <span className="cesta-extra">🐟</span>
+      <span className="cesta-num">{peixesProntosQtd}</span>
+    </>
+  );
 
   // Peixinhos da cena: no máximo 8 nadando. A distribuição é em
   // RODÍZIO por ESPÉCIE (não por lote!): quem compra tilápia em
@@ -159,6 +188,23 @@ export default function VistaFazendinha({
           <span className="vista-fazenda-pintinho" style={{ animationDelay: '-0.45s', fontSize: '0.7rem' }}>🐤</span>
           <span className="vista-fazenda-pintinho" style={{ animationDelay: '-0.95s', fontSize: '0.6rem' }}>🐤</span>
         </span>
+        {/* CESTINHA DE OVOS: aparece junto às galinhas quando há
+            ovos esperando coleta. */}
+        {ovosProntosQtd > 0 &&
+          (onColetarOvos ? (
+            <button
+              type="button"
+              className="cesta-coleta vista-cesta-ovos"
+              onClick={onColetarOvos}
+              title={t.vistaCestaOvos}
+            >
+              {cestinhaOvos}
+            </button>
+          ) : (
+            <span className="cesta-coleta vista-cesta-ovos" title={t.vistaCestaOvos}>
+              {cestinhaOvos}
+            </span>
+          ))}
         <div className="vista-fazenda-cerca" aria-hidden="true" />
         <div className="vista-fazenda-palco">
         <div className="vista-fazenda-grade">
@@ -254,6 +300,23 @@ export default function VistaFazendinha({
             <span className="patos-pequeno">🐤</span>
           </span>
           <span className="vista-fazenda-tanque-planta">🪷</span>
+          {/* CESTINHA DE PEIXES: aparece na beira do tanque quando
+              há peixes adultos esperando a pesca. */}
+          {peixesProntosQtd > 0 &&
+            (onPescarProntos ? (
+              <button
+                type="button"
+                className="cesta-coleta vista-cesta-peixes"
+                onClick={onPescarProntos}
+                title={t.vistaCestaPeixes}
+              >
+                {cestinhaPeixes}
+              </button>
+            ) : (
+              <span className="cesta-coleta vista-cesta-peixes" title={t.vistaCestaPeixes}>
+                {cestinhaPeixes}
+              </span>
+            ))}
           {peixes.length === 0 ? (
             <span className="vista-fazenda-tanque-vazio">{t.vistaSemPeixes}</span>
           ) : (

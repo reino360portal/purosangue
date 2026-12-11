@@ -308,6 +308,54 @@ export default function FazendinhaPage() {
   const ovosEstoque = estoque['ovos'] ?? 0;
   const cavaloSelecionado = horses.find((h) => h.id === cavaloSel);
 
+  // Coleta a partir das CESTINHAS da cena: a cestinha de ovos junto
+  // ao galinheiro e a cestinha de peixes junto ao lago chamam as
+  // MESMAS RPCs dos botões dos cards.
+  function coletarOvosDaVista() {
+    if (ovosProntosQtd < 1) return;
+    acaoGalinha(
+      () => getSupabase().rpc('coletar_ovos'),
+      `${t.coletou} ${ovosProntosQtd} ${ovosProntosQtd === 1 ? t.ovo : t.ovos}${t.jaNoEstoque}`,
+    );
+  }
+
+  async function pescarProntosDaVista() {
+    const prontos = lotes.filter(
+      (l) => progressoPeixe(l, new Date()).pronto,
+    );
+    if (prontos.length === 0 || ocupado) return;
+    setErro('');
+    setMsg('');
+    setOcupado(true);
+    let totalPeixes = 0;
+    let totalG = 0;
+    for (const lote of prontos) {
+      const { data, error } = await getSupabase().rpc('pescar_lote', {
+        p_lote_id: lote.id,
+      });
+      if (error) {
+        setOcupado(false);
+        setErro(mensagemDeExcecao(error.message));
+        carregar();
+        return;
+      }
+      const res = data as { ok?: boolean; erro?: string } | null;
+      if (res && res.ok === false) {
+        setOcupado(false);
+        setErro(mensagemErroFazendinha(res.erro, lang));
+        carregar();
+        return;
+      }
+      totalPeixes += lote.quantidade;
+      totalG += (especiePorSlug(lote.especie)?.precoVenda ?? 0) * lote.quantidade;
+    }
+    setOcupado(false);
+    setMsg(
+      `🎣 ${t.pescariaFeita.replace('🎣 ', '')} ${totalPeixes} 🐟 ${t.vendidos} ${formatG(totalG)}`,
+    );
+    carregar();
+  }
+
   return (
     <>
       <h1>{t.fazendinhaTitulo}</h1>
@@ -321,7 +369,14 @@ export default function FazendinhaPage() {
         </p>
       )}
 
-      <CenaFazendinha plantios={plantios} lotes={lotes} onColher={colherDaVista} />
+      <CenaFazendinha
+        plantios={plantios}
+        lotes={lotes}
+        onColher={colherDaVista}
+        ovosProntosQtd={ovosProntosQtd}
+        onColetarOvos={coletarOvosDaVista}
+        onPescarProntos={pescarProntosDaVista}
+      />
 
       <h2>{t.minhaPlantacao}</h2>
       <div className="grid">

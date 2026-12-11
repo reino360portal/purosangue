@@ -437,6 +437,8 @@ const TEXTOS_PT = {
   cenaAria: 'Escolher a vista da fazendinha',
   vistaPronto: 'PRONTO!',
   vistaToqueColher: 'Toque para colher!',
+  vistaCestaOvos: 'Ovos esperando na cestinha — toque para coletar!',
+  vistaCestaPeixes: 'Peixes prontos na cestinha — toque para pescar!',
   cenaFotoAria:
     'A maquete viva do haras: patinhos nadando, cavalinhos e galinhas se mexendo',
   cenaFotoLegendaToque:
@@ -988,6 +990,8 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   cenaAria: 'Choose the farm view',
   vistaPronto: 'READY!',
   vistaToqueColher: 'Tap to harvest!',
+  vistaCestaOvos: 'Eggs waiting in the basket — tap to collect!',
+  vistaCestaPeixes: 'Fish ready in the basket — tap to harvest!',
   cenaFotoAria:
     'The living model of the stable: ducklings swimming, little horses and hens moving',
   cenaFotoLegendaToque:

@@ -27,6 +27,11 @@ interface CenaFazendinhaProps {
   plantios: PlantioVista[];
   lotes: LoteVista[];
   onColher?: (plantio: PlantioVista) => void;
+  // Cestinhas de coleta (ovos junto ao galinheiro, peixes junto ao
+  // lago) — aparecem nas DUAS cenas quando há produção pronta.
+  ovosProntosQtd?: number;
+  onColetarOvos?: () => void;
+  onPescarProntos?: () => void;
 }
 
 // Emoji por ESPÉCIE (a fase muda só o tamanho) — mesmo critério da
@@ -93,6 +98,9 @@ export default function CenaFazendinha({
   plantios,
   lotes,
   onColher,
+  ovosProntosQtd = 0,
+  onColetarOvos,
+  onPescarProntos,
 }: CenaFazendinhaProps) {
   const { lang, t } = useLang();
   // Começa em 'foto' (também no SSR) e hidrata a preferência salva.
@@ -117,6 +125,27 @@ export default function CenaFazendinha({
   }
 
   const agora = new Date();
+
+  // Peixes ADULTOS esperando pesca (para a cestinha do lago).
+  const peixesProntosQtd = lotes
+    .filter((l) => fasePeixe(l, agora) === 'adulto')
+    .reduce((s, l) => s + l.quantidade, 0);
+
+  const cestinhaOvos = (
+    <>
+      <span className="cesta-emoji">🧺</span>
+      <span className="cesta-extra">🥚</span>
+      <span className="cesta-num">{ovosProntosQtd}</span>
+    </>
+  );
+  const cestinhaPeixes = (
+    <>
+      <span className="cesta-emoji">🧺</span>
+      <span className="cesta-extra">🐟</span>
+      <span className="cesta-num">{peixesProntosQtd}</span>
+    </>
+  );
+
   return (
     <div>
       <p className="cena-dica">
@@ -147,7 +176,14 @@ export default function CenaFazendinha({
       </div>
 
       {cena === 'desenho' ? (
-        <VistaFazendinha plantios={plantios} lotes={lotes} onColher={onColher} />
+        <VistaFazendinha
+          plantios={plantios}
+          lotes={lotes}
+          onColher={onColher}
+          ovosProntosQtd={ovosProntosQtd}
+          onColetarOvos={onColetarOvos}
+          onPescarProntos={onPescarProntos}
+        />
       ) : (
         <>
           <div className="foto-fazenda">
@@ -190,6 +226,43 @@ export default function CenaFazendinha({
                 ))}
               </div>
             )}
+
+            {/* CESTINHA DE OVOS junto ao GALINHEIRO da maquete
+                (a casinha de telha no centro, com as galinhas ao
+                lado): aparece quando há ovos esperando coleta. */}
+            {ovosProntosQtd > 0 &&
+              (onColetarOvos ? (
+                <button
+                  type="button"
+                  className="cesta-coleta maquete-cesta-ovos"
+                  onClick={onColetarOvos}
+                  title={t.vistaCestaOvos}
+                >
+                  {cestinhaOvos}
+                </button>
+              ) : (
+                <span className="cesta-coleta maquete-cesta-ovos" title={t.vistaCestaOvos}>
+                  {cestinhaOvos}
+                </span>
+              ))}
+
+            {/* CESTINHA DE PEIXES na BEIRA DO LAGO da maquete:
+                aparece quando há peixes adultos esperando pesca. */}
+            {peixesProntosQtd > 0 &&
+              (onPescarProntos ? (
+                <button
+                  type="button"
+                  className="cesta-coleta maquete-cesta-peixes"
+                  onClick={onPescarProntos}
+                  title={t.vistaCestaPeixes}
+                >
+                  {cestinhaPeixes}
+                </button>
+              ) : (
+                <span className="cesta-coleta maquete-cesta-peixes" title={t.vistaCestaPeixes}>
+                  {cestinhaPeixes}
+                </span>
+              ))}
 
             {/* CANTEIROS FUNCIONAIS sobre a horta da maquete:
                 terra vazia → brotinhos → a cultura CRESCENDO

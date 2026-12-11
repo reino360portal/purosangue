@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import SeletorIdiomaCapa from '../components/SeletorIdiomaCapa';
 import TarjasCapa from '../components/TarjasCapa';
+import CaixasCapa from '../components/CaixasCapa';
 import CapaImagem from '../components/CapaImagem';
 import MusicaCapa from '../components/MusicaCapa';
 import InicioConteudo from '../components/InicioConteudo';
@@ -34,11 +35,9 @@ export default function HomePage() {
             aria-label="Corrida ao vivo — Trovão Azul na ponta"
             style={{ position: 'absolute', left: '3.70%', top: '53.94%', width: '92.59%', height: '11.80%', objectFit: 'cover', borderRadius: 4, display: 'block' }}
           />
-          <Link key={'Criação'} href="/loja" aria-label="Criação" style={{ position: 'absolute', left: '2.41%', top: '75.24%', width: '18.15%', height: '6.99%' }} />
-          <Link key={'Corridas'} href="/haras" aria-label="Corridas" style={{ position: 'absolute', left: '21.67%', top: '75.24%', width: '18.15%', height: '6.99%' }} />
-          <Link key={'Reprodução'} href="/haras" aria-label="Reprodução" style={{ position: 'absolute', left: '40.93%', top: '75.24%', width: '18.15%', height: '6.99%' }} />
-          <Link key={'Mercado'} href="/mercado" aria-label="Mercado" style={{ position: 'absolute', left: '60.19%', top: '75.24%', width: '18.15%', height: '6.99%' }} />
-          <Link key={'Loja'} href="/loja" aria-label="Loja" style={{ position: 'absolute', left: '79.44%', top: '75.24%', width: '18.15%', height: '6.99%' }} />
+          {/* Os 5 quadros desenhados viraram a fileira HTML CaixasCapa
+              (6 botões, com a Fazendinha) — zonas antigas removidas. */}
+          <CaixasCapa />
           <Link key={'Conheça Nosso Haras  ›'} href="/cadastro" aria-label="Conheça Nosso Haras  ›" style={{ position: 'absolute', left: '6.48%', top: '83.72%', width: '87.04%', height: '3.24%' }} />
           <Link key={'Assista Às Corridas  ›'} href="/corridas" aria-label="Assista Às Corridas  ›" style={{ position: 'absolute', left: '6.48%', top: '87.78%', width: '87.04%', height: '3.24%' }} />
           <Link key={'Nav Início'} href="/" aria-label="Nav Início" style={{ position: 'absolute', left: '0.96%', top: '90.58%', width: '8.84%', height: '8.62%' }} />

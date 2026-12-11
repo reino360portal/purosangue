@@ -1349,6 +1349,60 @@ button.cesta-coleta:active {
   white-space: nowrap;
 }
 
+/* Fileira de quadros da capa em HTML (CaixasCapa.tsx): cobre a faixa
+   desenhada dos 5 quadros (75,24%–82,23%) com 6 botões, incluindo a
+   Fazendinha em destaque dourado. Fundo aproxima o tom oliva do poster. */
+.caixas-capa {
+  position: absolute;
+  left: 1.1%;
+  top: 74.3%;
+  width: 97.8%;
+  height: 8.1%;
+  display: flex;
+  gap: 1.4%;
+  padding: 0.6% 0.4%;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #2e3313, #22270c);
+  z-index: 5;
+}
+.caixa-capa {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: linear-gradient(180deg, #101a0c, #0a1208);
+  border: 2px solid #c9a227;
+  border-radius: 2.2cqw;
+  color: #f5eeda;
+  text-decoration: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.caixa-capa-icone {
+  font-size: 4.4cqw;
+  line-height: 1;
+  color: #f0b93e;
+}
+.caixa-capa-texto {
+  font-size: 2cqw;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  padding: 0 2px;
+}
+.caixa-capa-destaque {
+  background: linear-gradient(180deg, #ffd94d, #f0a832);
+  border-color: #ffe89a;
+  color: #2a1c00;
+}
+.caixa-capa-destaque .caixa-capa-icone {
+  color: #2a1c00;
+}
+
 /* Tarjas amarelas da navegação da capa (TarjasCapa.tsx): faixa medida no
    poster — os nomes desenhados ficam entre 96,81% e 98,75% da altura. */
 .capa-wrap {

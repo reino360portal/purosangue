@@ -21,6 +21,12 @@ import {
 export type Lang = 'pt' | 'en';
 
 const TEXTOS_PT = {
+  caixaCriacao: 'Criação de Cavalos',
+  caixaCorridas: 'Corridas Oficiais',
+  caixaReproducao: 'Reprodução e Genética',
+  caixaMercado: 'Mercado de Cavalos',
+  caixaLoja: 'Loja Oficial',
+  caixaFazendinha: 'Minha Fazendinha',
   inicio: 'Início',
   loja: 'Loja',
   corridas: 'Corridas',
@@ -576,6 +582,12 @@ const TEXTOS_PT = {
 export type TextoKey = keyof typeof TEXTOS_PT;
 
 const TEXTOS_EN: Record<TextoKey, string> = {
+  caixaCriacao: 'Horse Breeding',
+  caixaCorridas: 'Official Races',
+  caixaReproducao: 'Breeding & Genetics',
+  caixaMercado: 'Horse Market',
+  caixaLoja: 'Official Store',
+  caixaFazendinha: 'My Little Farm',
   inicio: 'Home',
   loja: 'Store',
   corridas: 'Races',

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import SeletorIdiomaCapa from '../components/SeletorIdiomaCapa';
+import TarjasCapa from '../components/TarjasCapa';
 import CapaImagem from '../components/CapaImagem';
 import MusicaCapa from '../components/MusicaCapa';
 import InicioConteudo from '../components/InicioConteudo';
@@ -20,6 +21,7 @@ export default function HomePage() {
             No computador, a .capa-wrap centraliza a capa (ver globals.css). */}
         <div className="capa-wrap" style={{ position: 'relative', width: '100%' }}>
           <CapaImagem />
+          <TarjasCapa />
           <SeletorIdiomaCapa />
           <video
             src="/galope-v2.mp4"

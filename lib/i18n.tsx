@@ -36,6 +36,8 @@ const TEXTOS_PT = {
   sair: 'Sair',
   produtosReais: 'Produtos Reais',
   meuHaras: 'Meu Haras',
+  reproducao: 'Reprodução',
+  minhaConta: 'Minha Conta',
   instaleTitulo: 'Instale o aplicativo',
   instaleFrase:
     'O Puro Sangue na tela inicial do seu celular: seu haras, as corridas e a loja a um toque de distância. É grátis.',
@@ -589,6 +591,8 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   sair: 'Log out',
   produtosReais: 'Real Products',
   meuHaras: 'My Stable',
+  reproducao: 'Breeding',
+  minhaConta: 'My Account',
   instaleTitulo: 'Install the app',
   instaleFrase:
     'Puro Sangue on your phone home screen: your stable, the races and the store one tap away. It is free.',

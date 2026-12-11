@@ -1348,3 +1348,31 @@ button.cesta-coleta:active {
   background: rgba(240, 185, 62, 0.12);
   white-space: nowrap;
 }
+
+/* Tarjas amarelas da navegação da capa (TarjasCapa.tsx): faixa medida no
+   poster — os nomes desenhados ficam entre 96,81% e 98,75% da altura. */
+.capa-wrap {
+  container-type: inline-size;
+}
+.tarja-capa {
+  position: absolute;
+  top: 96.5%;
+  height: 2.5%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ffd94d, #f0a832);
+  color: #2a1c00;
+  border-radius: 999px;
+  font-size: 2.9vw;
+  font-size: 2.9cqw;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}

@@ -1432,3 +1432,37 @@ button.cesta-coleta:active {
   z-index: 6;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
+
+/* Chamada da Fazendinha na página de cadastro (cadastro/page.tsx). */
+.cadastro-fazenda {
+  border: 2px solid #f0b93e;
+  background: linear-gradient(180deg, rgba(240, 185, 62, 0.16), rgba(240, 185, 62, 0.05));
+  border-radius: 16px;
+  padding: 18px;
+  margin: 18px 0;
+  text-align: center;
+}
+.cadastro-fazenda h2 {
+  margin: 0 0 6px;
+  color: #ffd968;
+  font-size: 1.35rem;
+}
+.cadastro-fazenda p {
+  margin: 0 0 14px;
+}
+.cadastro-fazenda-botao {
+  display: inline-block;
+  background: linear-gradient(180deg, #ffd94d, #f0a832);
+  color: #2a1c00;
+  font-weight: 800;
+  padding: 14px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 1.05rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  animation: pulso-botao 1.6s ease-in-out infinite;
+}
+@keyframes pulso-botao {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}

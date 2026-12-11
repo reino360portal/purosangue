@@ -167,6 +167,10 @@ const TEXTOS_PT = {
     'e o G$ não é convertido de volta em dinheiro. Negociações entre jogadores acontecem somente em G$, e as corridas não são aposta em dinheiro.',
   // Cadastro e entrar
   cadastroTitulo: 'Fundar seu haras',
+  cadastroFazendaTitulo: '🌾 E tem FAZENDINHA também!',
+  cadastroFazendaTexto:
+    'Plante, colha, crie galinhas e peixes e venda tudo em G$ — sua fazendinha dentro do jogo, direto no celular!',
+  cadastroFazendaBotao: '🌾 VER A FAZENDINHA',
   cadastroIntroA: 'Crie sua conta de criador. Você recebe',
   cadastroIntroB: 'de boas-vindas para começar. Já tem conta?',
   cadastroNaoAtivado: 'O cadastro ainda não foi ativado (banco não configurado).',
@@ -361,6 +365,7 @@ const TEXTOS_PT = {
     'A Fazendinha será ativada quando o banco de dados do Puro Sangue for configurado (ver README — checklist de go-live).',
   carregandoFazendinha: 'Carregando sua fazendinha...',
   precisaEntrarFazendinha: 'Você precisa entrar para cuidar da sua fazendinha.',
+  botaoCadastroGratis: '🎁 CADASTRE-SE GRÁTIS — GANHE G$ 1.000',
   fazendinhaPlantando: '🌧️ A Fazendinha está sendo plantada... volte em instantes!',
   fazendinhaIntro:
     'Plante, colha e crie peixes: a produção alimenta seus cavalos e o excedente vira G$. Saldo atual:',
@@ -728,6 +733,10 @@ const TEXTOS_EN: Record<TextoKey, string> = {
     'and G$ is not converted back into money. Trades between players happen only in G$, and races are not money betting.',
   // Cadastro e entrar
   cadastroTitulo: 'Found your stable',
+  cadastroFazendaTitulo: '🌾 There is a LITTLE FARM too!',
+  cadastroFazendaTexto:
+    'Plant, harvest, raise chickens and fish and sell everything for G$ — your little farm inside the game, right on your phone!',
+  cadastroFazendaBotao: '🌾 SEE THE LITTLE FARM',
   cadastroIntroA: 'Create your breeder account. You receive',
   cadastroIntroB: 'as a welcome bonus to get started. Already have an account?',
   cadastroNaoAtivado: 'Sign-up is not active yet (database not configured).',
@@ -922,6 +931,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
     'The Little Farm will be activated once the Pure Blood database is configured (see README — go-live checklist).',
   carregandoFazendinha: 'Loading your little farm...',
   precisaEntrarFazendinha: 'You need to log in to look after your little farm.',
+  botaoCadastroGratis: '🎁 SIGN UP FREE — GET G$ 1,000',
   fazendinhaPlantando: '🌧️ The Little Farm is being planted... check back in a moment!',
   fazendinhaIntro:
     'Plant, harvest and raise fish: the produce feeds your horses and the surplus becomes G$. Current balance:',

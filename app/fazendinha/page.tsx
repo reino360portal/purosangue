@@ -270,6 +270,11 @@ export default function FazendinhaPage() {
           {t.precisaEntrarFazendinha} <Link href="/entrar">{t.entrar}</Link>{' '}
           <Link href="/cadastro">{t.criarContaMin}</Link>.
         </p>
+        <p style={{ textAlign: 'center', margin: '22px 0' }}>
+          <Link href="/cadastro" className="cadastro-fazenda-botao">
+            {t.botaoCadastroGratis}
+          </Link>
+        </p>
       </>
     );
   }

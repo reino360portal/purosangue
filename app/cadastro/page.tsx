@@ -94,6 +94,16 @@ export default function CadastroPage() {
         {t.cadastroIntroA} <strong>G$ 1.000</strong> {t.cadastroIntroB}{' '}
         <Link href="/entrar">{t.entrar}</Link>
       </p>
+      {/* Chamada da Fazendinha na página de entrada (pedido do Waldir em
+          2026-12-11): quem chega pela bio por causa da fazenda precisa
+          vê-la ANTES do formulário, com botão bem chamativo. */}
+      <div className="cadastro-fazenda">
+        <h2>{t.cadastroFazendaTitulo}</h2>
+        <p>{t.cadastroFazendaTexto}</p>
+        <Link href="/fazendinha" className="cadastro-fazenda-botao">
+          {t.cadastroFazendaBotao}
+        </Link>
+      </div>
       <form className="form-box" onSubmit={submit}>
         <label>
           {t.nomeHaras}

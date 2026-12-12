@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'pellegrini-hoje-1930-san-isidro',
+    data: '2026-12-12',
+    titulo: 'É hoje! Pellegrini larga às 19h30 em San Isidro com três brasileiros na raia',
+    texto:
+      'Chegou o grande dia do turfe sul-americano! O Gran Premio Carlos Pellegrini (G1) reúne hoje, às 19h30, 21 puros-sangues nos 2.400 metros de grama de San Isidro, com bolsa de US$ 360 mil. O Brasil torce por três nascidos aqui: Olympic Olympic, do Haras Regina, Camadigato e Phanton — todos tentando repetir o feito de Obataye, vencedor em 2025. Entre os favoritos da casa estão Honest Boy, ganhador da Copa de Oro, e a égua Charm, única fêmea do campo, que tenta quebrar uma escrita de 33 anos sem vitória das éguas. Imperdível!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'giobbi-cidade-jardim-hoje',
+    data: '2026-12-12',
+    titulo: 'Hoje em Cidade Jardim: éguas disputam o Handicap Francisco Giobbi',
+    texto:
+      'Sábado também é dia de turfe em São Paulo! Cidade Jardim realiza hoje uma reunião de oito páreos, das 13h55 às 17h26, e a prova central é o Handicap Especial Francisco Giobbi, nos 1.600 metros de grama, exclusivo para éguas de 3 anos e mais idade. Oito competidoras formam um campo equilibrado, com destaque para Primeira Classe, conduzida por Jeane Alves e defensora do Stud Boa Orlândia. Vale acompanhar!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'joao-moreira-hong-kong-quatro-g1',
+    data: '2026-12-12',
+    titulo: 'João Moreira terá quatro montarias de Grupo 1 neste domingo em Hong Kong',
+    texto:
+      'O "Magic Man" brasileiro vai brilhar do outro lado do mundo! Neste domingo (13/12), João Moreira monta nas quatro provas de Grupo 1 do Internacional de Hong Kong, em Sha Tin: Winning Wing no Vase (2.400m), Red Mon Reve no Sprint (1.200m), Galaxy Patch no Mile (1.600m) e Durezza na Cup (2.000m). Quem quiser acompanhar ao vivo precisa madrugar: com Hong Kong 11 horas à frente de Brasília, o Mile, por exemplo, larga às 5h da manhã de domingo por aqui.',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'calendario-2027-gavea-cristal',
+    data: '2026-12-12',
+    titulo: 'Calendário 2027 já tem datas: Gávea abre dia 3 e Cristal recebe o Turfe Gaúcho',
+    texto:
+      'O ano novo do turfe já está desenhado! A temporada 2027 começa no domingo, 3 de janeiro, na Gávea, com dois Grandes Prêmios de Grupo 3 na milha: o Roger Guedon, para potrancas, e o José Buarque de Macedo, para potros. De 15 a 17 de janeiro, o Hipódromo do Cristal, em Porto Alegre, recebe o Turfe Gaúcho, com a final do 58º GP Turfe Gaúcho no domingo (17) — prova de 700 metros para produtos de 2 anos inéditos, com o Haras Legacy como homenageado desta edição. Anote aí!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'maximal-recorde-cristal-2026',
     data: '2026-12-11',
     titulo: 'Maximal volta voando e quebra o recorde dos 1.600 metros no Cristal',
@@ -72,38 +104,6 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     titulo: 'Derby Club Sobralense encerra a temporada sábado com dois Grandes Prêmios',
     texto:
       'No sertão do Ceará, a paixão pelo cavalo segue viva e forte! O Derby Club Sobralense, fundado em outubro de 1893 e berço de studs históricos como o Sampaio e o Rancho Flash, faz neste sábado (12/12) a sua festa de encerramento da temporada 2026. Serão quatro páreos com 19 animais inscritos, com destaque para os Grandes Prêmios José Maria Sampaio, nos 1.600 metros, e Ricardo Barreto Dias, nos 1.100 metros, além do Clássico Manoel Klier Sá. Tradição que atravessa gerações!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'linneo-2026',
-    data: '2026-12-09',
-    titulo: 'Domingo é dia do GP Linneo de Paula Machado, o último G1 de 2026',
-    texto:
-      'O Hipódromo da Gávea recebe neste domingo (13/12) o Grande Prêmio Linneo de Paula Machado (G1) – Grande Criterium, a última prova de Grupo 1 da temporada brasileira. São 10 potros de 3 anos nos 2.000 metros de grama, entre eles Paid In Full, do Haras Legacy, que larga da baliza 3. A reunião ainda tem quatro provas de Grupo 2 e clima de festa de Natal no Jockey. Coincidência boa: no mesmo dia, às 19h, acontece o primeiro Grande Prêmio do nosso jogo!',
-    fonte: 'Jockey Club Brasileiro / Raia Leve',
-  },
-  {
-    id: 'jorge-ricardo-13388',
-    data: '2026-12-08',
-    titulo: 'Jorge Ricardo amplia o recorde mundial: 13.388 vitórias',
-    texto:
-      'O brasileiro Jorge Ricardo, maior vencedor da história do turfe mundial, venceu mais uma na Gávea, montando Gretta Tiger, e elevou seu recorde para 13.388 vitórias na carreira. Uma lenda viva das pistas — e brasileiro!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'pellegrini-2026',
-    data: '2026-12-08',
-    titulo: 'GP Carlos Pellegrini tem 21 inscritos e balizas definidas',
-    texto:
-      'A maior prova do turfe argentino, o Gran Premio Carlos Pellegrini, em San Isidro, já tem 21 inscrições confirmadas e as balizas sorteadas. É a corrida que todo criador sul-americano sonha em vencer — o sonho que inspirou o nosso Cavalo de Ouro.',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'leilao-apps-0912',
-    data: '2026-12-09',
-    titulo: 'É hoje: Leilão Reprodução & Treinamento da APPS, às 20h',
-    texto:
-      'Quem gosta do mundo dos haras de verdade pode acompanhar hoje (09/12), às 20h, o Leilão Reprodução & Treinamento da APPS, com éguas de cria e animais em treinamento. Um bom programa para conhecer pedigrees e se inspirar para montar o plantel dos sonhos — no jogo e na vida real.',
     fonte: 'Raia Leve',
   },
 ];

@@ -1181,6 +1181,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       if (salvo === 'en' || salvo === 'pt') {
         detectado = salvo;
       } else if (
+        window.location.hostname === 'purosangueharas.com' ||
+        window.location.hostname === 'www.purosangueharas.com'
+      ) {
+        // Porta internacional: o domínio .com abre em inglês por padrão.
+        detectado = 'en';
+      } else if (
         typeof navigator !== 'undefined' &&
         navigator.language.toLowerCase().startsWith('en')
       ) {

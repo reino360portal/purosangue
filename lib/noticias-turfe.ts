@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'stay-tune-vence-pellegrini-joquei-brasileiro',
+    data: '2026-12-13',
+    titulo: 'Stay Tune vence o Pellegrini com jóquei brasileiro e Camadigato chega em terceiro',
+    texto:
+      'O Brasil brilhou na maior prova da Argentina! Stay Tune, de 3 anos, venceu neste sábado (12/12) o Gran Premio Carlos Pellegrini (G1), nos 2.400 metros de grama de San Isidro, em 2min22s84, conduzido pelo jóquei brasileiro Francisco Leandro Fernandes Gonçalves, natural de Sobral (CE). The Gladiator\'s Hat foi o segundo, e o brasileiro Camadigato, do Haras Legacy e montado por Acedenir Gulart, garantiu um honroso terceiro lugar. A vitória ainda valeu vaga direta na Breeders\' Cup Turf (G1) de 2027, nos Estados Unidos!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'royal-straight-vence-san-isidro-rdi',
+    data: '2026-12-13',
+    titulo: 'Brasileiro Royal Straight, do Stud RDI, vence em San Isidro na festa do Pellegrini',
+    texto:
+      'Teve vitória brasileira abrindo a festa em San Isidro! Royal Straight, criação do Haras Rio Dois Irmãos e defensor do Stud RDI, venceu neste sábado (12/12) o Prêmio Jockey Club do Rio Grande do Sul, para potros de 3 anos ainda perdedores, nos 1.600 metros de grama, em 1min36s01. Conduzido por Adrián Giannetti e treinado por Carlos Daniel Etchechoury, ele confirmou o favoritismo e deixou a condição de perdedor justamente na prova que homenageava o turfe gaúcho.',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'xangai-stone-vence-giobbi-cidade-jardim',
+    data: '2026-12-13',
+    titulo: 'Xangai Stone se impõe no Handicap Francisco Giobbi em Cidade Jardim',
+    texto:
+      'A favorita não deu chance para ninguém em São Paulo! Xangai Stone, criação e propriedade da Coudelaria Baptista, venceu neste sábado (12/12) o Handicap Especial Francisco Giobbi, nos 1.600 metros — prova transferida da grama para a areia — em 1min36s32, com direção de Altair Domingos e preparo de Márcio Ferreira Gusso. Primeira Classe, montada por Jeane Alves, formou a dupla em sua primeira atuação na areia, e Inside Out completou a trifeta.',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'porto-alegre-dia-profissionais-turfe-21-novembro',
+    data: '2026-12-13',
+    titulo: 'Porto Alegre cria o Dia dos Profissionais do Turfe, em 21 de novembro',
+    texto:
+      'Reconhecimento merecido para quem faz o turfe acontecer! Porto Alegre incluiu no seu calendário oficial o Dia dos Profissionais do Turfe, celebrado em 21 de novembro — data da fundação do Jockey Club do Rio Grande do Sul, em 1907. A homenagem, criada pela Lei Municipal nº 14.570, alcança jóqueis, treinadores, cavalariços, veterinários, ferradores e toda a equipe do Hipódromo do Cristal. Na pista, a celebração continua com o Clássico Profissionais do Turfe, marcado para 17 de dezembro no Cristal.',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'pellegrini-hoje-1930-san-isidro',
     data: '2026-12-12',
     titulo: 'É hoje! Pellegrini larga às 19h30 em San Isidro com três brasileiros na raia',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'O campo do GP Linneo de Paula Machado (G1) deste domingo está de encher os olhos! Estados Unidos, do Stud Quintella, chega credenciado por uma exibição impressionante no GP Sandpit (G3), enquanto Talento do Iguassu, do Haras Rio Iguassu, é o único vencedor de Grupo 1 entre os dez inscritos, dono de três vitórias na campanha. Paid In Full, também com três triunfos, completa o trio de favoritos. Quem leva o último G1 do ano?',
     fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'pellegrini-trio-brasileiro-2026',
-    data: '2026-12-10',
-    titulo: 'Três cavalos nascidos no Brasil desafiam o Pellegrini neste sábado',
-    texto:
-      'O Brasil vai torcer forte neste sábado (12/12) em San Isidro, na Argentina! Na maior prova do turfe argentino, o Gran Premio Carlos Pellegrini (G1), em 2.400 metros de grama, três nascidos aqui entram na raia entre os 21 inscritos: Olympic Olympic, do Haras Regina, Camadigato e Phanton. A bolsa gira em torno de US$ 320 mil, com quase US$ 160 mil para o vencedor, e a largada está marcada para as 19h30. Em 2025 quem venceu foi o brasileiro Obataye — será que vem o bi para o nosso turfe?',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'meeting-linneo-27-pareos-2026',
-    data: '2026-12-10',
-    titulo: 'Festival do Linneo terá 27 páreos e 9 provas clássicas na Gávea',
-    texto:
-      'Prepare o coração: o Meeting de dezembro da Gávea promete um fim de semana gigante! Serão 27 páreos entre domingo (13/12) e terça-feira (15/12), com nove provas do calendário clássico. Além do GP Linneo de Paula Machado (G1), o domingo do Domingo no Jockey – Especial de Natal ainda traz quatro provas de Grupo 2: Almirante Tamandaré, nos 2.400 metros, Oswaldo Aranha, para as éguas nos 2.000 metros, Julio Cápua, na milha, e Cordeiro da Graça, no tiro curto de 1.000 metros. É turfe de alto nível para fechar 2026 em grande estilo!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'cristal-reuniao-2342-hoje',
-    data: '2026-12-10',
-    titulo: 'Hoje tem turfe no Cristal: reunião 2342 em Porto Alegre',
-    texto:
-      'Quinta-feira é dia sagrado para quem ama o turfe gaúcho! O Hipódromo do Cristal, em Porto Alegre, realiza hoje (10/12) a sua reunião de número 2342, e o programa Turfe Em Alto Estilo, com Marcos Rizzon ao lado de Carlos Mathias Henz e Rogério Arias, já analisou o retrospecto completo de cada páreo. Boa oportunidade para acompanhar de perto os cavalos do Sul e aquecer para as grandes provas do fim de semana.',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'sobralense-encerramento-2026',
-    data: '2026-12-10',
-    titulo: 'Derby Club Sobralense encerra a temporada sábado com dois Grandes Prêmios',
-    texto:
-      'No sertão do Ceará, a paixão pelo cavalo segue viva e forte! O Derby Club Sobralense, fundado em outubro de 1893 e berço de studs históricos como o Sampaio e o Rancho Flash, faz neste sábado (12/12) a sua festa de encerramento da temporada 2026. Serão quatro páreos com 19 animais inscritos, com destaque para os Grandes Prêmios José Maria Sampaio, nos 1.600 metros, e Ricardo Barreto Dias, nos 1.100 metros, além do Clássico Manoel Klier Sá. Tradição que atravessa gerações!',
-    fonte: 'Raia Leve',
   },
 ];

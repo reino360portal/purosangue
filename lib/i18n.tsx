@@ -1182,9 +1182,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         detectado = salvo;
       } else if (
         window.location.hostname === 'purosangueharas.com' ||
-        window.location.hostname === 'www.purosangueharas.com'
+        window.location.hostname === 'www.purosangueharas.com' ||
+        window.location.hostname === 'purebloodharas.com' ||
+        window.location.hostname === 'www.purebloodharas.com'
       ) {
-        // Porta internacional: o domínio .com abre em inglês por padrão.
+        // Portas internacionais: os domínios .com abrem em inglês por padrão.
         detectado = 'en';
       } else if (
         typeof navigator !== 'undefined' &&

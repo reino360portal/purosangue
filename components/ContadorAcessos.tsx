@@ -5,7 +5,8 @@ import { useLang } from '../lib/i18n';
 import { getSupabase } from '../lib/supabase';
 
 // Contador minúsculo no rodapé da página inicial:
-// total de acessos · pessoas online agora · aplicativos baixados.
+// só o total de acessos (pedido do Waldir em 2026-12-13: sem o
+// contador de online e sem o de aplicativos baixados).
 interface Stats {
   acessos: number;
   online: number;
@@ -84,10 +85,6 @@ export default function ContadorAcessos() {
         }}
       >
         <div>👥 {stats.acessos.toLocaleString('pt-BR')} {t.acessos}</div>
-        <div>🟢 {stats.online} {t.onlineAgora}</div>
-        <div>
-          📲 {stats.apps.toLocaleString('pt-BR')} {t.appsBaixados}
-        </div>
       </div>
     </div>
   );

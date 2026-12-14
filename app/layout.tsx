@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import RegistrarSW from '../components/RegistrarSW';
 import CapturaConvite from '../components/CapturaConvite';
+import CapturaRecuperacao from '../components/CapturaRecuperacao';
 import Cabecalho from '../components/Cabecalho';
 import Rodape from '../components/Rodape';
 import { LanguageProvider } from '../lib/i18n';
@@ -36,6 +37,7 @@ export default function RootLayout({
       <body>
         <RegistrarSW />
         <CapturaConvite />
+        <CapturaRecuperacao />
         <LanguageProvider>
           <Cabecalho />
           <main>{children}</main>

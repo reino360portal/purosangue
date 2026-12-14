@@ -187,6 +187,28 @@ const TEXTOS_PT = {
   emailSenhaInvalidos: 'E-mail ou senha inválidos.',
   entrando: 'Entrando...',
   criarContaMin: 'criar conta',
+  esqueciSenha: 'Esqueci minha senha',
+  recuperarIntro:
+    'Digite o e-mail da sua conta e enviaremos um link para você criar uma senha nova.',
+  enviarLinkRecuperacao: 'Enviar link de recuperação',
+  enviandoLink: 'Enviando...',
+  emailRecuperacaoEnviado:
+    'E-mail enviado! Abra a caixa de entrada do seu e-mail e toque no link para criar uma senha nova.',
+  erroRecuperar:
+    'Não foi possível enviar o e-mail de recuperação. Confira o e-mail digitado e tente de novo.',
+  redefinirTitulo: 'Criar nova senha',
+  novaSenha: 'Nova senha',
+  confirmarNovaSenha: 'Confirmar nova senha',
+  senhasNaoConferem: 'As senhas não conferem. Digite a mesma senha nos dois campos.',
+  senhaCurta: 'A senha precisa ter pelo menos 6 caracteres.',
+  salvarNovaSenha: 'Salvar nova senha',
+  salvandoSenha: 'Salvando...',
+  senhaRedefinida: 'Senha alterada com sucesso! Entrando no seu haras...',
+  erroRedefinir: 'Não foi possível alterar a senha. Tente de novo.',
+  linkRecuperacaoInvalido:
+    'Este link de recuperação é inválido ou já expirou. Peça um link novo na tela de entrada.',
+  aguardandoLink: 'Abrindo o link de recuperação...',
+  voltarEntrar: 'Voltar para entrar',
   // Haras (painel)
   painelNaoConfigurado:
     'O painel será ativado quando o banco de dados do Puro Sangue for configurado (ver README — checklist de go-live).',
@@ -753,6 +775,28 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   emailSenhaInvalidos: 'Invalid email or password.',
   entrando: 'Logging in...',
   criarContaMin: 'create account',
+  esqueciSenha: 'Forgot my password',
+  recuperarIntro:
+    'Enter your account email and we will send you a link to create a new password.',
+  enviarLinkRecuperacao: 'Send recovery link',
+  enviandoLink: 'Sending...',
+  emailRecuperacaoEnviado:
+    'Email sent! Open your inbox and tap the link to create a new password.',
+  erroRecuperar:
+    'Could not send the recovery email. Check the email you typed and try again.',
+  redefinirTitulo: 'Create new password',
+  novaSenha: 'New password',
+  confirmarNovaSenha: 'Confirm new password',
+  senhasNaoConferem: 'The passwords do not match. Type the same password in both fields.',
+  senhaCurta: 'The password must be at least 6 characters long.',
+  salvarNovaSenha: 'Save new password',
+  salvandoSenha: 'Saving...',
+  senhaRedefinida: 'Password changed successfully! Opening your stable...',
+  erroRedefinir: 'Could not change the password. Try again.',
+  linkRecuperacaoInvalido:
+    'This recovery link is invalid or has expired. Request a new link on the login screen.',
+  aguardandoLink: 'Opening the recovery link...',
+  voltarEntrar: 'Back to login',
   // Haras (painel)
   painelNaoConfigurado:
     'The dashboard will be activated once the Pure Blood database is configured (see README — go-live checklist).',

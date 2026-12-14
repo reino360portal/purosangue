@@ -63,6 +63,9 @@ export default function EntrarPage() {
         <button className="btn" type="submit" disabled={enviando}>
           {enviando ? t.entrando : t.entrar}
         </button>
+        <p className="muted" style={{ marginTop: '0.9rem' }}>
+          <Link href="/esqueci-senha">{t.esqueciSenha}</Link>
+        </p>
       </form>
     </>
   );

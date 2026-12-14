@@ -60,6 +60,8 @@ const TEXTOS_PT = {
   marcaParte2: 'Sangue',
   marcaNome: 'Puro Sangue',
   marcaSub: 'Haras & Corridas de Cavalos',
+  termosUso: 'Termos de Uso',
+  politicaPrivacidade: 'Política de Privacidade',
   rodapeResto:
     'Jogo de criação e corridas de cavalos. As corridas não são aposta em dinheiro; não há depósito nem saque — o G$ é a moeda virtual do jogo, sem conversão para dinheiro real.',
   rodapeMusica:
@@ -648,6 +650,8 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   marcaParte2: 'Blood',
   marcaNome: 'Pure Blood',
   marcaSub: 'Stud Farm & Horse Racing',
+  termosUso: 'Terms of Use',
+  politicaPrivacidade: 'Privacy Policy',
   rodapeResto:
     "A horse breeding and racing game. Races are not money betting; there is no deposit or withdrawal — G$ is the game's virtual currency, with no conversion to real money.",
   rodapeMusica:

@@ -4,9 +4,11 @@ import { useEffect, useState } from 'react';
 import { useLang } from '../lib/i18n';
 import { getSupabase } from '../lib/supabase';
 
-// Contador minúsculo no rodapé da página inicial:
-// só o total de acessos (pedido do Waldir em 2026-12-13: sem o
-// contador de online e sem o de aplicativos baixados).
+// Contador minúsculo no rodapé da página inicial.
+// Regra do Waldir (2026-12-13): em português, completo (acessos,
+// online agora e aplicativos baixados); na gringa (inglês), só o
+// total de acessos. É UM contador só para o site inteiro — muda só
+// o que cada idioma mostra.
 interface Stats {
   acessos: number;
   online: number;
@@ -27,7 +29,7 @@ function getSessao(): string {
 }
 
 export default function ContadorAcessos() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [stats, setStats] = useState<Stats | null>(null);
 
   useEffect(() => {
@@ -85,6 +87,14 @@ export default function ContadorAcessos() {
         }}
       >
         <div>👥 {stats.acessos.toLocaleString('pt-BR')} {t.acessos}</div>
+        {lang !== 'en' && (
+          <>
+            <div>🟢 {stats.online} {t.onlineAgora}</div>
+            <div>
+              📲 {stats.apps.toLocaleString('pt-BR')} {t.appsBaixados}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

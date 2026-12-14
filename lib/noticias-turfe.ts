@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'talento-do-iguassu-vence-linneo-g1-gavea',
+    data: '2026-12-14',
+    titulo: 'Talento do Iguassu atropela e vence o GP Linneo de Paula Machado na Gávea',
+    texto:
+      'Que exibição de gala para fechar o ano clássico! Vindo das últimas posições, Talento do Iguassu, do Haras Rio Iguassu, decolou por fora na reta e venceu neste domingo (13/12) o GP Linneo de Paula Machado (G1), nos 2.000 metros de grama pesada da Gávea, em 1min59s96, com Wilkley Xavier no comando. Upson ficou em segundo, a 3 corpos e 3/4, e Turn do Iguassu completou em terceiro. Foi a quarta vitória em sete corridas do alazão, que já desponta como grande nome do turfe brasileiro para 2027!',
+    fonte: 'ABCPCC / Jockey Club Brasileiro',
+  },
+  {
+    id: 'olympic-oman-eletrizante-dollar-g2-gavea',
+    data: '2026-12-14',
+    titulo: 'Olympic Oman e Eletrizante Dollar vencem os Grandes Prêmios de Grupo 2 da Gávea',
+    texto:
+      'O festival do Linneo teve outros dois campeões de peso neste domingo (13/12) na Gávea! Nos 2.400 metros do GP Almirante Tamandaré (G2), Olympic Oman, do Stud Sampaio e também com Wilkley Xavier, venceu em 2min27s77, por 1 corpo e 1/4 sobre Oderich. Já no quilômetro do GP Cordeiro da Graça (G2), o velocista Eletrizante Dollar, do Haras Rio Iguassu, voou em 56s17 com Altair Domingos e deixou Nuance de Ouro em segundo, a 2 corpos e 1/4. Domingo de festa completa no turfe carioca!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'hong-kong-cup-zebra-moreira-segundo-vase',
+    data: '2026-12-14',
+    titulo: 'Zebra em Hong Kong: Massive Sovereign vence a Cup e João Moreira é segundo no Vase',
+    texto:
+      'Domingo de surpresas em Sha Tin! Na Hong Kong Cup (G1), a principal prova do Internacional de Hong Kong, o azarão Massive Sovereign, com Zac Purton, venceu por cabeça em 2min00s94, enquanto o brasileiro João Moreira terminou em quinto com Durezza. Moreira ainda brilhou no Hong Kong Vase (G1), ficando em segundo com Winning Wing, atrás apenas de Numbers, e viu o craque local Ka Ying Rising completar o tricampeonato do Hong Kong Sprint (G1). No Mile (G1), a vitória foi de Little Paradise.',
+    fonte: 'Horse-Races.net / Sports Hochi',
+  },
+  {
+    id: 'gavea-hoje-nove-pareos-troyanos',
+    data: '2026-12-14',
+    titulo: 'Hoje tem Gávea: nove páreos a partir das 18h, com a Prova Especial Troyanos às 20h',
+    texto:
+      'A semana turfística continua hoje no Rio! A Gávea realiza nesta segunda-feira (14/12) uma reunião com nove páreos, das 18h às 22h, e o destaque é o 5º páreo, às 20h: a Prova Especial Troyanos, nos 1.900 metros de areia, que homenageia um dos grandes craques da história do turfe brasileiro e reúne nomes como Zen Life, Taking Cash e Olympic Príncipe. A noturna ainda tem a bonificação extra do Pick 7. Programe-se e acompanhe!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
     id: 'stay-tune-vence-pellegrini-joquei-brasileiro',
     data: '2026-12-13',
     titulo: 'Stay Tune vence o Pellegrini com jóquei brasileiro e Camadigato chega em terceiro',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'O ano novo do turfe já está desenhado! A temporada 2027 começa no domingo, 3 de janeiro, na Gávea, com dois Grandes Prêmios de Grupo 3 na milha: o Roger Guedon, para potrancas, e o José Buarque de Macedo, para potros. De 15 a 17 de janeiro, o Hipódromo do Cristal, em Porto Alegre, recebe o Turfe Gaúcho, com a final do 58º GP Turfe Gaúcho no domingo (17) — prova de 700 metros para produtos de 2 anos inéditos, com o Haras Legacy como homenageado desta edição. Anote aí!',
     fonte: 'Raia Leve',
-  },
-  {
-    id: 'maximal-recorde-cristal-2026',
-    data: '2026-12-11',
-    titulo: 'Maximal volta voando e quebra o recorde dos 1.600 metros no Cristal',
-    texto:
-      'Que retorno espetacular! Fora das pistas desde julho, o alazão Maximal, de 7 anos, reapareceu nesta quinta-feira (10/12) no Hipódromo do Cristal e venceu o Clássico Tribunal de Justiça do Estado cravando 1min40s nos 1.600 metros — três décimos abaixo do recorde anterior da distância em Porto Alegre. Com Claudinei Farias no comando e preparo de Rogério Arias, o defensor do Stud Rancho Flash ainda derrubou a invencibilidade do favorito Motocycliste, que ficou em segundo. Turfe gaúcho em festa!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'leilao-apps-microphone-52500',
-    data: '2026-12-11',
-    titulo: 'Potranca filha de Microphone é o maior preço do leilão da APPS: R$ 52.500',
-    texto:
-      'O martelo bateu forte na noite de quarta-feira (09/12) no Leilão Virtual de Reprodução & Treinamento da APPS! O maior preço foi o lote 24, uma potranca castanha filha de Microphone com menos de dois meses de vida, arrematada por R$ 52.500 pelo Haras São Pedro do Alto. No total, o leilão movimentou R$ 736.500, com 44 dos 60 lotes vendidos — sinal de mercado aquecido para quem cria e investe em cavalos de corrida!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'linneo-horarios-domingo-1312',
-    data: '2026-12-11',
-    titulo: 'Anote na agenda: GP Linneo larga às 18h10 neste domingo na Gávea',
-    texto:
-      'O Jockey Club Brasileiro confirmou os horários do festival de fim de ano na Gávea! No domingo (13/12), a reunião começa às 15h20 e o momento mais esperado, o GP Linneo de Paula Machado (G1), é o 6º páreo, com largada às 18h10. Na segunda (14/12) e na terça (15/12), os nove páreos de cada dia começam às 18h. Programe-se para não perder nenhum metro dessa festa do turfe!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'linneo-campo-seleto-favoritos',
-    data: '2026-12-11',
-    titulo: 'Estados Unidos e Talento do Iguassu puxam o campo de craques do Linneo',
-    texto:
-      'O campo do GP Linneo de Paula Machado (G1) deste domingo está de encher os olhos! Estados Unidos, do Stud Quintella, chega credenciado por uma exibição impressionante no GP Sandpit (G3), enquanto Talento do Iguassu, do Haras Rio Iguassu, é o único vencedor de Grupo 1 entre os dez inscritos, dono de três vitórias na campanha. Paid In Full, também com três triunfos, completa o trio de favoritos. Quem leva o último G1 do ano?',
-    fonte: 'Jockey Club Brasileiro',
   },
 ];

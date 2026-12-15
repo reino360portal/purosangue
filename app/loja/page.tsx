@@ -57,6 +57,7 @@ export default function LojaPage() {
   const rotulo = (tipo: keyof typeof ROTULO_TIPO) =>
     en ? ROTULO_EN[tipo] : ROTULO_TIPO[tipo];
   const [asaasDisponivel, setAsaasDisponivel] = useState<boolean | null>(null);
+  const [stripeDisponivel, setStripeDisponivel] = useState<boolean | null>(null);
   const [logado, setLogado] = useState(false);
   const [cpf, setCpf] = useState('');
   const [comprando, setComprando] = useState<string | null>(null);
@@ -73,6 +74,10 @@ export default function LojaPage() {
       .then((r) => r.json())
       .then((d) => setAsaasDisponivel(Boolean(d.disponivel)))
       .catch(() => setAsaasDisponivel(false));
+    fetch('/api/stripe/status')
+      .then((r) => r.json())
+      .then((d) => setStripeDisponivel(Boolean(d.disponivel)))
+      .catch(() => setStripeDisponivel(false));
     if (!isSupabaseConfigured()) return;
     const supabase = getSupabase();
     supabase.auth.getSession().then(async ({ data }) => {
@@ -136,6 +141,36 @@ export default function LojaPage() {
     } catch (err) {
       setErro(err instanceof Error ? err.message : en ? 'Purchase failed.' : 'Falha na compra.');
     } finally {
+      setComprando(null);
+    }
+  }
+
+  async function comprarCartao(produtoId: string) {
+    setErro('');
+    setPix(null);
+    const { data } = await getSupabase().auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) {
+      setErro('Log in to buy from the official Store.');
+      return;
+    }
+    setComprando(produtoId);
+    try {
+      const res = await fetch('/api/stripe/checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ produtoId }),
+      });
+      const dataRes = await res.json();
+      if (!res.ok) throw new Error(dataRes.error || 'Purchase failed.');
+      if (!dataRes.url) throw new Error('Purchase failed.');
+      // Vai para a página de pagamento da Stripe (hospedada por ela).
+      window.location.href = dataRes.url as string;
+    } catch (err) {
+      setErro(err instanceof Error ? err.message : 'Purchase failed.');
       setComprando(null);
     }
   }
@@ -206,13 +241,43 @@ Authorization: 'Bearer ' + token,
     }
   }
 
-  function botaoCompra(id: string, nome: string) {
+  function botaoCompra(id: string, nome: string, tipo?: string) {
     if (en) {
-      // Versao gringa: preco em dolar; checkout por cartao (Stripe) entra
-      // na Etapa 3 — por enquanto o botao avisa que esta chegando.
+      // Versao gringa: preco em dolar e pagamento com cartao (Stripe).
+      // Na v1 da Etapa 3, o cartao vale para os pacotes de G$ (entrega
+      // automatica pela mesma RPC do Pix); os demais produtos seguem
+      // "coming soon". Sem a chave da Stripe no servidor, tudo fica
+      // "coming soon" — o botao acende sozinho quando a conta for ligada.
+      if (tipo !== 'pacote_g' || stripeDisponivel === null) {
+        return (
+          <button className="btn" disabled>
+            {stripeDisponivel === null && tipo === 'pacote_g'
+              ? 'Checking...'
+              : '💳 Pay with Card — coming soon'}
+          </button>
+        );
+      }
+      if (!stripeDisponivel) {
+        return (
+          <button className="btn" disabled>
+            💳 Pay with Card — coming soon
+          </button>
+        );
+      }
+      if (!logado) {
+        return (
+          <Link className="btn" href="/entrar">
+            Log in to buy
+          </Link>
+        );
+      }
       return (
-        <button className="btn" disabled>
-          💳 Pay with Card — coming soon
+        <button
+          className="btn"
+          onClick={() => comprarCartao(id)}
+          disabled={comprando === id}
+        >
+          {comprando === id ? 'Opening payment...' : '💳 Pay with Card'}
         </button>
       );
     }
@@ -351,7 +416,7 @@ Authorization: 'Bearer ' + token,
                 {en ? 'for' : 'por'} {formatG(p.creditos_g)}
               </span>
             </p>
-            {botaoCompra(p.id, nomeProduto(p, en))}
+            {botaoCompra(p.id, nomeProduto(p, en), 'pacote_g')}
           </div>
         ))}
       </div>
@@ -381,7 +446,7 @@ Authorization: 'Bearer ' + token,
               Arranque {p.cavalo.arranque}
             </p>
             <p className="preco">{(en && p.valor_usd ? 'US$ ' + p.valor_usd.toFixed(2) : formatBRL(p.valor_brl))}</p>
-            {botaoCompra(p.id, p.nome)}
+            {botaoCompra(p.id, p.nome, 'cavalo_elite')}
           </div>
         ))}
       </div>
@@ -483,7 +548,7 @@ Authorization: 'Bearer ' + token,
             <h3>{nomeProduto(p, en)}</h3>
             <p>{descProduto(p, en)}</p>
             <p className="preco">{(en && p.valor_usd ? 'US$ ' + p.valor_usd.toFixed(2) : formatBRL(p.valor_brl))}</p>
-            {botaoCompra(p.id, nomeProduto(p, en))}
+            {botaoCompra(p.id, nomeProduto(p, en), 'item_premium')}
           </div>
         ))}
       </div>

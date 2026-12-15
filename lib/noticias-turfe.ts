@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'out-of-limits-vence-pe-troyanos-gavea',
+    data: '2026-12-15',
+    titulo: 'Out Of Limits vence a Prova Especial Troyanos e chega à quarta vitória seguida na Gávea',
+    texto:
+      'Ele está impossível na areia carioca! Out Of Limits, do Stud Snob e criação do Haras Santa Rita da Serra, venceu na noite desta segunda-feira (14/12) a Prova Especial Troyanos, nos 1.900 metros de areia da Gávea, em 1min59s — a quarta vitória consecutiva da sua campanha e a mais expressiva até aqui. Com Carlos Lavor no comando, ele deixou Olympic Príncipe em segundo, Zen Life em terceiro e Taking Cash em quarto. Justo demais: Lavor, jóquei ligado à história do próprio Troyanos, celebrou no dorso de um dos melhores cavalos que já montou!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'gavea-hoje-terca-nove-pareos-quadrifeta',
+    data: '2026-12-15',
+    titulo: 'Hoje tem Gávea: nove páreos a partir das 18h e quadrifeta com R$ 20 mil de garantia',
+    texto:
+      'A festa do turfe carioca continua nesta terça-feira (15/12)! A Gávea fecha o conjunto de programas da semana com nove páreos, das 18h às 22h, em ritmo de meia em meia hora. O Pick 7 começa no 3º páreo, às 19h, o Betting 4 Ex abre no 6º, às 20h30, e o páreo de encerramento, às 22h, tem quadrifeta com garantia de R$ 20 mil. É a última noturna carioca da semana — programe-se e acompanhe ao vivo!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'like-it-hot-vence-oswaldo-aranha-g2',
+    data: '2026-12-15',
+    titulo: 'Like It Hot bate a favorita e vence o GP Oswaldo Aranha na Gávea',
+    texto:
+      'As éguas deram show no festival do Linneo! Like It Hot, de 4 anos, criação e propriedade do Haras Estrela Nova, venceu neste domingo (13/12) o GP Oswaldo Aranha (G2), nos 2.000 metros de grama pesada da Gávea, por um pescoço, em 2min03s00, com direção de João Victor e preparo de Luiz Esteves. Foi a quarta vitória em 16 corridas — e a primeira clássica — da filha de Arrocha, que não deu chance para a favorita Oh Promise Me. Estrela Nova em festa!',
+    fonte: 'ABCPCC',
+  },
+  {
+    id: 'francisco-leandro-dobradinha-copa-de-plata-pellegrini',
+    data: '2026-12-15',
+    titulo: 'Dobradinha de Grupo 1: Francisco Leandro também venceu a Copa de Plata em San Isidro',
+    texto:
+      'O sábado argentino foi ainda mais brasileiro do que parecia! Além de vencer o Gran Premio Carlos Pellegrini (G1) com Stay Tune, o jóquei cearense Francisco Leandro Fernandes Gonçalves levantou outro Grupo 1 no mesmo festival de San Isidro: a Copa de Plata (G1), nos 2.000 metros de grama, no dorso de Se Va Colando, do Stud Jet Set, treinada por Juan Suarez. Dois troféus de Grupo 1 no mesmo dia, em campos com mais de 20 concorrentes — o Leandrinho foi, disparado, o personagem do Pellegrini 2026!',
+    fonte: 'Raia Leve / ABCPCC',
+  },
+  {
     id: 'talento-do-iguassu-vence-linneo-g1-gavea',
     data: '2026-12-14',
     titulo: 'Talento do Iguassu atropela e vence o GP Linneo de Paula Machado na Gávea',
@@ -72,38 +104,6 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     titulo: 'Porto Alegre cria o Dia dos Profissionais do Turfe, em 21 de novembro',
     texto:
       'Reconhecimento merecido para quem faz o turfe acontecer! Porto Alegre incluiu no seu calendário oficial o Dia dos Profissionais do Turfe, celebrado em 21 de novembro — data da fundação do Jockey Club do Rio Grande do Sul, em 1907. A homenagem, criada pela Lei Municipal nº 14.570, alcança jóqueis, treinadores, cavalariços, veterinários, ferradores e toda a equipe do Hipódromo do Cristal. Na pista, a celebração continua com o Clássico Profissionais do Turfe, marcado para 17 de dezembro no Cristal.',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'pellegrini-hoje-1930-san-isidro',
-    data: '2026-12-12',
-    titulo: 'É hoje! Pellegrini larga às 19h30 em San Isidro com três brasileiros na raia',
-    texto:
-      'Chegou o grande dia do turfe sul-americano! O Gran Premio Carlos Pellegrini (G1) reúne hoje, às 19h30, 21 puros-sangues nos 2.400 metros de grama de San Isidro, com bolsa de US$ 360 mil. O Brasil torce por três nascidos aqui: Olympic Olympic, do Haras Regina, Camadigato e Phanton — todos tentando repetir o feito de Obataye, vencedor em 2025. Entre os favoritos da casa estão Honest Boy, ganhador da Copa de Oro, e a égua Charm, única fêmea do campo, que tenta quebrar uma escrita de 33 anos sem vitória das éguas. Imperdível!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'giobbi-cidade-jardim-hoje',
-    data: '2026-12-12',
-    titulo: 'Hoje em Cidade Jardim: éguas disputam o Handicap Francisco Giobbi',
-    texto:
-      'Sábado também é dia de turfe em São Paulo! Cidade Jardim realiza hoje uma reunião de oito páreos, das 13h55 às 17h26, e a prova central é o Handicap Especial Francisco Giobbi, nos 1.600 metros de grama, exclusivo para éguas de 3 anos e mais idade. Oito competidoras formam um campo equilibrado, com destaque para Primeira Classe, conduzida por Jeane Alves e defensora do Stud Boa Orlândia. Vale acompanhar!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'joao-moreira-hong-kong-quatro-g1',
-    data: '2026-12-12',
-    titulo: 'João Moreira terá quatro montarias de Grupo 1 neste domingo em Hong Kong',
-    texto:
-      'O "Magic Man" brasileiro vai brilhar do outro lado do mundo! Neste domingo (13/12), João Moreira monta nas quatro provas de Grupo 1 do Internacional de Hong Kong, em Sha Tin: Winning Wing no Vase (2.400m), Red Mon Reve no Sprint (1.200m), Galaxy Patch no Mile (1.600m) e Durezza na Cup (2.000m). Quem quiser acompanhar ao vivo precisa madrugar: com Hong Kong 11 horas à frente de Brasília, o Mile, por exemplo, larga às 5h da manhã de domingo por aqui.',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'calendario-2027-gavea-cristal',
-    data: '2026-12-12',
-    titulo: 'Calendário 2027 já tem datas: Gávea abre dia 3 e Cristal recebe o Turfe Gaúcho',
-    texto:
-      'O ano novo do turfe já está desenhado! A temporada 2027 começa no domingo, 3 de janeiro, na Gávea, com dois Grandes Prêmios de Grupo 3 na milha: o Roger Guedon, para potrancas, e o José Buarque de Macedo, para potros. De 15 a 17 de janeiro, o Hipódromo do Cristal, em Porto Alegre, recebe o Turfe Gaúcho, com a final do 58º GP Turfe Gaúcho no domingo (17) — prova de 700 metros para produtos de 2 anos inéditos, com o Haras Legacy como homenageado desta edição. Anote aí!',
     fonte: 'Raia Leve',
   },
 ];

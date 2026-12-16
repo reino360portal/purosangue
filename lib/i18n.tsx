@@ -636,7 +636,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   minhaConta: 'My Account',
   instaleTitulo: 'Install the app',
   instaleFrase:
-    'Puro Sangue on your phone home screen: your stable, the races and the store one tap away. It is free.',
+    'Golden Thoroughbred on your phone home screen: your stable, the races and the store one tap away. It is free.',
   baixarApp: '📲 Download the App',
   appInstalado: '✓ App installed',
   acessos: 'visits',

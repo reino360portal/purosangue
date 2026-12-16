@@ -648,7 +648,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   // Marca e rodapé
   marcaParte1: 'Pure',
   marcaParte2: 'Blood',
-  marcaNome: 'Pure Blood',
+  marcaNome: 'Golden Thoroughbred',
   marcaSub: 'Stud Farm & Horse Racing',
   termosUso: 'Terms of Use',
   politicaPrivacidade: 'Privacy Policy',
@@ -695,7 +695,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   erroGenerico: 'Could not complete the action.',
   novo: 'New',
   // Início (abaixo da capa)
-  instaleAlt: 'Pure Blood app icon',
+  instaleAlt: 'Golden Thoroughbred app icon',
   passosIOSA: 'On iPhone: tap',
   passosCompartilhar: 'Share',
   passosIOSB: '(the square with the up arrow) and then',
@@ -745,10 +745,10 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   divulgueComissao: '10% commission',
   divulgueTextoC:
     "in G$ on the packs your guests buy, plus milestone prizes at 5, 10, 25 and 50 guests — up to free Gold VIP. See your progress and the promoters ranking.",
-  anuncieSecaoTitulo: 'Advertise on Pure Blood',
+  anuncieSecaoTitulo: 'Advertise on Golden Thoroughbred',
   anuncieCardTitulo: 'Your brand in front of horse lovers',
   anuncieTexto:
-    'Stables, feed and equipment stores, saddleries, veterinarians, auction houses and equestrian events: advertise to Pure Blood players and visitors from R$ 99/month.',
+    'Stables, feed and equipment stores, saddleries, veterinarians, auction houses and equestrian events: advertise to Golden Thoroughbred players and visitors from R$ 99/month.',
   verPacotesAnuncio: 'View Ad Packages',
   transparencia: 'Transparency',
   transpA: 'Real money only comes in through the',
@@ -803,7 +803,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   voltarEntrar: 'Back to login',
   // Haras (painel)
   painelNaoConfigurado:
-    'The dashboard will be activated once the Pure Blood database is configured (see README — go-live checklist).',
+    'The dashboard will be activated once the Golden Thoroughbred database is configured (see README — go-live checklist).',
   carregandoHaras: 'Loading your stable...',
   precisaEntrarHaras: 'You need to log in to see your stable.',
   jogadoresCadastrados: 'Registered players (only you see this)',
@@ -827,7 +827,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   convideTitulo: '🎁 Invite and earn',
   convideTextoA: 'For every friend who signs up with your link, you earn',
   convideTextoB: 'instantly. You have already brought',
-  convideTextoC: 'to Pure Blood.',
+  convideTextoC: 'to Golden Thoroughbred.',
   copiarLink: '🔗 Copy my invite link',
   linkCopiado: '🔗 Invite link copied! Send it to your friends.',
   seuLink: 'Your invite link:',
@@ -976,7 +976,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   // Fazendinha
   fazendinhaTitulo: '🌱 My Little Farm',
   fazendinhaNaoConfigurada:
-    'The Little Farm will be activated once the Pure Blood database is configured (see README — go-live checklist).',
+    'The Little Farm will be activated once the Golden Thoroughbred database is configured (see README — go-live checklist).',
   carregandoFazendinha: 'Loading your little farm...',
   precisaEntrarFazendinha: 'You need to log in to look after your little farm.',
   botaoCadastroGratis: '🎁 SIGN UP FREE — GET G$ 1,000',
@@ -1105,7 +1105,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   carregandoLendas: 'Loading the legends...',
   primeiraLenda: 'The first legend will be crowned on Sunday',
   primeiraLendaTexto:
-    'No Grand Prix has been run yet. The first one takes place this Sunday at 7 PM — enter your horse and make history as the first legend of Pure Blood.',
+    'No Grand Prix has been run yet. The first one takes place this Sunday at 7 PM — enter your horse and make history as the first legend of Golden Thoroughbred.',
   irArena: 'Go to the Racing Arena',
   campeaoDe: 'Grand Prix champion on',
   // Visitar haras
@@ -1136,7 +1136,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   erroRegar: 'Could not water right now. Try again.',
   // Divulgue
   divulgueLead:
-    'Bring players to Pure Blood and get rewarded in G$ — the game currency. Promoters earn: per sign-up, per commission and per guest milestones.',
+    'Bring players to Golden Thoroughbred and get rewarded in G$ — the game currency. Promoters earn: per sign-up, per commission and per guest milestones.',
   porCadastro: 'per sign-up',
   divCard1A: 'Every friend who creates an account through',
   divCard1B: 'your invite link',
@@ -1171,7 +1171,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   todosMarcosPrograma: 'of the program!',
   maioresDivulgadores: '🏅 Top promoters',
   rankingVazioDiv:
-    'No one in the ranking yet — be the first to promote Pure Blood and claim the top! 🐎',
+    'No one in the ranking yet — be the first to promote Golden Thoroughbred and claim the top! 🐎',
   thHaras: 'Stable',
   divulgueNotaA: 'All program rewards are in',
   divulgueNotaC:
@@ -1189,7 +1189,7 @@ const TEXTOS_EN: Record<TextoKey, string> = {
   // Notícias
   noticiasTitulo: '📰 Stable News',
   noticiasIntro:
-    'Releases, Grand Prix, store news and everything happening at Pure Blood — Stud Farm & Horse Racing.',
+    'Releases, Grand Prix, store news and everything happening at Golden Thoroughbred — Stud Farm & Horse Racing.',
   noticiasDoHaras: '🎮 From our stable',
   noticiasTurfeTitulo: '🏇 Racing News',
   noticiasTurfeIntro:
@@ -1249,7 +1249,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // App instalável no idioma atual: troca o manifest (nome/descrição do
-  // app) conforme a língua — EN instala como "Pure Blood".
+  // app) conforme a língua — EN instala como "Golden Thoroughbred".
   useEffect(() => {
     try {
       const link = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');

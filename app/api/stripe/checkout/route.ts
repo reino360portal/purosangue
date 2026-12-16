@@ -74,7 +74,7 @@ export async function POST(request: Request) {
   }
 
   const supabase = getSupabaseUser(request) ?? getSupabaseServer();
-  const nomeProduto = `Pure Blood — ${produto.nome_en || produto.nome}`;
+  const nomeProduto = `Golden Thoroughbred — ${produto.nome_en || produto.nome}`;
 
   try {
     // 1) Registra o pedido como pendente

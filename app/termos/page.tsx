@@ -1,6 +1,6 @@
 'use client';
 
-// Termos de Uso do PURO SANGUE / Pure Blood — texto aprovado pelo Waldir
+// Termos de Uso do PURO SANGUE / Golden Thoroughbred — texto aprovado pelo Waldir
 // e publicado em 2026-12-14 (rascunho de 2026-12-10, com o e-mail de
 // contato definido: prwlenz@gmail.com).
 
@@ -75,8 +75,8 @@ const PT: BlocoLegal[] = [
 
 const EN: BlocoLegal[] = [
   { tipo: 'p', texto: 'Operator: Mira Virtual Serviços de Internet — CNPJ 12.565.574/0001-96 (Brazil). Contact: prwlenz@gmail.com' },
-  { tipo: 'h2', texto: '1. What Pure Blood is' },
-  { tipo: 'p', texto: 'Pure Blood is an online entertainment platform: a virtual stud farm and horse racing game. Players create their stable, care for virtual horses, train, race, farm, and trade with other players — all inside the game.' },
+  { tipo: 'h2', texto: '1. What Golden Thoroughbred is' },
+  { tipo: 'p', texto: 'Golden Thoroughbred is an online entertainment platform: a virtual stud farm and horse racing game. Players create their stable, care for virtual horses, train, race, farm, and trade with other players — all inside the game.' },
   { tipo: 'h2', texto: '2. The virtual currency G$' },
   {
     tipo: 'ul',
@@ -91,7 +91,7 @@ const EN: BlocoLegal[] = [
   {
     tipo: 'ul',
     itens: [
-      'Pure Blood races are not betting: there is no money wagered, no cash prize, and no payout of any kind.',
+      'Golden Thoroughbred races are not betting: there is no money wagered, no cash prize, and no payout of any kind.',
       'Race prizes are paid exclusively in G$.',
       'The game is not gambling: there are no money lotteries and no bookmaker.',
     ],

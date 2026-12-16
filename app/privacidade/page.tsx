@@ -1,6 +1,6 @@
 'use client';
 
-// Política de Privacidade do PURO SANGUE / Pure Blood — texto aprovado
+// Política de Privacidade do PURO SANGUE / Golden Thoroughbred — texto aprovado
 // pelo Waldir e publicado em 2026-12-14 (rascunho de 2026-12-10, com o
 // e-mail de contato definido: prwlenz@gmail.com).
 

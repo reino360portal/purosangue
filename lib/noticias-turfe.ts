@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'u-said-i-do-vence-melhor-pareo-gavea-terca',
+    data: '2026-12-16',
+    titulo: 'U Said I Do volta após 8 meses e vence o melhor páreo da terça na Gávea',
+    texto:
+      'Que volta triunfal! Depois de oito meses longe das pistas, U Said I Do, criação do Haras Doce Vale e defensor do Stud Ad Victoriam, reapareceu nesta terça-feira (15/12) e venceu o terceiro páreo da Gávea, o melhor da reunião, nos 1.500 metros de grama, em 1min29s23. Com direção de Ruberlei Viana e preparo de Oberdan S. Pereira, o filho de Verrazano atropelou forte para superar Orvalho de Hermon, que formou a dupla, e Salto da Glória, o terceiro — e isso carregando 20 quilos a mais no reaparecimento!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'internauta-fatura-271-mil-pick-7-gavea',
+    data: '2026-12-16',
+    titulo: 'Aposta de R$ 63 vira R$ 271 mil: internauta fatura o Pick 7 da Gávea',
+    texto:
+      'Natal antecipado para um turfista inspirado! Com uma aposta de apenas R$ 63,00 feita pela internet, ele fez 6 pontos no Pick 7 da reunião de segunda-feira (14/12) na Gávea e levou R$ 271.459,40 da Acumulada Especial, que ainda contou com bonificação extra de R$ 149.362,03. Entre as cravas do bilhete vencedor estavam Ville Black Hill, Out Of Limits, Serramezzana e Nascar Race — uma combinação para entrar para a história da temporada carioca!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'quatro-joqueis-dobradinha-segunda-gavea',
+    data: '2026-12-16',
+    titulo: 'Noite dos dobros na Gávea: quatro jóqueis vencem dois páreos na segunda-feira',
+    texto:
+      'A noturna de segunda-feira (14/12) na Gávea foi dos jóqueis! Henderson Fernandes, líder da estatística com 65 vitórias, Wilkley Xavier, o segundo colocado com 58, o aprendiz Nathyel Martins e Carlos Lavor, vencedor da Prova Especial Troyanos, ganharam dois páreos cada um na reunião de nove carreiras. A jornada ainda movimentou R$ 848.961,62 em apostas, superando o domingo clássico — prova de que a segunda carioca segue fortíssima!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'gavea-abre-2027-dia-3-turfe-gaucho-janeiro',
+    data: '2026-12-16',
+    titulo: 'Agenda 2027 já tem data: Gávea abre o ano no dia 3 e o Cristal recebe o Turfe Gaúcho',
+    texto:
+      'Pode anotar na agenda, amante do turfe! A temporada 2027 começa no domingo, 3 de janeiro, na Gávea, com o GP Roger Guedon (G3) para potrancas e o GP José Buarque de Macedo (G3) para potros, ambos nos 1.600 metros de grama. De 15 a 17 de janeiro, o Hipódromo do Cristal, em Porto Alegre, recebe o Turfe Gaúcho, com a final do 58º GP Turfe Gaúcho no domingo (17), em 700 metros, para produtos de 2 anos inéditos — e no dia 24 a Gávea tem o GP Prefeitura da Cidade do Rio de Janeiro (G3), seletiva para o Latinoamericano de março, em Palermo!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'out-of-limits-vence-pe-troyanos-gavea',
     data: '2026-12-15',
     titulo: 'Out Of Limits vence a Prova Especial Troyanos e chega à quarta vitória seguida na Gávea',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'A semana turfística continua hoje no Rio! A Gávea realiza nesta segunda-feira (14/12) uma reunião com nove páreos, das 18h às 22h, e o destaque é o 5º páreo, às 20h: a Prova Especial Troyanos, nos 1.900 metros de areia, que homenageia um dos grandes craques da história do turfe brasileiro e reúne nomes como Zen Life, Taking Cash e Olympic Príncipe. A noturna ainda tem a bonificação extra do Pick 7. Programe-se e acompanhe!',
     fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'stay-tune-vence-pellegrini-joquei-brasileiro',
-    data: '2026-12-13',
-    titulo: 'Stay Tune vence o Pellegrini com jóquei brasileiro e Camadigato chega em terceiro',
-    texto:
-      'O Brasil brilhou na maior prova da Argentina! Stay Tune, de 3 anos, venceu neste sábado (12/12) o Gran Premio Carlos Pellegrini (G1), nos 2.400 metros de grama de San Isidro, em 2min22s84, conduzido pelo jóquei brasileiro Francisco Leandro Fernandes Gonçalves, natural de Sobral (CE). The Gladiator\'s Hat foi o segundo, e o brasileiro Camadigato, do Haras Legacy e montado por Acedenir Gulart, garantiu um honroso terceiro lugar. A vitória ainda valeu vaga direta na Breeders\' Cup Turf (G1) de 2027, nos Estados Unidos!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'royal-straight-vence-san-isidro-rdi',
-    data: '2026-12-13',
-    titulo: 'Brasileiro Royal Straight, do Stud RDI, vence em San Isidro na festa do Pellegrini',
-    texto:
-      'Teve vitória brasileira abrindo a festa em San Isidro! Royal Straight, criação do Haras Rio Dois Irmãos e defensor do Stud RDI, venceu neste sábado (12/12) o Prêmio Jockey Club do Rio Grande do Sul, para potros de 3 anos ainda perdedores, nos 1.600 metros de grama, em 1min36s01. Conduzido por Adrián Giannetti e treinado por Carlos Daniel Etchechoury, ele confirmou o favoritismo e deixou a condição de perdedor justamente na prova que homenageava o turfe gaúcho.',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'xangai-stone-vence-giobbi-cidade-jardim',
-    data: '2026-12-13',
-    titulo: 'Xangai Stone se impõe no Handicap Francisco Giobbi em Cidade Jardim',
-    texto:
-      'A favorita não deu chance para ninguém em São Paulo! Xangai Stone, criação e propriedade da Coudelaria Baptista, venceu neste sábado (12/12) o Handicap Especial Francisco Giobbi, nos 1.600 metros — prova transferida da grama para a areia — em 1min36s32, com direção de Altair Domingos e preparo de Márcio Ferreira Gusso. Primeira Classe, montada por Jeane Alves, formou a dupla em sua primeira atuação na areia, e Inside Out completou a trifeta.',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'porto-alegre-dia-profissionais-turfe-21-novembro',
-    data: '2026-12-13',
-    titulo: 'Porto Alegre cria o Dia dos Profissionais do Turfe, em 21 de novembro',
-    texto:
-      'Reconhecimento merecido para quem faz o turfe acontecer! Porto Alegre incluiu no seu calendário oficial o Dia dos Profissionais do Turfe, celebrado em 21 de novembro — data da fundação do Jockey Club do Rio Grande do Sul, em 1907. A homenagem, criada pela Lei Municipal nº 14.570, alcança jóqueis, treinadores, cavalariços, veterinários, ferradores e toda a equipe do Hipódromo do Cristal. Na pista, a celebração continua com o Clássico Profissionais do Turfe, marcado para 17 de dezembro no Cristal.',
-    fonte: 'Raia Leve',
   },
 ];

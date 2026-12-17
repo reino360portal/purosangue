@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'cristal-fecha-2026-ultima-reuniao-hoje',
+    data: '2026-12-17',
+    titulo: 'Hoje tem despedida no Cristal: última reunião de 2026 no prado gaúcho',
+    texto:
+      'É dia de fechar o ano com chave de ouro em Porto Alegre! O Hipódromo do Cristal realiza nesta quinta-feira (17/12) a sua última reunião de 2026, a de número 2447, e o programa Turfe Em Alto Estilo, com Marcos Rizzon, Carlos Mathias Henz e Everaldo Alves, já analisou o retrospecto completo da jornada. Para quem ama o turfe gaúcho, é a chance de acompanhar a despedida da temporada antes da virada do ano!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'latino-2027-palermo-brasil-duas-vagas',
+    data: '2026-12-17',
+    titulo: 'Latino 2027 será em Palermo no dia 6 de março e o Brasil terá duas vagas',
+    texto:
+      'Anota aí, turfista: a OSAF confirmou o Hipódromo de Palermo, em Buenos Aires, como sede do Gran Premio Latinoamericano (G1) de 2027! A prova será no sábado, 6 de março, nos 2.100 metros de areia, para cavalos de 3 anos e mais idade, com bolsa de US$ 300 mil e campo máximo de 16 animais. O Brasil terá duas vagas e indica seus representantes até 31 de janeiro — Palermo recebe o Latino pela terceira vez, justamente no ano em que completa 150 anos!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'haras-sweet-carol-oferta-total-plantel-janeiro-apps',
+    data: '2026-12-17',
+    titulo: 'Haras Sweet Carol fará oferta total do plantel em 13 e 14 de janeiro com a APPS',
+    texto:
+      'Um leilão para entrar para a história! Nos dias 13 e 14 de janeiro de 2027, a partir das 20h, o Haras Sweet Carol fará a oferta total do seu plantel, com organização da APPS: animais em treinamento, potros das gerações 2025 e 2026 e reprodutoras. É o criatório que revelou craques de Grupo 1 como Persano, Oderich, Jorel, Night Of Rose e London Moon — o catálogo sai nos próximos dias e a transmissão será ao vivo pela TV Turfe Rio, TV Jockey São Paulo e internet!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'retrospectiva-classica-2026-podapostar-gavea',
+    data: '2026-12-17',
+    titulo: 'Retrospectiva Clássica 2026: podApostar revisita os 15 Grupos 1 da Gávea',
+    texto:
+      'Hora de rever um ano inesquecível! A 42ª edição do podApostar, o podcast do Jockey Club Brasileiro, foi ao ar nesta quarta-feira (16/12) com Juliana Dias e Victoria Mot recebendo André Cunha e André Rodrigues para a Retrospectiva Clássica, com todas as 15 provas de Grupo 1 disputadas na Gávea em 2026. O ponto alto foi o 94º Grande Prêmio Brasil, vencido por Zucca Baby, do Haras Doce Vale — e o programa ainda presta uma bonita homenagem ao saudoso Leandro Henrique!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
     id: 'u-said-i-do-vence-melhor-pareo-gavea-terca',
     data: '2026-12-16',
     titulo: 'U Said I Do volta após 8 meses e vence o melhor páreo da terça na Gávea',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'O sábado argentino foi ainda mais brasileiro do que parecia! Além de vencer o Gran Premio Carlos Pellegrini (G1) com Stay Tune, o jóquei cearense Francisco Leandro Fernandes Gonçalves levantou outro Grupo 1 no mesmo festival de San Isidro: a Copa de Plata (G1), nos 2.000 metros de grama, no dorso de Se Va Colando, do Stud Jet Set, treinada por Juan Suarez. Dois troféus de Grupo 1 no mesmo dia, em campos com mais de 20 concorrentes — o Leandrinho foi, disparado, o personagem do Pellegrini 2026!',
     fonte: 'Raia Leve / ABCPCC',
-  },
-  {
-    id: 'talento-do-iguassu-vence-linneo-g1-gavea',
-    data: '2026-12-14',
-    titulo: 'Talento do Iguassu atropela e vence o GP Linneo de Paula Machado na Gávea',
-    texto:
-      'Que exibição de gala para fechar o ano clássico! Vindo das últimas posições, Talento do Iguassu, do Haras Rio Iguassu, decolou por fora na reta e venceu neste domingo (13/12) o GP Linneo de Paula Machado (G1), nos 2.000 metros de grama pesada da Gávea, em 1min59s96, com Wilkley Xavier no comando. Upson ficou em segundo, a 3 corpos e 3/4, e Turn do Iguassu completou em terceiro. Foi a quarta vitória em sete corridas do alazão, que já desponta como grande nome do turfe brasileiro para 2027!',
-    fonte: 'ABCPCC / Jockey Club Brasileiro',
-  },
-  {
-    id: 'olympic-oman-eletrizante-dollar-g2-gavea',
-    data: '2026-12-14',
-    titulo: 'Olympic Oman e Eletrizante Dollar vencem os Grandes Prêmios de Grupo 2 da Gávea',
-    texto:
-      'O festival do Linneo teve outros dois campeões de peso neste domingo (13/12) na Gávea! Nos 2.400 metros do GP Almirante Tamandaré (G2), Olympic Oman, do Stud Sampaio e também com Wilkley Xavier, venceu em 2min27s77, por 1 corpo e 1/4 sobre Oderich. Já no quilômetro do GP Cordeiro da Graça (G2), o velocista Eletrizante Dollar, do Haras Rio Iguassu, voou em 56s17 com Altair Domingos e deixou Nuance de Ouro em segundo, a 2 corpos e 1/4. Domingo de festa completa no turfe carioca!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'hong-kong-cup-zebra-moreira-segundo-vase',
-    data: '2026-12-14',
-    titulo: 'Zebra em Hong Kong: Massive Sovereign vence a Cup e João Moreira é segundo no Vase',
-    texto:
-      'Domingo de surpresas em Sha Tin! Na Hong Kong Cup (G1), a principal prova do Internacional de Hong Kong, o azarão Massive Sovereign, com Zac Purton, venceu por cabeça em 2min00s94, enquanto o brasileiro João Moreira terminou em quinto com Durezza. Moreira ainda brilhou no Hong Kong Vase (G1), ficando em segundo com Winning Wing, atrás apenas de Numbers, e viu o craque local Ka Ying Rising completar o tricampeonato do Hong Kong Sprint (G1). No Mile (G1), a vitória foi de Little Paradise.',
-    fonte: 'Horse-Races.net / Sports Hochi',
-  },
-  {
-    id: 'gavea-hoje-nove-pareos-troyanos',
-    data: '2026-12-14',
-    titulo: 'Hoje tem Gávea: nove páreos a partir das 18h, com a Prova Especial Troyanos às 20h',
-    texto:
-      'A semana turfística continua hoje no Rio! A Gávea realiza nesta segunda-feira (14/12) uma reunião com nove páreos, das 18h às 22h, e o destaque é o 5º páreo, às 20h: a Prova Especial Troyanos, nos 1.900 metros de areia, que homenageia um dos grandes craques da história do turfe brasileiro e reúne nomes como Zen Life, Taking Cash e Olympic Príncipe. A noturna ainda tem a bonificação extra do Pick 7. Programe-se e acompanhe!',
-    fonte: 'Jockey Club Brasileiro',
   },
 ];

@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'una-cocagne-quarta-vitoria-classico-profissionais-turfe-cristal',
+    data: '2026-12-18',
+    titulo: 'Una Cocagne emenda a quarta vitória e fica com o Clássico Profissionais do Turfe no Cristal',
+    texto:
+      'Teve emoção até depois do disco no Cristal! No Clássico Profissionais do Turfe, nos 1.200 metros de areia, Nayara cruzou na frente, mas a Comissão de Corridas entendeu que ela prejudicou Una Cocagne na reta final e a distanciou para segundo. A vitória ficou com Una Cocagne, filha de Alpha, criação do Haras Di Cellius e propriedade de José Vecchio Filho, que marcou 1min13s20, com Marcelo Bruno Souza no dorso e preparo de C. A. Sagaz — a quarta vitória seguida da potranca de apenas 3 anos, a mais jovem do páreo!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'kempes-love-vence-classico-pinheiro-borda-cristal',
+    data: '2026-12-18',
+    titulo: 'De ponta a ponta: Kempes Love domina o Clássico Presidente José Pinheiro Borda no Cristal',
+    texto:
+      'Ninguém pegou o Kempes Love! No Clássico Presidente José Pinheiro Borda – Encerramento, nos 2.200 metros de areia do Cristal, o filho de Put It Back largou na frente e foi embora, inalcançável do partir ao disco, em 2min23s80. Criação do Haras Nijú e da Coudelaria Família Monteiro, defensor de Alberto J. Tiellet Miorim, com Jacob Garcia no comando e preparo de Elziar Santos, o cavalo de 6 anos se recuperou em grande estilo do quinto lugar no GP Paraná — e fechou a reunião gaúcha em festa!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'asas-loucas-fecha-ultima-reuniao-ano-cristal',
+    data: '2026-12-18',
+    titulo: 'Asas Loucas fecha a última reunião do ano no Cristal com vitória de ponta a ponta',
+    texto:
+      'A despedida de 2026 no prado gaúcho teve nome: Asas Loucas! A potranca do Stud La Luce, filha de Verrazano, venceu o 9º e último páreo da reunião de encerramento desta quinta-feira (17/12) no Cristal, sempre na ponta, em 1min15s40, com Marcelo Bruno Souza e preparo de Anderson S. Garcia. A jornada movimentou R$ 454.036,84 em apostas e o Pick 7 teve três acertadores, cada um levando R$ 21.666,66 — um fecho de ano daqueles para o turfe do Sul!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'turfe-paulista-encerra-2026-sabado-seis-classicas-cidade-jardim',
+    data: '2026-12-18',
+    titulo: 'Sábado de gala em Cidade Jardim: turfe paulista encerra 2026 com 6 provas clássicas',
+    texto:
+      'Prepare a torcida, porque o encerramento do ano em São Paulo promete! Neste sábado, Cidade Jardim recebe 10 páreos, das 13h30 às 17h55, com seis provas clássicas: na grama, o GP Consagração (G3, 2.800m), o GP José Bonifácio Coutinho Nogueira (G2, 2.400m) e a Copa dos Campeões (G2, 2.000m); na areia, os Clássicos Natal e Encerramento e a Prova Especial Profissionais do Turfe. Mesmo com a semana de chuvas fortes na capital, a expectativa da diretoria do JCSP é de um meeting daqueles!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'cristal-fecha-2026-ultima-reuniao-hoje',
     data: '2026-12-17',
     titulo: 'Hoje tem despedida no Cristal: última reunião de 2026 no prado gaúcho',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'Pode anotar na agenda, amante do turfe! A temporada 2027 começa no domingo, 3 de janeiro, na Gávea, com o GP Roger Guedon (G3) para potrancas e o GP José Buarque de Macedo (G3) para potros, ambos nos 1.600 metros de grama. De 15 a 17 de janeiro, o Hipódromo do Cristal, em Porto Alegre, recebe o Turfe Gaúcho, com a final do 58º GP Turfe Gaúcho no domingo (17), em 700 metros, para produtos de 2 anos inéditos — e no dia 24 a Gávea tem o GP Prefeitura da Cidade do Rio de Janeiro (G3), seletiva para o Latinoamericano de março, em Palermo!',
     fonte: 'Raia Leve',
-  },
-  {
-    id: 'out-of-limits-vence-pe-troyanos-gavea',
-    data: '2026-12-15',
-    titulo: 'Out Of Limits vence a Prova Especial Troyanos e chega à quarta vitória seguida na Gávea',
-    texto:
-      'Ele está impossível na areia carioca! Out Of Limits, do Stud Snob e criação do Haras Santa Rita da Serra, venceu na noite desta segunda-feira (14/12) a Prova Especial Troyanos, nos 1.900 metros de areia da Gávea, em 1min59s — a quarta vitória consecutiva da sua campanha e a mais expressiva até aqui. Com Carlos Lavor no comando, ele deixou Olympic Príncipe em segundo, Zen Life em terceiro e Taking Cash em quarto. Justo demais: Lavor, jóquei ligado à história do próprio Troyanos, celebrou no dorso de um dos melhores cavalos que já montou!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'gavea-hoje-terca-nove-pareos-quadrifeta',
-    data: '2026-12-15',
-    titulo: 'Hoje tem Gávea: nove páreos a partir das 18h e quadrifeta com R$ 20 mil de garantia',
-    texto:
-      'A festa do turfe carioca continua nesta terça-feira (15/12)! A Gávea fecha o conjunto de programas da semana com nove páreos, das 18h às 22h, em ritmo de meia em meia hora. O Pick 7 começa no 3º páreo, às 19h, o Betting 4 Ex abre no 6º, às 20h30, e o páreo de encerramento, às 22h, tem quadrifeta com garantia de R$ 20 mil. É a última noturna carioca da semana — programe-se e acompanhe ao vivo!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'like-it-hot-vence-oswaldo-aranha-g2',
-    data: '2026-12-15',
-    titulo: 'Like It Hot bate a favorita e vence o GP Oswaldo Aranha na Gávea',
-    texto:
-      'As éguas deram show no festival do Linneo! Like It Hot, de 4 anos, criação e propriedade do Haras Estrela Nova, venceu neste domingo (13/12) o GP Oswaldo Aranha (G2), nos 2.000 metros de grama pesada da Gávea, por um pescoço, em 2min03s00, com direção de João Victor e preparo de Luiz Esteves. Foi a quarta vitória em 16 corridas — e a primeira clássica — da filha de Arrocha, que não deu chance para a favorita Oh Promise Me. Estrela Nova em festa!',
-    fonte: 'ABCPCC',
-  },
-  {
-    id: 'francisco-leandro-dobradinha-copa-de-plata-pellegrini',
-    data: '2026-12-15',
-    titulo: 'Dobradinha de Grupo 1: Francisco Leandro também venceu a Copa de Plata em San Isidro',
-    texto:
-      'O sábado argentino foi ainda mais brasileiro do que parecia! Além de vencer o Gran Premio Carlos Pellegrini (G1) com Stay Tune, o jóquei cearense Francisco Leandro Fernandes Gonçalves levantou outro Grupo 1 no mesmo festival de San Isidro: a Copa de Plata (G1), nos 2.000 metros de grama, no dorso de Se Va Colando, do Stud Jet Set, treinada por Juan Suarez. Dois troféus de Grupo 1 no mesmo dia, em campos com mais de 20 concorrentes — o Leandrinho foi, disparado, o personagem do Pellegrini 2026!',
-    fonte: 'Raia Leve / ABCPCC',
   },
 ];

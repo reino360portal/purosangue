@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'haras-belmont-grande-leilao-fevereiro-sem-reservas',
+    data: '2026-12-19',
+    titulo: 'Haras Belmont anuncia grande leilão sem reservas em 11 de fevereiro',
+    texto:
+      'Um dos criatórios mais vitoriosos do país vai abrir as porteiras para o mercado! O Haras Belmont, com 82 anos de tradição e 10 vitórias de Grupo 1 nos últimos 30 meses, fará um grande leilão sem reservas no dia 11 de fevereiro, às 20h, com transmissão pela TV e internet: serão todos os produtos das gerações 2025 e 2026 e todas as reprodutoras, inclusive a lendária Rainha Pioneira, maior ganhadora clássica do Uruguai. O catálogo sai no início de janeiro, o pré-lance começa em 3 de fevereiro e a live da TBS será no dia 7 — oportunidade rara para quem sonha com genética de Grupo 1!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'pelotas-reuniao-encerramento-domingo-tablada',
+    data: '2026-12-19',
+    titulo: 'Domingo de despedida em Pelotas: Tablada fecha 2026 com o GP Encerramento',
+    texto:
+      'O turfe gaúcho tem mais uma festa neste fim de semana! Neste domingo (20), o Jockey Club de Pelotas realiza a sua reunião de encerramento de 2026 no Hipódromo da Tablada, com 5 páreos em pista de areia, das 14h30 às 18h10. O destaque é o Grande Prêmio Encerramento, nos 1.600 metros, às 17h10, para produtos de 3 anos e mais idade, com sete concorrentes no campo — e o melhor: entrada e estacionamento gratuitos, com praça de alimentação para toda a família!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'uirapuru-recordista-gavea-exportado',
+    data: '2026-12-19',
+    titulo: 'Recordista da Gávea, o tordilho Uirapuru é exportado',
+    texto:
+      'O turfe brasileiro se despede de mais um craque! Uirapuru, o tordilho do Stud Eternamente Rio que encantou a Gávea com vitórias fáceis e autoridade de sobra, foi exportado, segundo a ABCPCC. A despedida dele das pistas cariocas foi em grande estilo: na última apresentação, ele cravou a marca recorde dos 1.500 metros na Gávea — um nome que fica para sempre na história do hipódromo carioca!',
+    fonte: 'ABCPCC',
+  },
+  {
+    id: 'wilkley-xavier-nathyel-martins-seis-vitorias-gavea',
+    data: '2026-12-19',
+    titulo: 'Show dos jóqueis na Gávea: Wilkley Xavier e Nathyel Martins vencem seis páreos cada',
+    texto:
+      'Que fim de semana dos pilotos na Gávea! No conjunto de programas de 13, 14 e 15 de dezembro, Wilkley Xavier e o aprendiz Nathyel Martins ganharam seis páreos cada um. Xavier, vice-líder da estatística com 59 vitórias, brilhou no dorso de Talento do Iguassu, no GP Linneo de Paula Machado (G1), e de Olympic Oman, no GP Almirante Tamandaré (G2); já Martins, a revelação da Escola de Profissionais do Turfe do JCB, chegou a 39 vitórias e subiu para a quarta colocação. Talento de sobra na raia carioca!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
     id: 'una-cocagne-quarta-vitoria-classico-profissionais-turfe-cristal',
     data: '2026-12-18',
     titulo: 'Una Cocagne emenda a quarta vitória e fica com o Clássico Profissionais do Turfe no Cristal',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'Hora de rever um ano inesquecível! A 42ª edição do podApostar, o podcast do Jockey Club Brasileiro, foi ao ar nesta quarta-feira (16/12) com Juliana Dias e Victoria Mot recebendo André Cunha e André Rodrigues para a Retrospectiva Clássica, com todas as 15 provas de Grupo 1 disputadas na Gávea em 2026. O ponto alto foi o 94º Grande Prêmio Brasil, vencido por Zucca Baby, do Haras Doce Vale — e o programa ainda presta uma bonita homenagem ao saudoso Leandro Henrique!',
     fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'u-said-i-do-vence-melhor-pareo-gavea-terca',
-    data: '2026-12-16',
-    titulo: 'U Said I Do volta após 8 meses e vence o melhor páreo da terça na Gávea',
-    texto:
-      'Que volta triunfal! Depois de oito meses longe das pistas, U Said I Do, criação do Haras Doce Vale e defensor do Stud Ad Victoriam, reapareceu nesta terça-feira (15/12) e venceu o terceiro páreo da Gávea, o melhor da reunião, nos 1.500 metros de grama, em 1min29s23. Com direção de Ruberlei Viana e preparo de Oberdan S. Pereira, o filho de Verrazano atropelou forte para superar Orvalho de Hermon, que formou a dupla, e Salto da Glória, o terceiro — e isso carregando 20 quilos a mais no reaparecimento!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'internauta-fatura-271-mil-pick-7-gavea',
-    data: '2026-12-16',
-    titulo: 'Aposta de R$ 63 vira R$ 271 mil: internauta fatura o Pick 7 da Gávea',
-    texto:
-      'Natal antecipado para um turfista inspirado! Com uma aposta de apenas R$ 63,00 feita pela internet, ele fez 6 pontos no Pick 7 da reunião de segunda-feira (14/12) na Gávea e levou R$ 271.459,40 da Acumulada Especial, que ainda contou com bonificação extra de R$ 149.362,03. Entre as cravas do bilhete vencedor estavam Ville Black Hill, Out Of Limits, Serramezzana e Nascar Race — uma combinação para entrar para a história da temporada carioca!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'quatro-joqueis-dobradinha-segunda-gavea',
-    data: '2026-12-16',
-    titulo: 'Noite dos dobros na Gávea: quatro jóqueis vencem dois páreos na segunda-feira',
-    texto:
-      'A noturna de segunda-feira (14/12) na Gávea foi dos jóqueis! Henderson Fernandes, líder da estatística com 65 vitórias, Wilkley Xavier, o segundo colocado com 58, o aprendiz Nathyel Martins e Carlos Lavor, vencedor da Prova Especial Troyanos, ganharam dois páreos cada um na reunião de nove carreiras. A jornada ainda movimentou R$ 848.961,62 em apostas, superando o domingo clássico — prova de que a segunda carioca segue fortíssima!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'gavea-abre-2027-dia-3-turfe-gaucho-janeiro',
-    data: '2026-12-16',
-    titulo: 'Agenda 2027 já tem data: Gávea abre o ano no dia 3 e o Cristal recebe o Turfe Gaúcho',
-    texto:
-      'Pode anotar na agenda, amante do turfe! A temporada 2027 começa no domingo, 3 de janeiro, na Gávea, com o GP Roger Guedon (G3) para potrancas e o GP José Buarque de Macedo (G3) para potros, ambos nos 1.600 metros de grama. De 15 a 17 de janeiro, o Hipódromo do Cristal, em Porto Alegre, recebe o Turfe Gaúcho, com a final do 58º GP Turfe Gaúcho no domingo (17), em 700 metros, para produtos de 2 anos inéditos — e no dia 24 a Gávea tem o GP Prefeitura da Cidade do Rio de Janeiro (G3), seletiva para o Latinoamericano de março, em Palermo!',
-    fonte: 'Raia Leve',
   },
 ];

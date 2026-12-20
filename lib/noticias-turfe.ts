@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'terra-roxa-goleia-gp-jose-bonifacio-coutinho-nogueira-cidade-jardim',
+    data: '2026-12-20',
+    titulo: 'Terra Roxa dá show e vence o GP José Bonifácio Coutinho Nogueira por dez corpos e meio',
+    texto:
+      'Que apresentação de gala em Cidade Jardim! Terra Roxa, potranca de 3 anos do Haras Fazenda Boa Vista, filha de Salto na Artemia, não tomou conhecimento das rivais no Grande Prêmio Presidente José Bonifácio Coutinho Nogueira (G2), nos 2.400 metros de grama encharcada, e cruzou o disco com dez corpos e meio de vantagem, em 2min37s03. Com Jeane Alves no dorso e preparo de Emerson Garcia, ela bateu a favorita Hall da Fama e conquistou a segunda vitória em seis saídas — a primeira em prova de Grupo!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'pivot-central-conquista-copa-dos-campeoes-cidade-jardim',
+    data: '2026-12-20',
+    titulo: 'Pivot Central volta em grande estilo e conquista a Copa dos Campeões em Cidade Jardim',
+    texto:
+      'Ele voltou — e voltou vencendo! Pivot Central, do Haras Fazenda Boa Vista, filho de Salto na Jinndah, faturou a Copa dos Campeões (G2), nos 2.000 metros de grama pesada de Cidade Jardim, em 2min08s73, com Jeane Alves e preparo de Emerson Garcia. Sem correr desde abril, quando defendeu o Brasil no Latino em Monterrico, o craque chegou à quinta vitória em apenas oito apresentações, escoltado por Kuarup e Open The Door!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'quero-te-mucho-bicampeao-gp-consagracao-cidade-jardim',
+    data: '2026-12-20',
+    titulo: 'Quero Te Mucho é bicampeão do GP Consagração em Cidade Jardim',
+    texto:
+      'Fundista de respeito! Quero Te Mucho, castanho de 7 anos do Haras Phillipson, filho de Going Somewhere na Gateaux, repetiu o feito de 2025 e venceu de novo o Grande Prêmio Consagração (G3), nos 2.800 metros de grama pesada, em 3min01s45, com Anderson Paiva e preparo de Vitor Barbosa. Foi a nona vitória em 23 saídas — a quarta em prova de Grupo, numa campanha que já tem até o GP São Paulo (G1) deste ano!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'favorita-da-lagoa-vence-classico-encerramento-cidade-jardim',
+    data: '2026-12-20',
+    titulo: 'Favorita da Lagoa vence o duelo de velocistas e fica com o Clássico Encerramento',
+    texto:
+      'Velocidade pura no encerramento paulista! Favorita da Lagoa, filha de Bold Start na Alegoria, criação do Haras Paraíso da Lagoa e defensora do Stud Legacy Five, travou um duelo eletrizante com Niamore desde a largada e levou a melhor no Clássico Encerramento, nos 1.200 metros de areia, em 1min09s58, com Anderson Paiva e preparo de Mauro Teixeira da Costa. Já são 13 vitórias em 33 apresentações para essa velocista incansável!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'haras-belmont-grande-leilao-fevereiro-sem-reservas',
     data: '2026-12-19',
     titulo: 'Haras Belmont anuncia grande leilão sem reservas em 11 de fevereiro',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'Prepare a torcida, porque o encerramento do ano em São Paulo promete! Neste sábado, Cidade Jardim recebe 10 páreos, das 13h30 às 17h55, com seis provas clássicas: na grama, o GP Consagração (G3, 2.800m), o GP José Bonifácio Coutinho Nogueira (G2, 2.400m) e a Copa dos Campeões (G2, 2.000m); na areia, os Clássicos Natal e Encerramento e a Prova Especial Profissionais do Turfe. Mesmo com a semana de chuvas fortes na capital, a expectativa da diretoria do JCSP é de um meeting daqueles!',
     fonte: 'Raia Leve',
-  },
-  {
-    id: 'cristal-fecha-2026-ultima-reuniao-hoje',
-    data: '2026-12-17',
-    titulo: 'Hoje tem despedida no Cristal: última reunião de 2026 no prado gaúcho',
-    texto:
-      'É dia de fechar o ano com chave de ouro em Porto Alegre! O Hipódromo do Cristal realiza nesta quinta-feira (17/12) a sua última reunião de 2026, a de número 2447, e o programa Turfe Em Alto Estilo, com Marcos Rizzon, Carlos Mathias Henz e Everaldo Alves, já analisou o retrospecto completo da jornada. Para quem ama o turfe gaúcho, é a chance de acompanhar a despedida da temporada antes da virada do ano!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'latino-2027-palermo-brasil-duas-vagas',
-    data: '2026-12-17',
-    titulo: 'Latino 2027 será em Palermo no dia 6 de março e o Brasil terá duas vagas',
-    texto:
-      'Anota aí, turfista: a OSAF confirmou o Hipódromo de Palermo, em Buenos Aires, como sede do Gran Premio Latinoamericano (G1) de 2027! A prova será no sábado, 6 de março, nos 2.100 metros de areia, para cavalos de 3 anos e mais idade, com bolsa de US$ 300 mil e campo máximo de 16 animais. O Brasil terá duas vagas e indica seus representantes até 31 de janeiro — Palermo recebe o Latino pela terceira vez, justamente no ano em que completa 150 anos!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'haras-sweet-carol-oferta-total-plantel-janeiro-apps',
-    data: '2026-12-17',
-    titulo: 'Haras Sweet Carol fará oferta total do plantel em 13 e 14 de janeiro com a APPS',
-    texto:
-      'Um leilão para entrar para a história! Nos dias 13 e 14 de janeiro de 2027, a partir das 20h, o Haras Sweet Carol fará a oferta total do seu plantel, com organização da APPS: animais em treinamento, potros das gerações 2025 e 2026 e reprodutoras. É o criatório que revelou craques de Grupo 1 como Persano, Oderich, Jorel, Night Of Rose e London Moon — o catálogo sai nos próximos dias e a transmissão será ao vivo pela TV Turfe Rio, TV Jockey São Paulo e internet!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'retrospectiva-classica-2026-podapostar-gavea',
-    data: '2026-12-17',
-    titulo: 'Retrospectiva Clássica 2026: podApostar revisita os 15 Grupos 1 da Gávea',
-    texto:
-      'Hora de rever um ano inesquecível! A 42ª edição do podApostar, o podcast do Jockey Club Brasileiro, foi ao ar nesta quarta-feira (16/12) com Juliana Dias e Victoria Mot recebendo André Cunha e André Rodrigues para a Retrospectiva Clássica, com todas as 15 provas de Grupo 1 disputadas na Gávea em 2026. O ponto alto foi o 94º Grande Prêmio Brasil, vencido por Zucca Baby, do Haras Doce Vale — e o programa ainda presta uma bonita homenagem ao saudoso Leandro Henrique!',
-    fonte: 'Jockey Club Brasileiro',
   },
 ];

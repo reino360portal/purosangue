@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'porque-te-calas-triplice-coroa-pernambuco-madalena',
+    data: '2026-12-21',
+    titulo: 'Porque Te Calas é a nova Tríplice Coroada de Pernambuco na Madalena',
+    texto:
+      'Tem rainha nova no turfe pernambucano! Porque Te Calas, filha de Molengão na Cave, criação do Haras Basano e defensora de Paulo Henrique Pereira, venceu com uma avenida de vantagem o Clássico Maurício de Nassau, nos 1.700 metros do Hipódromo da Madalena, em Recife, em 1min53s2, com A. Maciel e preparo de Marcio Lira Maciel. Como já tinha levado as duas primeiras etapas, em outubro e novembro, a potranca fechou a Tríplice Coroa de 2026 invicta na Madalena — só deu ela!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'uba-jorge-ricardo-recorde-13389-vitorias-gavea',
+    data: '2026-12-21',
+    titulo: 'Ubá vence na Gávea e Jorge Ricardo amplia o recorde mundial: 13.389 vitórias',
+    texto:
+      'Domingo histórico na Gávea! A tordilha Ubá, filha de Outstrip na Ekans, criação do Stud Eternamente Rio, largou e acabou no 5º páreo da reunião de domingo (20), nos 1.100 metros de areia macia, em 1min06s96. A vitória foi a primeira da potranca, a primeira também do treinador Marcelo Marcarian Cristófaro — e, de quebra, levou o lendário Jorge Ricardo à marca de 13.389 vitórias na carreira, ampliando o próprio recorde mundial!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'koran-vence-prova-especial-profissionais-turfe-cidade-jardim',
+    data: '2026-12-21',
+    titulo: 'Veterano Koran volta a vencer e leva a Prova Especial Profissionais do Turfe em Cidade Jardim',
+    texto:
+      'Aos 8 anos, ele segue afiado! Koran, filho de Hat Trick na Valsinha, criação do Haras Santa Rita da Serra e defensor do Haras Maria Aparecida, superou Zafar e faturou a Prova Especial Profissionais do Turfe, nos 1.200 metros de areia pesada de Cidade Jardim, em 1min09s87, com A. C. Silva e preparo de Emerson Garcia. Foi a nona vitória em 37 apresentações do velocista, todas em Cidade Jardim — e ele já tem até prova de Grupo 2 no currículo!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'la-laitiere-confirma-favoritismo-classico-natal-cidade-jardim',
+    data: '2026-12-21',
+    titulo: 'La Laitiére confirma o favoritismo e abre a festa vencendo o Clássico Natal',
+    texto:
+      'Ela abriu a reunião de encerramento paulista em grande estilo! La Laitiére, filha de War Secretary na Bekara, criação do Stud Magia e defensora do Stud Don Honório Py, confirmou o favoritismo e venceu o Clássico Natal, nos 1.900 metros de areia pesada de Cidade Jardim, em 1min57s8, com uma passagem espetacular por dentro na reta final, sob J. Bispo e preparo de Estanislau Petrochinski. Ghiacciata formou a dupla — e foi o quinto triunfo da égua mais velha do páreo, em 27 saídas!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'terra-roxa-goleia-gp-jose-bonifacio-coutinho-nogueira-cidade-jardim',
     data: '2026-12-20',
     titulo: 'Terra Roxa dá show e vence o GP José Bonifácio Coutinho Nogueira por dez corpos e meio',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'Que fim de semana dos pilotos na Gávea! No conjunto de programas de 13, 14 e 15 de dezembro, Wilkley Xavier e o aprendiz Nathyel Martins ganharam seis páreos cada um. Xavier, vice-líder da estatística com 59 vitórias, brilhou no dorso de Talento do Iguassu, no GP Linneo de Paula Machado (G1), e de Olympic Oman, no GP Almirante Tamandaré (G2); já Martins, a revelação da Escola de Profissionais do Turfe do JCB, chegou a 39 vitórias e subiu para a quarta colocação. Talento de sobra na raia carioca!',
     fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'una-cocagne-quarta-vitoria-classico-profissionais-turfe-cristal',
-    data: '2026-12-18',
-    titulo: 'Una Cocagne emenda a quarta vitória e fica com o Clássico Profissionais do Turfe no Cristal',
-    texto:
-      'Teve emoção até depois do disco no Cristal! No Clássico Profissionais do Turfe, nos 1.200 metros de areia, Nayara cruzou na frente, mas a Comissão de Corridas entendeu que ela prejudicou Una Cocagne na reta final e a distanciou para segundo. A vitória ficou com Una Cocagne, filha de Alpha, criação do Haras Di Cellius e propriedade de José Vecchio Filho, que marcou 1min13s20, com Marcelo Bruno Souza no dorso e preparo de C. A. Sagaz — a quarta vitória seguida da potranca de apenas 3 anos, a mais jovem do páreo!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'kempes-love-vence-classico-pinheiro-borda-cristal',
-    data: '2026-12-18',
-    titulo: 'De ponta a ponta: Kempes Love domina o Clássico Presidente José Pinheiro Borda no Cristal',
-    texto:
-      'Ninguém pegou o Kempes Love! No Clássico Presidente José Pinheiro Borda – Encerramento, nos 2.200 metros de areia do Cristal, o filho de Put It Back largou na frente e foi embora, inalcançável do partir ao disco, em 2min23s80. Criação do Haras Nijú e da Coudelaria Família Monteiro, defensor de Alberto J. Tiellet Miorim, com Jacob Garcia no comando e preparo de Elziar Santos, o cavalo de 6 anos se recuperou em grande estilo do quinto lugar no GP Paraná — e fechou a reunião gaúcha em festa!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'asas-loucas-fecha-ultima-reuniao-ano-cristal',
-    data: '2026-12-18',
-    titulo: 'Asas Loucas fecha a última reunião do ano no Cristal com vitória de ponta a ponta',
-    texto:
-      'A despedida de 2026 no prado gaúcho teve nome: Asas Loucas! A potranca do Stud La Luce, filha de Verrazano, venceu o 9º e último páreo da reunião de encerramento desta quinta-feira (17/12) no Cristal, sempre na ponta, em 1min15s40, com Marcelo Bruno Souza e preparo de Anderson S. Garcia. A jornada movimentou R$ 454.036,84 em apostas e o Pick 7 teve três acertadores, cada um levando R$ 21.666,66 — um fecho de ano daqueles para o turfe do Sul!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'turfe-paulista-encerra-2026-sabado-seis-classicas-cidade-jardim',
-    data: '2026-12-18',
-    titulo: 'Sábado de gala em Cidade Jardim: turfe paulista encerra 2026 com 6 provas clássicas',
-    texto:
-      'Prepare a torcida, porque o encerramento do ano em São Paulo promete! Neste sábado, Cidade Jardim recebe 10 páreos, das 13h30 às 17h55, com seis provas clássicas: na grama, o GP Consagração (G3, 2.800m), o GP José Bonifácio Coutinho Nogueira (G2, 2.400m) e a Copa dos Campeões (G2, 2.000m); na areia, os Clássicos Natal e Encerramento e a Prova Especial Profissionais do Turfe. Mesmo com a semana de chuvas fortes na capital, a expectativa da diretoria do JCSP é de um meeting daqueles!',
-    fonte: 'Raia Leve',
   },
 ];

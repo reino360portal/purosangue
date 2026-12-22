@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'olympic-orkut-vence-gp-encerramento-tablada-pelotas',
+    data: '2026-12-22',
+    titulo: 'Olympic Orkut conquista o GP Encerramento e fecha 2026 na Tablada, em Pelotas',
+    texto:
+      'Despedida em grande estilo no turfe gaúcho! Olympic Orkut, de 4 anos, filho de Verrazano na Our Charm, criação do Haras Regina e defensor da Coudelaria San Paolo, venceu o Grande Prêmio Encerramento, principal prova da última reunião do ano no Hipódromo da Tablada, em Pelotas, no domingo (20). Com V. Ferreira e preparo de C. A. Garcia, ele tomou conta da prova nos 150 metros finais, bateu Total Magic por 2 corpos e 1/4 e cravou 1min43s40 para a milha na areia!',
+    fonte: 'ABCPCC',
+  },
+  {
+    id: 'winstar-farm-vence-gp-sergio-paiva-madalena-recife',
+    data: '2026-12-22',
+    titulo: 'Winstar Farm emplaca a segunda seguida e leva o GP Sérgio Paiva na Madalena',
+    texto:
+      'Ele está tinindo no Recife! Winstar Farm, de 6 anos, filho de Verrazano na Point Taken, criação do Haras Fronteira e defensor do Stud Rancho Flash, conquistou o Grande Prêmio Sérgio Paiva, nos 2.000 metros de areia macia da Madalena, no sábado (19), na última reunião de 2026 do Jockey Club de Pernambuco. Com João Victor e preparo de M. L. Maciel, o castanho embalou rente aos paus na reta, passou por Trovão da Lagoa e venceu por cerca de 2 corpos e 3/4, em 2min13s10 — a segunda vitória clássica seguida, depois do GP Edísio Pereira!',
+    fonte: 'ABCPCC',
+  },
+  {
+    id: 'nucleo-terrestre-quarta-vitoria-seguida-gavea',
+    data: '2026-12-22',
+    titulo: 'Núcleo Terrestre atropela no fim, bate Day Champ e soma a quarta vitória seguida na Gávea',
+    texto:
+      'Que fase do alazão! Núcleo Terrestre, filho de Hofburg na Bella Vida, criação do Haras Santa Maria de Araras e defensor de Clodoaldo Griep de Lima, abriu a noturna de segunda-feira (21) na Gávea vencendo o 1º páreo, nos 1.400 metros de areia macia, em 1min25s59, com Antônio Queiroz e preparo de Mauricio Chaves. Day Champ liderou quase todo o percurso, mas Núcleo Terrestre avançou nos metros finais e garantiu a quarta vitória consecutiva — sequência que já vinha de julho, novembro e do início de dezembro!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'one-way-ticket-confirma-favoritismo-premio-feliz-natal-gavea',
+    data: '2026-12-22',
+    titulo: 'One Way Ticket confirma o favoritismo e vence o Prêmio Feliz Natal na Gávea',
+    texto:
+      'Favorita não deu chance na despedida da noite carioca! One Way Ticket, de 4 anos, filha de Hofburg na Rescue Force, criação e propriedade do Haras Santa Maria de Araras, venceu o 9º páreo de segunda-feira (21) na Gávea, o Prêmio Feliz Natal, nos 1.200 metros de areia macia, em 1min13s42. A condução foi do aprendiz Nathyel Martins, que segue no top 5 da estatística carioca, com Jack Sparrow formando a dupla — um Natal ainda mais feliz para a equipe do Araras!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'porque-te-calas-triplice-coroa-pernambuco-madalena',
     data: '2026-12-21',
     titulo: 'Porque Te Calas é a nova Tríplice Coroada de Pernambuco na Madalena',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'Velocidade pura no encerramento paulista! Favorita da Lagoa, filha de Bold Start na Alegoria, criação do Haras Paraíso da Lagoa e defensora do Stud Legacy Five, travou um duelo eletrizante com Niamore desde a largada e levou a melhor no Clássico Encerramento, nos 1.200 metros de areia, em 1min09s58, com Anderson Paiva e preparo de Mauro Teixeira da Costa. Já são 13 vitórias em 33 apresentações para essa velocista incansável!',
     fonte: 'Raia Leve',
-  },
-  {
-    id: 'haras-belmont-grande-leilao-fevereiro-sem-reservas',
-    data: '2026-12-19',
-    titulo: 'Haras Belmont anuncia grande leilão sem reservas em 11 de fevereiro',
-    texto:
-      'Um dos criatórios mais vitoriosos do país vai abrir as porteiras para o mercado! O Haras Belmont, com 82 anos de tradição e 10 vitórias de Grupo 1 nos últimos 30 meses, fará um grande leilão sem reservas no dia 11 de fevereiro, às 20h, com transmissão pela TV e internet: serão todos os produtos das gerações 2025 e 2026 e todas as reprodutoras, inclusive a lendária Rainha Pioneira, maior ganhadora clássica do Uruguai. O catálogo sai no início de janeiro, o pré-lance começa em 3 de fevereiro e a live da TBS será no dia 7 — oportunidade rara para quem sonha com genética de Grupo 1!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'pelotas-reuniao-encerramento-domingo-tablada',
-    data: '2026-12-19',
-    titulo: 'Domingo de despedida em Pelotas: Tablada fecha 2026 com o GP Encerramento',
-    texto:
-      'O turfe gaúcho tem mais uma festa neste fim de semana! Neste domingo (20), o Jockey Club de Pelotas realiza a sua reunião de encerramento de 2026 no Hipódromo da Tablada, com 5 páreos em pista de areia, das 14h30 às 18h10. O destaque é o Grande Prêmio Encerramento, nos 1.600 metros, às 17h10, para produtos de 3 anos e mais idade, com sete concorrentes no campo — e o melhor: entrada e estacionamento gratuitos, com praça de alimentação para toda a família!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'uirapuru-recordista-gavea-exportado',
-    data: '2026-12-19',
-    titulo: 'Recordista da Gávea, o tordilho Uirapuru é exportado',
-    texto:
-      'O turfe brasileiro se despede de mais um craque! Uirapuru, o tordilho do Stud Eternamente Rio que encantou a Gávea com vitórias fáceis e autoridade de sobra, foi exportado, segundo a ABCPCC. A despedida dele das pistas cariocas foi em grande estilo: na última apresentação, ele cravou a marca recorde dos 1.500 metros na Gávea — um nome que fica para sempre na história do hipódromo carioca!',
-    fonte: 'ABCPCC',
-  },
-  {
-    id: 'wilkley-xavier-nathyel-martins-seis-vitorias-gavea',
-    data: '2026-12-19',
-    titulo: 'Show dos jóqueis na Gávea: Wilkley Xavier e Nathyel Martins vencem seis páreos cada',
-    texto:
-      'Que fim de semana dos pilotos na Gávea! No conjunto de programas de 13, 14 e 15 de dezembro, Wilkley Xavier e o aprendiz Nathyel Martins ganharam seis páreos cada um. Xavier, vice-líder da estatística com 59 vitórias, brilhou no dorso de Talento do Iguassu, no GP Linneo de Paula Machado (G1), e de Olympic Oman, no GP Almirante Tamandaré (G2); já Martins, a revelação da Escola de Profissionais do Turfe do JCB, chegou a 39 vitórias e subiu para a quarta colocação. Talento de sobra na raia carioca!',
-    fonte: 'Jockey Club Brasileiro',
   },
 ];

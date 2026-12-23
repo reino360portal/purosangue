@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'intelectual-exportado-emirados-decimo-derby-paulista',
+    data: '2026-12-23',
+    titulo: 'Intelectual é exportado para os Emirados e vira o 10º vencedor do Derby Paulista vendido em 11 anos',
+    texto:
+      'O Brasil segue exportando craques! Intelectual, filho de Sangarius na Zuzu Bem, criação do Haras Old Friends e defensor do Stud Orit, vencedor do Derby Paulista (G1) em novembro, em Cidade Jardim, deve prosseguir a campanha nos Emirados Árabes Unidos. Ele é o décimo ganhador do Derby paulista exportado nos últimos 11 anos — prova de que a clássica milha e meia de São Paulo segue como uma das maiores vitrines do turfe brasileiro para o mundo!',
+    fonte: 'ABCPCC',
+  },
+  {
+    id: 'tbs-renova-patrocinio-copa-precocidade-velocidade-2027',
+    data: '2026-12-23',
+    titulo: 'TBS renova o patrocínio e a Copa Precocidade e Velocidade 2027 já tem parceira confirmada',
+    texto:
+      'Boa notícia para a nova geração! A TBS International confirmou que volta a patrocinar, em 2027, a Copa Precocidade e Velocidade da ABCPCC, a prova de maior dotação para produtos de 2 anos em toda a América do Sul. Parceira do projeto desde os primeiros passos, a agência reafirma o apoio a uma disputa que estimula criadores, proprietários e profissionais e ajuda a revelar os velocistas do futuro!',
+    fonte: 'ABCPCC',
+  },
+  {
+    id: 'jcb-libera-entrada-animais-parana-janeiro-2027',
+    data: '2026-12-23',
+    titulo: 'JCB volta a receber animais de haras do Paraná a partir de 1º de janeiro',
+    texto:
+      'Portas reabrindo na Gávea! A Comissão de Corridas do Jockey Club Brasileiro autorizou, a partir de 1º de janeiro de 2027, a entrada de animais vindos de haras e criatórios do Paraná, tanto no hipódromo quanto nos Centros de Treinamento. Para entrar, cada cavalo precisará apresentar dois exames negativos de Anemia Infecciosa Equina (AIE), com intervalo mínimo de 30 dias entre as coletas — a medida, publicada no Boletim Oficial nº 196, revoga a proibição temporária que estava em vigor desde outubro!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'wilkley-xavier-nathyel-martins-dominio-gavea-estatistica',
+    data: '2026-12-23',
+    titulo: 'Wilkley Xavier e Nathyel Martins dominam de novo a semana e esquentam a estatística da Gávea',
+    texto:
+      'A briga pelo título promete pegar fogo em 2027! Nas reuniões de domingo (20) e segunda (21) na Gávea, Wilkley Xavier brilhou com Agora Vai, Great Family e Une Chanson e chegou a 62 vitórias, na vice-liderança, só cinco atrás do líder Henderson Fernandes, que soma 67. Logo atrás, o aprendiz Nathyel Martins, revelação da Escola de Profissionais do JCB, venceu com Uriah Lius, Usyk Oleksandr e One Way Ticket, alcançou 42 triunfos e segue firme no quarto posto!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
     id: 'olympic-orkut-vence-gp-encerramento-tablada-pelotas',
     data: '2026-12-22',
     titulo: 'Olympic Orkut conquista o GP Encerramento e fecha 2026 na Tablada, em Pelotas',
@@ -72,38 +104,6 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     titulo: 'La Laitiére confirma o favoritismo e abre a festa vencendo o Clássico Natal',
     texto:
       'Ela abriu a reunião de encerramento paulista em grande estilo! La Laitiére, filha de War Secretary na Bekara, criação do Stud Magia e defensora do Stud Don Honório Py, confirmou o favoritismo e venceu o Clássico Natal, nos 1.900 metros de areia pesada de Cidade Jardim, em 1min57s8, com uma passagem espetacular por dentro na reta final, sob J. Bispo e preparo de Estanislau Petrochinski. Ghiacciata formou a dupla — e foi o quinto triunfo da égua mais velha do páreo, em 27 saídas!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'terra-roxa-goleia-gp-jose-bonifacio-coutinho-nogueira-cidade-jardim',
-    data: '2026-12-20',
-    titulo: 'Terra Roxa dá show e vence o GP José Bonifácio Coutinho Nogueira por dez corpos e meio',
-    texto:
-      'Que apresentação de gala em Cidade Jardim! Terra Roxa, potranca de 3 anos do Haras Fazenda Boa Vista, filha de Salto na Artemia, não tomou conhecimento das rivais no Grande Prêmio Presidente José Bonifácio Coutinho Nogueira (G2), nos 2.400 metros de grama encharcada, e cruzou o disco com dez corpos e meio de vantagem, em 2min37s03. Com Jeane Alves no dorso e preparo de Emerson Garcia, ela bateu a favorita Hall da Fama e conquistou a segunda vitória em seis saídas — a primeira em prova de Grupo!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'pivot-central-conquista-copa-dos-campeoes-cidade-jardim',
-    data: '2026-12-20',
-    titulo: 'Pivot Central volta em grande estilo e conquista a Copa dos Campeões em Cidade Jardim',
-    texto:
-      'Ele voltou — e voltou vencendo! Pivot Central, do Haras Fazenda Boa Vista, filho de Salto na Jinndah, faturou a Copa dos Campeões (G2), nos 2.000 metros de grama pesada de Cidade Jardim, em 2min08s73, com Jeane Alves e preparo de Emerson Garcia. Sem correr desde abril, quando defendeu o Brasil no Latino em Monterrico, o craque chegou à quinta vitória em apenas oito apresentações, escoltado por Kuarup e Open The Door!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'quero-te-mucho-bicampeao-gp-consagracao-cidade-jardim',
-    data: '2026-12-20',
-    titulo: 'Quero Te Mucho é bicampeão do GP Consagração em Cidade Jardim',
-    texto:
-      'Fundista de respeito! Quero Te Mucho, castanho de 7 anos do Haras Phillipson, filho de Going Somewhere na Gateaux, repetiu o feito de 2025 e venceu de novo o Grande Prêmio Consagração (G3), nos 2.800 metros de grama pesada, em 3min01s45, com Anderson Paiva e preparo de Vitor Barbosa. Foi a nona vitória em 23 saídas — a quarta em prova de Grupo, numa campanha que já tem até o GP São Paulo (G1) deste ano!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'favorita-da-lagoa-vence-classico-encerramento-cidade-jardim',
-    data: '2026-12-20',
-    titulo: 'Favorita da Lagoa vence o duelo de velocistas e fica com o Clássico Encerramento',
-    texto:
-      'Velocidade pura no encerramento paulista! Favorita da Lagoa, filha de Bold Start na Alegoria, criação do Haras Paraíso da Lagoa e defensora do Stud Legacy Five, travou um duelo eletrizante com Niamore desde a largada e levou a melhor no Clássico Encerramento, nos 1.200 metros de areia, em 1min09s58, com Anderson Paiva e preparo de Mauro Teixeira da Costa. Já são 13 vitórias em 33 apresentações para essa velocista incansável!',
     fonte: 'Raia Leve',
   },
 ];

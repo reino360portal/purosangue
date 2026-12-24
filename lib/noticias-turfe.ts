@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'luiz-esteves-lucas-dantas-reis-empate-ranking-treinadores-gavea',
+    data: '2026-12-24',
+    titulo: 'Empate na ponta: Luiz Esteves e Lucas Dantas Reis dividem a liderança dos treinadores na Gávea',
+    texto:
+      'Que disputa boa entre gerações no turfe carioca! Com 47 vitórias cada em praticamente seis meses de estatística, o consagrado Luiz Esteves e a revelação Lucas Dantas Reis, filho do tricampeão Leonardo Reis, estão empatados na liderança do ranking de treinadores da Gávea. Esteves leva vantagem no aproveitamento e tem o plantel clássico mais forte, mas Lucas vem colado semana após semana — e, logo atrás, Adélcio Menegolo aparece em terceiro, com 32 triunfos!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'chapa-2-vence-eleicao-conselho-jockey-club-pelotas',
+    data: '2026-12-24',
+    titulo: 'Chapa 2 vence por 51 a 37 a eleição do Conselho Deliberativo do Jockey Club de Pelotas',
+    texto:
+      'Noite de decisão na Tablada! A Chapa 2, dos proponentes Willibaldo Hellwig e Denis da Silva Lopes, venceu a eleição para o Conselho Deliberativo do Jockey Club de Pelotas, realizada na terça-feira (22), com 51 votos contra 37 da Chapa 1, de Fábio da Silva Borba. Os eleitos — 30 conselheiros efetivos e 10 suplentes — terão mandato de 23 de dezembro de 2026 a 30 de junho de 2028, e caberá ao novo Conselho escolher a presidência e a vice da Diretoria Executiva!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'cristal-reajusta-premios-ate-16-por-cento-temporada-2027',
+    data: '2026-12-24',
+    titulo: 'Cristal reajusta os prêmios em até 16% e valoriza os proprietários para a temporada 2027',
+    texto:
+      'Presente de Natal para o turfe gaúcho! O Jockey Club do Rio Grande do Sul anunciou que todas as categorias do Hipódromo do Cristal terão aumento de 15% a 16,10% no prêmio ao proprietário do vencedor em 2027, já valendo nas primeiras reuniões do ano. Nas provas clássicas, o valor sobe de R$ 8.800 para R$ 10.200; os páreos de 2 anos passam a pagar R$ 7.600, e os de 4 anos e mais e os claiming chegam a R$ 5.300 — mais atratividade para proprietários, criadores e profissionais!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'turfista-leva-93-mil-betting-4ex-gavea-natal',
+    data: '2026-12-24',
+    titulo: 'Turfista antecipa o Natal e fatura sozinho mais de R$ 93 mil no Betting 4EX da Gávea',
+    texto:
+      'O Natal chegou mais cedo em Caxias! Um apostador da Agência Bar – Vila São Luiz transformou uma aposta de R$ 576 em R$ 93.868 ao acertar sozinho o Betting 4 EX da reunião noturna de segunda-feira (21), na Gávea. A combinação vencedora passou por Usyk Oleksandr, Une Chanson, Village People e One Way Ticket, que resistiu aos ataques de Jack Sparrow na prova de fechamento — que fim de ano feliz para esse turfista!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
     id: 'intelectual-exportado-emirados-decimo-derby-paulista',
     data: '2026-12-23',
     titulo: 'Intelectual é exportado para os Emirados e vira o 10º vencedor do Derby Paulista vendido em 11 anos',
@@ -72,38 +104,6 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     titulo: 'One Way Ticket confirma o favoritismo e vence o Prêmio Feliz Natal na Gávea',
     texto:
       'Favorita não deu chance na despedida da noite carioca! One Way Ticket, de 4 anos, filha de Hofburg na Rescue Force, criação e propriedade do Haras Santa Maria de Araras, venceu o 9º páreo de segunda-feira (21) na Gávea, o Prêmio Feliz Natal, nos 1.200 metros de areia macia, em 1min13s42. A condução foi do aprendiz Nathyel Martins, que segue no top 5 da estatística carioca, com Jack Sparrow formando a dupla — um Natal ainda mais feliz para a equipe do Araras!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'porque-te-calas-triplice-coroa-pernambuco-madalena',
-    data: '2026-12-21',
-    titulo: 'Porque Te Calas é a nova Tríplice Coroada de Pernambuco na Madalena',
-    texto:
-      'Tem rainha nova no turfe pernambucano! Porque Te Calas, filha de Molengão na Cave, criação do Haras Basano e defensora de Paulo Henrique Pereira, venceu com uma avenida de vantagem o Clássico Maurício de Nassau, nos 1.700 metros do Hipódromo da Madalena, em Recife, em 1min53s2, com A. Maciel e preparo de Marcio Lira Maciel. Como já tinha levado as duas primeiras etapas, em outubro e novembro, a potranca fechou a Tríplice Coroa de 2026 invicta na Madalena — só deu ela!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'uba-jorge-ricardo-recorde-13389-vitorias-gavea',
-    data: '2026-12-21',
-    titulo: 'Ubá vence na Gávea e Jorge Ricardo amplia o recorde mundial: 13.389 vitórias',
-    texto:
-      'Domingo histórico na Gávea! A tordilha Ubá, filha de Outstrip na Ekans, criação do Stud Eternamente Rio, largou e acabou no 5º páreo da reunião de domingo (20), nos 1.100 metros de areia macia, em 1min06s96. A vitória foi a primeira da potranca, a primeira também do treinador Marcelo Marcarian Cristófaro — e, de quebra, levou o lendário Jorge Ricardo à marca de 13.389 vitórias na carreira, ampliando o próprio recorde mundial!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'koran-vence-prova-especial-profissionais-turfe-cidade-jardim',
-    data: '2026-12-21',
-    titulo: 'Veterano Koran volta a vencer e leva a Prova Especial Profissionais do Turfe em Cidade Jardim',
-    texto:
-      'Aos 8 anos, ele segue afiado! Koran, filho de Hat Trick na Valsinha, criação do Haras Santa Rita da Serra e defensor do Haras Maria Aparecida, superou Zafar e faturou a Prova Especial Profissionais do Turfe, nos 1.200 metros de areia pesada de Cidade Jardim, em 1min09s87, com A. C. Silva e preparo de Emerson Garcia. Foi a nona vitória em 37 apresentações do velocista, todas em Cidade Jardim — e ele já tem até prova de Grupo 2 no currículo!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'la-laitiere-confirma-favoritismo-classico-natal-cidade-jardim',
-    data: '2026-12-21',
-    titulo: 'La Laitiére confirma o favoritismo e abre a festa vencendo o Clássico Natal',
-    texto:
-      'Ela abriu a reunião de encerramento paulista em grande estilo! La Laitiére, filha de War Secretary na Bekara, criação do Stud Magia e defensora do Stud Don Honório Py, confirmou o favoritismo e venceu o Clássico Natal, nos 1.900 metros de areia pesada de Cidade Jardim, em 1min57s8, com uma passagem espetacular por dentro na reta final, sob J. Bispo e preparo de Estanislau Petrochinski. Ghiacciata formou a dupla — e foi o quinto triunfo da égua mais velha do páreo, em 27 saídas!',
     fonte: 'Raia Leve',
   },
 ];

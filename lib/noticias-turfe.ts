@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'jcb-encerra-2026-tres-reunioes-25-pareos-gavea',
+    data: '2026-12-25',
+    titulo: 'JCB encerra 2026 com três reuniões e 25 páreos na Gávea',
+    texto:
+      'Enquanto os hipódromos coirmãos descansam depois do Natal, a Gávea acelera até o fim do ano! O Jockey Club Brasileiro formou três programas — domingo (27), segunda (28) e terça (29), somando 25 páreos — com o domingo todo na grama, a partir das 15h35. E a briga da estatística segue quente: Henderson Fernandes lidera com 67 vitórias, Wilkley Xavier vem logo atrás com 62 e João Victor aparece em terceiro, com 43 — na Gávea, o turfe não para!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'veil-vence-ponta-a-ponta-estreia-gulfstream-park',
+    data: '2026-12-25',
+    titulo: 'Veil vence de ponta a ponta na estreia em Gulfstream Park, nos Estados Unidos',
+    texto:
+      'Égua brasileira brilhando lá fora! Veil, criação de Marcio Cezar Stanicki e campeã dos GPs Henrique Possolo, na Gávea, e OSAF, em Cidade Jardim, ambos de G1, estreou com vitória no turfe americano nesta quinta-feira (24), em Gulfstream Park. Favorita, a filha de Can The Man na Vestida de Noiva dominou os 1.700 metros na grama desde a largada, com John Velazquez no comando e preparo de H. Graham Motion, cravando 1min40s17 para a parceria Team Valor International e Cayton Park Stud!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'canal-tv-jockey-jcsp-volta-youtube',
+    data: '2026-12-25',
+    titulo: 'Canal da TV Jockey, do Jockey Club de São Paulo, está de volta ao YouTube',
+    texto:
+      'Boa notícia para quem acompanha Cidade Jardim de casa! O canal oficial da TV Jockey, do Jockey Club de São Paulo, voltou ao ar no YouTube depois que a plataforma, numa segunda análise, concluiu que o canal não viola os Termos de Serviço. O canal, com cerca de 10 mil inscritos, havia sido desativado na segunda-feira (21) por suposto spam — agora os turfistas reencontram os vídeos dos páreos e as transmissões normalmente!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'politica-afasta-maiores-proprietarios-derby-club-sobralense',
+    data: '2026-12-25',
+    titulo: 'Política afasta os maiores proprietários e ameaça o turfe do Derby Club Sobralense, no Ceará',
+    texto:
+      'Sinal de alerta no sertão cearense! Com 134 anos de história, o Derby Club Sobralense está ficando praticamente sem cavalos: em protesto contra o grupo que comanda a instituição há décadas, os maiores studs locais estão retirando seus animais — o Stud Rancho Flash e o Stud Parente Sobral embarcam para Recife e o Rio de Janeiro, e o Stud Sampaio desistiu de retornar. Sem plantel, a programação regular e até a escola de jóqueis correm risco, e treinadores e jóqueis da casa vivem dias de incerteza!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'luiz-esteves-lucas-dantas-reis-empate-ranking-treinadores-gavea',
     data: '2026-12-24',
     titulo: 'Empate na ponta: Luiz Esteves e Lucas Dantas Reis dividem a liderança dos treinadores na Gávea',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'A briga pelo título promete pegar fogo em 2027! Nas reuniões de domingo (20) e segunda (21) na Gávea, Wilkley Xavier brilhou com Agora Vai, Great Family e Une Chanson e chegou a 62 vitórias, na vice-liderança, só cinco atrás do líder Henderson Fernandes, que soma 67. Logo atrás, o aprendiz Nathyel Martins, revelação da Escola de Profissionais do JCB, venceu com Uriah Lius, Usyk Oleksandr e One Way Ticket, alcançou 42 triunfos e segue firme no quarto posto!',
     fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'olympic-orkut-vence-gp-encerramento-tablada-pelotas',
-    data: '2026-12-22',
-    titulo: 'Olympic Orkut conquista o GP Encerramento e fecha 2026 na Tablada, em Pelotas',
-    texto:
-      'Despedida em grande estilo no turfe gaúcho! Olympic Orkut, de 4 anos, filho de Verrazano na Our Charm, criação do Haras Regina e defensor da Coudelaria San Paolo, venceu o Grande Prêmio Encerramento, principal prova da última reunião do ano no Hipódromo da Tablada, em Pelotas, no domingo (20). Com V. Ferreira e preparo de C. A. Garcia, ele tomou conta da prova nos 150 metros finais, bateu Total Magic por 2 corpos e 1/4 e cravou 1min43s40 para a milha na areia!',
-    fonte: 'ABCPCC',
-  },
-  {
-    id: 'winstar-farm-vence-gp-sergio-paiva-madalena-recife',
-    data: '2026-12-22',
-    titulo: 'Winstar Farm emplaca a segunda seguida e leva o GP Sérgio Paiva na Madalena',
-    texto:
-      'Ele está tinindo no Recife! Winstar Farm, de 6 anos, filho de Verrazano na Point Taken, criação do Haras Fronteira e defensor do Stud Rancho Flash, conquistou o Grande Prêmio Sérgio Paiva, nos 2.000 metros de areia macia da Madalena, no sábado (19), na última reunião de 2026 do Jockey Club de Pernambuco. Com João Victor e preparo de M. L. Maciel, o castanho embalou rente aos paus na reta, passou por Trovão da Lagoa e venceu por cerca de 2 corpos e 3/4, em 2min13s10 — a segunda vitória clássica seguida, depois do GP Edísio Pereira!',
-    fonte: 'ABCPCC',
-  },
-  {
-    id: 'nucleo-terrestre-quarta-vitoria-seguida-gavea',
-    data: '2026-12-22',
-    titulo: 'Núcleo Terrestre atropela no fim, bate Day Champ e soma a quarta vitória seguida na Gávea',
-    texto:
-      'Que fase do alazão! Núcleo Terrestre, filho de Hofburg na Bella Vida, criação do Haras Santa Maria de Araras e defensor de Clodoaldo Griep de Lima, abriu a noturna de segunda-feira (21) na Gávea vencendo o 1º páreo, nos 1.400 metros de areia macia, em 1min25s59, com Antônio Queiroz e preparo de Mauricio Chaves. Day Champ liderou quase todo o percurso, mas Núcleo Terrestre avançou nos metros finais e garantiu a quarta vitória consecutiva — sequência que já vinha de julho, novembro e do início de dezembro!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'one-way-ticket-confirma-favoritismo-premio-feliz-natal-gavea',
-    data: '2026-12-22',
-    titulo: 'One Way Ticket confirma o favoritismo e vence o Prêmio Feliz Natal na Gávea',
-    texto:
-      'Favorita não deu chance na despedida da noite carioca! One Way Ticket, de 4 anos, filha de Hofburg na Rescue Force, criação e propriedade do Haras Santa Maria de Araras, venceu o 9º páreo de segunda-feira (21) na Gávea, o Prêmio Feliz Natal, nos 1.200 metros de areia macia, em 1min13s42. A condução foi do aprendiz Nathyel Martins, que segue no top 5 da estatística carioca, com Jack Sparrow formando a dupla — um Natal ainda mais feliz para a equipe do Araras!',
-    fonte: 'Raia Leve',
   },
 ];

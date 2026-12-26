@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'gp-turfe-gaucho-janeiro-2027-cristal-apresentacao-eliminatorias-final',
+    data: '2026-12-26',
+    titulo: 'GP Turfe Gaúcho abre 2027 no Cristal: apresentação dia 15, eliminatórias dia 16 e final dia 17 de janeiro',
+    texto:
+      'O ano novo já começa em ritmo de cancha reta! Um dos primeiros grandes eventos de 2027 será o GP Turfe Gaúcho, no Hipódromo do Cristal: apresentação dos animais no dia 15 de janeiro, eliminatórias no dia 16 e a grande final no dia 17, nos eletrizantes 700 metros em linha reta. Foram compradas 30 cotas, por pelo menos 25 criadores e proprietários, e o Haras Rio Iguassu chega como tricampeão da prova, título conquistado com Twist do Iguassu — promessa de um encontro inesquecível entre a cancha reta e um dos hipódromos mais tradicionais do país!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'haras-alves-teixeira-decimo-leilao-6-marco-2027',
+    data: '2026-12-26',
+    titulo: 'Haras Alves Teixeira convida para o seu 10º Leilão, dia 6 de março, em Santo Augusto (RS)',
+    texto:
+      'Anote na agenda, turfista! O Haras Alves Teixeira, criador de Eletrizante Dollar — ganhador do GP Major Suckow (G1) e recordista dos 1.000 metros na Gávea — realiza seu 10º Leilão no dia 6 de março de 2027, sábado, às 12h, no próprio haras, em Santo Augusto (RS). Serão 33 produtos da geração 2025, 19 fêmeas e 14 machos, com pré-lance aberto em 27 de fevereiro e organização da Agência TBS!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'stud-hulk-leilao-oferta-total-plantel-31-marco',
+    data: '2026-12-26',
+    titulo: 'Stud Hulk anuncia leilão com oferta total do plantel para 31 de março',
+    texto:
+      'Oferta rara no mercado! O Stud Hulk marcou para 31 de março, quarta-feira, às 20h, o leilão com oferta total do seu plantel, apresentando reprodutoras e as gerações 2025 e 2026. É a chance de adquirir genética de uma das fardas mais conhecidas do turfe nacional, com transmissão pela TV Turfe (Rio) e pela internet para turfistas de todo o Brasil!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'haras-niju-sexto-leilao-anual-17-abril-2027-bage',
+    data: '2026-12-26',
+    titulo: 'Haras Nijú marca o seu 6º Leilão Anual para 17 de abril de 2027, em Bagé (RS)',
+    texto:
+      'Bagé já se prepara para mais uma grande festa do turfe! O Haras Nijú convida criadores, proprietários e amigos para o seu 6º Leilão Anual, no dia 17 de abril de 2027, sábado, às 12h, no próprio haras, em Bagé (RS). Tradição, boa criação e aquele clima de encontro entre turfistas que só a fronteira gaúcha sabe fazer!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'jcb-encerra-2026-tres-reunioes-25-pareos-gavea',
     data: '2026-12-25',
     titulo: 'JCB encerra 2026 com três reuniões e 25 páreos na Gávea',
@@ -72,38 +104,6 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     titulo: 'Turfista antecipa o Natal e fatura sozinho mais de R$ 93 mil no Betting 4EX da Gávea',
     texto:
       'O Natal chegou mais cedo em Caxias! Um apostador da Agência Bar – Vila São Luiz transformou uma aposta de R$ 576 em R$ 93.868 ao acertar sozinho o Betting 4 EX da reunião noturna de segunda-feira (21), na Gávea. A combinação vencedora passou por Usyk Oleksandr, Une Chanson, Village People e One Way Ticket, que resistiu aos ataques de Jack Sparrow na prova de fechamento — que fim de ano feliz para esse turfista!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'intelectual-exportado-emirados-decimo-derby-paulista',
-    data: '2026-12-23',
-    titulo: 'Intelectual é exportado para os Emirados e vira o 10º vencedor do Derby Paulista vendido em 11 anos',
-    texto:
-      'O Brasil segue exportando craques! Intelectual, filho de Sangarius na Zuzu Bem, criação do Haras Old Friends e defensor do Stud Orit, vencedor do Derby Paulista (G1) em novembro, em Cidade Jardim, deve prosseguir a campanha nos Emirados Árabes Unidos. Ele é o décimo ganhador do Derby paulista exportado nos últimos 11 anos — prova de que a clássica milha e meia de São Paulo segue como uma das maiores vitrines do turfe brasileiro para o mundo!',
-    fonte: 'ABCPCC',
-  },
-  {
-    id: 'tbs-renova-patrocinio-copa-precocidade-velocidade-2027',
-    data: '2026-12-23',
-    titulo: 'TBS renova o patrocínio e a Copa Precocidade e Velocidade 2027 já tem parceira confirmada',
-    texto:
-      'Boa notícia para a nova geração! A TBS International confirmou que volta a patrocinar, em 2027, a Copa Precocidade e Velocidade da ABCPCC, a prova de maior dotação para produtos de 2 anos em toda a América do Sul. Parceira do projeto desde os primeiros passos, a agência reafirma o apoio a uma disputa que estimula criadores, proprietários e profissionais e ajuda a revelar os velocistas do futuro!',
-    fonte: 'ABCPCC',
-  },
-  {
-    id: 'jcb-libera-entrada-animais-parana-janeiro-2027',
-    data: '2026-12-23',
-    titulo: 'JCB volta a receber animais de haras do Paraná a partir de 1º de janeiro',
-    texto:
-      'Portas reabrindo na Gávea! A Comissão de Corridas do Jockey Club Brasileiro autorizou, a partir de 1º de janeiro de 2027, a entrada de animais vindos de haras e criatórios do Paraná, tanto no hipódromo quanto nos Centros de Treinamento. Para entrar, cada cavalo precisará apresentar dois exames negativos de Anemia Infecciosa Equina (AIE), com intervalo mínimo de 30 dias entre as coletas — a medida, publicada no Boletim Oficial nº 196, revoga a proibição temporária que estava em vigor desde outubro!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'wilkley-xavier-nathyel-martins-dominio-gavea-estatistica',
-    data: '2026-12-23',
-    titulo: 'Wilkley Xavier e Nathyel Martins dominam de novo a semana e esquentam a estatística da Gávea',
-    texto:
-      'A briga pelo título promete pegar fogo em 2027! Nas reuniões de domingo (20) e segunda (21) na Gávea, Wilkley Xavier brilhou com Agora Vai, Great Family e Une Chanson e chegou a 62 vitórias, na vice-liderança, só cinco atrás do líder Henderson Fernandes, que soma 67. Logo atrás, o aprendiz Nathyel Martins, revelação da Escola de Profissionais do JCB, venceu com Uriah Lius, Usyk Oleksandr e One Way Ticket, alcançou 42 triunfos e segue firme no quarto posto!',
     fonte: 'Jockey Club Brasileiro',
   },
 ];

@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'bernardo-pinheiro-hat-trick-jebel-ali-aiglemont-sensatiable-awesome-fleet',
+    data: '2026-12-27',
+    titulo: 'Bernardo Pinheiro faz hat trick em Jebel Ali com Aiglemont, Sensatiable e Awesome Fleet',
+    texto:
+      'Tarde de gala do Brasil nos Emirados Árabes! Neste sábado (26), o jóquei brasileiro Bernardo Pinheiro levantou três páreos no hipódromo de Jebel Ali, em Dubai, defendendo a farda do Sheikh Hamdan bin Mohammed: abriu a série com Aiglemont na Al Huzaifa Cup, nos 1.000 metros (59s90), seguiu com a égua Sensatiable nos 1.600 metros (1min40s26) e fechou a trinca com Awesome Fleet, também nos 1.600 (1min38s98). É o turfe brasileiro brilhando no deserto!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'havana-cigar-bravefield-vence-handicap-sha-tin-hong-kong',
+    data: '2026-12-27',
+    titulo: 'Brasileiro Havana Cigar (Bravefield) vence handicap de US$ 400 mil em Sha Tin, Hong Kong',
+    texto:
+      'Tem brasileiro vencendo do outro lado do mundo! Havana Cigar — ganhador do GP Derby Paulista (G1) de 2025 e que em Hong Kong corre com o nome de Bravefield — conquistou neste sábado (26) a sua primeira vitória no turfe asiático: levou o Erica Handicap, classe 2, nos 2.000 metros de grama de Sha Tin, com dotação de US$ 400 mil. Com a joqueta Hollie Doyle, o filho de Can The Man, criação do Haras Old Friends, atropelou por dentro e bateu o favorito Seraph Gabriel por um corpo, em 2min01s25. O próximo alvo é ainda maior: o Hong Kong Derby de 2027!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'haras-sweet-carol-oferta-total-plantel-93-lotes-janeiro-2027',
+    data: '2026-12-27',
+    titulo: 'Haras Sweet Carol faz oferta total do plantel com 93 lotes em 13 e 14 de janeiro de 2027',
+    texto:
+      'Oportunidade rara para quem quer sangue de campeão! O Haras Sweet Carol realiza a oferta total do seu plantel nos dias 13 e 14 de janeiro de 2027, a partir das 20h: serão 93 lotes — reprodutoras, geração 2026, geração 2025 e animais em treinamento — com a genética de craques como London Moon e Chronnos. Organização da APPS, pré-lances a partir de 7 de janeiro, pagamento em 15 parcelas sem juros ou 6% de desconto à vista, com transmissão pela TV Turfe, TV Jockey e internet!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'joao-victor-22-montarias-ultima-semana-2026-gavea',
+    data: '2026-12-27',
+    titulo: 'João Victor é o jóquei mais requisitado da última semana de 2026 na Gávea: 22 montarias',
+    texto:
+      'Ninguém vai trabalhar mais que ele no fechamento do ano! O pernambucano João Victor, terceiro colocado da estatística da Gávea com 43 vitórias e campeão da temporada 2024/2025, assinou 22 montarias nos 25 páreos da última semana de 2026 — domingo (27), segunda (28) e terça (29) —, o mais requisitado entre todos os pilotos do Rio. Logo atrás vem o vice-líder Wilkley Xavier, com 21 compromissos. A Gávea se despede de 2026 em ritmo forte!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
     id: 'gp-turfe-gaucho-janeiro-2027-cristal-apresentacao-eliminatorias-final',
     data: '2026-12-26',
     titulo: 'GP Turfe Gaúcho abre 2027 no Cristal: apresentação dia 15, eliminatórias dia 16 e final dia 17 de janeiro',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'Sinal de alerta no sertão cearense! Com 134 anos de história, o Derby Club Sobralense está ficando praticamente sem cavalos: em protesto contra o grupo que comanda a instituição há décadas, os maiores studs locais estão retirando seus animais — o Stud Rancho Flash e o Stud Parente Sobral embarcam para Recife e o Rio de Janeiro, e o Stud Sampaio desistiu de retornar. Sem plantel, a programação regular e até a escola de jóqueis correm risco, e treinadores e jóqueis da casa vivem dias de incerteza!',
     fonte: 'Raia Leve',
-  },
-  {
-    id: 'luiz-esteves-lucas-dantas-reis-empate-ranking-treinadores-gavea',
-    data: '2026-12-24',
-    titulo: 'Empate na ponta: Luiz Esteves e Lucas Dantas Reis dividem a liderança dos treinadores na Gávea',
-    texto:
-      'Que disputa boa entre gerações no turfe carioca! Com 47 vitórias cada em praticamente seis meses de estatística, o consagrado Luiz Esteves e a revelação Lucas Dantas Reis, filho do tricampeão Leonardo Reis, estão empatados na liderança do ranking de treinadores da Gávea. Esteves leva vantagem no aproveitamento e tem o plantel clássico mais forte, mas Lucas vem colado semana após semana — e, logo atrás, Adélcio Menegolo aparece em terceiro, com 32 triunfos!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'chapa-2-vence-eleicao-conselho-jockey-club-pelotas',
-    data: '2026-12-24',
-    titulo: 'Chapa 2 vence por 51 a 37 a eleição do Conselho Deliberativo do Jockey Club de Pelotas',
-    texto:
-      'Noite de decisão na Tablada! A Chapa 2, dos proponentes Willibaldo Hellwig e Denis da Silva Lopes, venceu a eleição para o Conselho Deliberativo do Jockey Club de Pelotas, realizada na terça-feira (22), com 51 votos contra 37 da Chapa 1, de Fábio da Silva Borba. Os eleitos — 30 conselheiros efetivos e 10 suplentes — terão mandato de 23 de dezembro de 2026 a 30 de junho de 2028, e caberá ao novo Conselho escolher a presidência e a vice da Diretoria Executiva!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'cristal-reajusta-premios-ate-16-por-cento-temporada-2027',
-    data: '2026-12-24',
-    titulo: 'Cristal reajusta os prêmios em até 16% e valoriza os proprietários para a temporada 2027',
-    texto:
-      'Presente de Natal para o turfe gaúcho! O Jockey Club do Rio Grande do Sul anunciou que todas as categorias do Hipódromo do Cristal terão aumento de 15% a 16,10% no prêmio ao proprietário do vencedor em 2027, já valendo nas primeiras reuniões do ano. Nas provas clássicas, o valor sobe de R$ 8.800 para R$ 10.200; os páreos de 2 anos passam a pagar R$ 7.600, e os de 4 anos e mais e os claiming chegam a R$ 5.300 — mais atratividade para proprietários, criadores e profissionais!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'turfista-leva-93-mil-betting-4ex-gavea-natal',
-    data: '2026-12-24',
-    titulo: 'Turfista antecipa o Natal e fatura sozinho mais de R$ 93 mil no Betting 4EX da Gávea',
-    texto:
-      'O Natal chegou mais cedo em Caxias! Um apostador da Agência Bar – Vila São Luiz transformou uma aposta de R$ 576 em R$ 93.868 ao acertar sozinho o Betting 4 EX da reunião noturna de segunda-feira (21), na Gávea. A combinação vencedora passou por Usyk Oleksandr, Une Chanson, Village People e One Way Ticket, que resistiu aos ataques de Jack Sparrow na prova de fechamento — que fim de ano feliz para esse turfista!',
-    fonte: 'Jockey Club Brasileiro',
   },
 ];

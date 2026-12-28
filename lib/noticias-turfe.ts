@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'amor-profundo-invicto-grama-terceira-vitoria-gavea-27-dezembro',
+    data: '2026-12-28',
+    titulo: 'Amor Profundo segue invicto na grama e emenda a terceira vitória seguida na Gávea',
+    texto:
+      'Que fase espetacular! Amor Profundo, do Stud JIFE, venceu neste domingo (27) a melhor prova do dia na Gávea, um Handicap em 1.000 metros na grama leve, e manteve a invencibilidade no gramado: já são quatro apresentações na grama e quatro vitórias. O alazão de 4 anos, filho de Tiger Heart, criação do Stud Eterno Amor, brigou pela ponta desde a largada, embalou por fora nos metros finais com Antônio Queiroz e bateu Outdistance por diferença mínima, em 55s88 — terceira vitória consecutiva, a sexta da campanha, com o treinador Lucas Dantas Reis, líder da estatística!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'urgent-matter-vence-abre-domingo-grama-gavea',
+    data: '2026-12-28',
+    titulo: 'Urgent Matter abre o domingo de grama na Gávea com vitória no Prêmio Ombudsman',
+    texto:
+      'A festa de domingo (27) na Gávea começou em alto nível! Urgent Matter, potranca de 3 anos do Stud Red Rafa — criação e propriedade da mesma farda —, levou o Prêmio Ombudsman, nos 1.000 metros de grama, com direção de J. Aparecido e preparo de Luiz Esteves. A filha de Can The Man cruzou o disco em 56s40, com um corpo e um quarto de vantagem sobre Nix Et Lux, abrindo uma tarde de oito páreos todos na grama carioca!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'joao-victor-dobradinha-vitality-olympic-qualify-gavea-27-dezembro',
+    data: '2026-12-28',
+    titulo: 'João Victor faz dobradinha na Gávea com Vitality e Olympic Qualify; Luiz Esteves vence três',
+    texto:
+      'Domingo de brilho para João Victor na Gávea! O jóquei venceu duas provas neste domingo (27): passeou com Vitality, que ganhou por quatro corpos nos 1.500 metros em 1min29s16, e depois sofreu e vibrou com Olympic Qualify, vencedora por pescoço nos mesmos 1.500 metros, em 1min29s46. Os dois ganhadores, mais Urgent Matter, saíram da cocheira de Luiz Esteves, treinador com três vitórias na reunião — tarde completa para a dupla!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'calendario-classico-2027-gavea-janeiro-triplice-coroa-latinoamericano',
+    data: '2026-12-28',
+    titulo: 'Calendário Clássico 2027 da Gávea: janeiro abre com Tríplice Coroa e seletiva para o Latinoamericano',
+    texto:
+      'Prepare a agenda, turfista, porque 2027 já começa pegando fogo na Gávea! No dia 3 de janeiro acontecem os GPs Roger Guedon e José Buarque de Macedo (G3), nos 1.600 metros de grama; no dia 24, o GP Prefeitura da Cidade do Rio de Janeiro (G3), em 1.900 metros na areia, vale vaga para o GP Latinoamericano, em Palermo, Buenos Aires, no dia 6 de março. E no dia 31 de janeiro, a emoção máxima: GP Estado do Rio de Janeiro e GP Henrique Possolo, ambos de Grupo 1, abrindo as Tríplices Coroas de produtos e potrancas!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
     id: 'bernardo-pinheiro-hat-trick-jebel-ali-aiglemont-sensatiable-awesome-fleet',
     data: '2026-12-27',
     titulo: 'Bernardo Pinheiro faz hat trick em Jebel Ali com Aiglemont, Sensatiable e Awesome Fleet',
@@ -72,38 +104,6 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     titulo: 'Haras Nijú marca o seu 6º Leilão Anual para 17 de abril de 2027, em Bagé (RS)',
     texto:
       'Bagé já se prepara para mais uma grande festa do turfe! O Haras Nijú convida criadores, proprietários e amigos para o seu 6º Leilão Anual, no dia 17 de abril de 2027, sábado, às 12h, no próprio haras, em Bagé (RS). Tradição, boa criação e aquele clima de encontro entre turfistas que só a fronteira gaúcha sabe fazer!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'jcb-encerra-2026-tres-reunioes-25-pareos-gavea',
-    data: '2026-12-25',
-    titulo: 'JCB encerra 2026 com três reuniões e 25 páreos na Gávea',
-    texto:
-      'Enquanto os hipódromos coirmãos descansam depois do Natal, a Gávea acelera até o fim do ano! O Jockey Club Brasileiro formou três programas — domingo (27), segunda (28) e terça (29), somando 25 páreos — com o domingo todo na grama, a partir das 15h35. E a briga da estatística segue quente: Henderson Fernandes lidera com 67 vitórias, Wilkley Xavier vem logo atrás com 62 e João Victor aparece em terceiro, com 43 — na Gávea, o turfe não para!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'veil-vence-ponta-a-ponta-estreia-gulfstream-park',
-    data: '2026-12-25',
-    titulo: 'Veil vence de ponta a ponta na estreia em Gulfstream Park, nos Estados Unidos',
-    texto:
-      'Égua brasileira brilhando lá fora! Veil, criação de Marcio Cezar Stanicki e campeã dos GPs Henrique Possolo, na Gávea, e OSAF, em Cidade Jardim, ambos de G1, estreou com vitória no turfe americano nesta quinta-feira (24), em Gulfstream Park. Favorita, a filha de Can The Man na Vestida de Noiva dominou os 1.700 metros na grama desde a largada, com John Velazquez no comando e preparo de H. Graham Motion, cravando 1min40s17 para a parceria Team Valor International e Cayton Park Stud!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'canal-tv-jockey-jcsp-volta-youtube',
-    data: '2026-12-25',
-    titulo: 'Canal da TV Jockey, do Jockey Club de São Paulo, está de volta ao YouTube',
-    texto:
-      'Boa notícia para quem acompanha Cidade Jardim de casa! O canal oficial da TV Jockey, do Jockey Club de São Paulo, voltou ao ar no YouTube depois que a plataforma, numa segunda análise, concluiu que o canal não viola os Termos de Serviço. O canal, com cerca de 10 mil inscritos, havia sido desativado na segunda-feira (21) por suposto spam — agora os turfistas reencontram os vídeos dos páreos e as transmissões normalmente!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'politica-afasta-maiores-proprietarios-derby-club-sobralense',
-    data: '2026-12-25',
-    titulo: 'Política afasta os maiores proprietários e ameaça o turfe do Derby Club Sobralense, no Ceará',
-    texto:
-      'Sinal de alerta no sertão cearense! Com 134 anos de história, o Derby Club Sobralense está ficando praticamente sem cavalos: em protesto contra o grupo que comanda a instituição há décadas, os maiores studs locais estão retirando seus animais — o Stud Rancho Flash e o Stud Parente Sobral embarcam para Recife e o Rio de Janeiro, e o Stud Sampaio desistiu de retornar. Sem plantel, a programação regular e até a escola de jóqueis correm risco, e treinadores e jóqueis da casa vivem dias de incerteza!',
     fonte: 'Raia Leve',
   },
 ];

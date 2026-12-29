@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'henderson-fernandes-tres-vitorias-noturna-gavea-28-dezembro',
+    data: '2026-12-29',
+    titulo: 'Henderson Fernandes brilha na noturna da Gávea e vence três páreos na segunda-feira',
+    texto:
+      'Noite de gala para o líder da estatística carioca! Henderson Fernandes venceu três dos nove páreos da reunião noturna desta segunda-feira (28) na Gávea: abriu a série com Ozark, nos 1.000 metros de grama, em 56s30; seguiu com o favorito Quarterback Boy, nos 1.300 metros de areia, em 1min19s99; e fechou a trinca com Pura Energia, que passeou por quatro corpos nos 1.400 metros, em 1min22s95. O treinador Ad. Menegolo também fez dobradinha na noite, com Ozark e com Zulu Dance, do Haras Doce Vale, vencedora do segundo páreo!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'vip-na-balada-vendida-estados-unidos-haras-valentin',
+    data: '2026-12-29',
+    titulo: 'Vip Na Balada, craque do Haras Valentin, é vendida e vai correr nos Estados Unidos',
+    texto:
+      'Mais um talento da criação brasileira de malas prontas para o exterior! Vip Na Balada, uma das melhores potrancas da geração 2023, foi adquirida por proprietários norte-americanos junto ao Haras Valentin e seguirá campanha nos Estados Unidos, em negociação intermediada pela Lopes Bloodstock. A filha de Drosselmeyer, criação do Haras Figueira do Lago, venceu cinco das sete corridas que disputou — quatro em provas de Grupo —, com destaque para o GP Barão de Piracicaba (G1), a primeira prova da quádrupla coroa paulista de potrancas. É a décima ganhadora de prova da quádrupla coroa de São Paulo vendida para o exterior nos últimos dez anos!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'vagner-leal-91-vitorias-divide-lideranca-maronas-uruguai',
+    data: '2026-12-29',
+    titulo: 'Gaúcho Vagner Leal fecha 2026 com 91 vitórias e divide a liderança da estatística de Maroñas',
+    texto:
+      'Tem brasileiro no topo do turfe uruguaio! O jóquei Vagner Leal, natural de Pelotas (RS), somou 91 vitórias em 2026 e dividiu a liderança da estatística do Hipódromo de Maroñas com o uruguaio Pablo Rodríguez, que só alcançou o empate no último páreo do domingo (27), vencendo de ponta a ponta com Leopardo VIP. Leal tem currículo de respeito: venceu o GP Brasil (G1) de 2007 com L’Amico Steve e o GP Latinoamericano (G1) de 2021 com Aero Trem, justamente em Maroñas, onde está radicado desde 2018!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'campos-gps-roger-guedon-jose-buarque-macedo-gavea-3-janeiro',
+    data: '2026-12-29',
+    titulo: 'JCB divulga os campos dos GPs Roger Guedon e José Buarque de Macedo, dia 3 de janeiro na Gávea',
+    texto:
+      'A temporada 2027 já tem os seus primeiros protagonistas! O Jockey Club Brasileiro divulgou os campos das duas provas de Grupo 3 que abrem o ano na Gávea, no domingo, 3 de janeiro, ambas em 1.600 metros na grama e preparatórias para as Tríplices Coroas. No GP Roger Guedon, nove potrancas foram inscritas, entre elas Umami, Seductora, Now Go e Joy Forever. No GP José Buarque de Macedo, cinco produtos medem forças, com destaque para Persano, líder da geração e já vencedor de Grupo 1. O domingo ainda divide a programação com a segunda-feira (4), totalizando 16 páreos no primeiro fim de semana do ano!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'amor-profundo-invicto-grama-terceira-vitoria-gavea-27-dezembro',
     data: '2026-12-28',
     titulo: 'Amor Profundo segue invicto na grama e emenda a terceira vitória seguida na Gávea',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'Ninguém vai trabalhar mais que ele no fechamento do ano! O pernambucano João Victor, terceiro colocado da estatística da Gávea com 43 vitórias e campeão da temporada 2024/2025, assinou 22 montarias nos 25 páreos da última semana de 2026 — domingo (27), segunda (28) e terça (29) —, o mais requisitado entre todos os pilotos do Rio. Logo atrás vem o vice-líder Wilkley Xavier, com 21 compromissos. A Gávea se despede de 2026 em ritmo forte!',
     fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'gp-turfe-gaucho-janeiro-2027-cristal-apresentacao-eliminatorias-final',
-    data: '2026-12-26',
-    titulo: 'GP Turfe Gaúcho abre 2027 no Cristal: apresentação dia 15, eliminatórias dia 16 e final dia 17 de janeiro',
-    texto:
-      'O ano novo já começa em ritmo de cancha reta! Um dos primeiros grandes eventos de 2027 será o GP Turfe Gaúcho, no Hipódromo do Cristal: apresentação dos animais no dia 15 de janeiro, eliminatórias no dia 16 e a grande final no dia 17, nos eletrizantes 700 metros em linha reta. Foram compradas 30 cotas, por pelo menos 25 criadores e proprietários, e o Haras Rio Iguassu chega como tricampeão da prova, título conquistado com Twist do Iguassu — promessa de um encontro inesquecível entre a cancha reta e um dos hipódromos mais tradicionais do país!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'haras-alves-teixeira-decimo-leilao-6-marco-2027',
-    data: '2026-12-26',
-    titulo: 'Haras Alves Teixeira convida para o seu 10º Leilão, dia 6 de março, em Santo Augusto (RS)',
-    texto:
-      'Anote na agenda, turfista! O Haras Alves Teixeira, criador de Eletrizante Dollar — ganhador do GP Major Suckow (G1) e recordista dos 1.000 metros na Gávea — realiza seu 10º Leilão no dia 6 de março de 2027, sábado, às 12h, no próprio haras, em Santo Augusto (RS). Serão 33 produtos da geração 2025, 19 fêmeas e 14 machos, com pré-lance aberto em 27 de fevereiro e organização da Agência TBS!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'stud-hulk-leilao-oferta-total-plantel-31-marco',
-    data: '2026-12-26',
-    titulo: 'Stud Hulk anuncia leilão com oferta total do plantel para 31 de março',
-    texto:
-      'Oferta rara no mercado! O Stud Hulk marcou para 31 de março, quarta-feira, às 20h, o leilão com oferta total do seu plantel, apresentando reprodutoras e as gerações 2025 e 2026. É a chance de adquirir genética de uma das fardas mais conhecidas do turfe nacional, com transmissão pela TV Turfe (Rio) e pela internet para turfistas de todo o Brasil!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'haras-niju-sexto-leilao-anual-17-abril-2027-bage',
-    data: '2026-12-26',
-    titulo: 'Haras Nijú marca o seu 6º Leilão Anual para 17 de abril de 2027, em Bagé (RS)',
-    texto:
-      'Bagé já se prepara para mais uma grande festa do turfe! O Haras Nijú convida criadores, proprietários e amigos para o seu 6º Leilão Anual, no dia 17 de abril de 2027, sábado, às 12h, no próprio haras, em Bagé (RS). Tradição, boa criação e aquele clima de encontro entre turfistas que só a fronteira gaúcha sabe fazer!',
-    fonte: 'Raia Leve',
   },
 ];

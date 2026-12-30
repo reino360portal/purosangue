@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'gavea-29-dezembro-cardoso-xavier-dobradinhas-encerramento-2026',
+    data: '2026-12-30',
+    titulo: 'Gávea fecha 2026 com dobradinhas de W.S. Cardoso e W. Xavier na reunião de terça-feira',
+    texto:
+      'O ano turfístico carioca se despediu em grande estilo! Na reunião desta terça-feira (29), com oito páreos na Gávea, W.S. Cardoso e W. Xavier venceram duas provas cada um: Cardoso abriu o programa com o favorito Luck Again, nos 1.400 metros de grama em 1min23s68, e fechou a noite com Maluma, por pescoço, nos 1.000 metros em 56s81. Xavier brilhou com Nikoon, nos 1.200 metros de areia em 1min14s39, e passeou com Bitte Bitte, que disparou cinco corpos e meio nos 1.000 metros de grama, em 55s56. A reunião movimentou R$ 611.162,66 em apostas!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'luan-machado-vence-holiday-cheer-stakes-turfway-park-abcpcc',
+    data: '2026-12-30',
+    titulo: 'Luan Machado vence stakes de US$ 250 mil nos EUA e lidera o balanço dos brasileiros no exterior',
+    texto:
+      'Dezembro foi dourado para os jóqueis brasileiros lá fora, no balanço da ABCPCC! O maior brilho foi de Luan Machado, que no dia 12 conduziu Outfielder à vitória no Holiday Cheer Stakes, em Turfway Park, prova de US$ 250 mil: atropelada forte na reta, um corpo e três quartos de vantagem e 1min09s18 no cronômetro. Em 2026, Luan e o irmão Dylan somaram mais de 1.000 montarias, mais de 140 vitórias e mais de US$ 8,53 milhões em prêmios nos Estados Unidos — talento brasileiro exportado com selo de qualidade!',
+    fonte: 'ABCPCC',
+  },
+  {
+    id: 'jcsp-assembleia-geral-extraordinaria-28-dezembro-ratifica-eleicao',
+    data: '2026-12-30',
+    titulo: 'Jockey Club de São Paulo ratifica eleição em Assembleia Geral Extraordinária com 63 votos unânimes',
+    texto:
+      'Segunda-feira (28) de decisão importante em Cidade Jardim! Na Assembleia Geral Extraordinária do Jockey Club de São Paulo, os associados ratificaram, com 63 votos favoráveis e nenhum contrário em cada item, a anulação da Assembleia Eleitoral de 2 de dezembro de 2025 e a convocação, a realização e o resultado da eleição de 10 de fevereiro de 2026, com a posse do dia seguinte. Também foram ratificados os atos do Conselho de Administração desde 15 de dezembro de 2025, com autorização para registrar a ata e averbar os atos — página virada e gestão confirmada!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'gp-turfe-gaucho-15-16-17-janeiro-2027-cristal-700-metros',
+    data: '2026-12-30',
+    titulo: 'GP Turfe Gaúcho abre 2027 no Cristal: apresentação dia 15, eliminatórias dia 16 e final dia 17 de janeiro',
+    texto:
+      'Anote na agenda, turfista: um dos primeiros grandes eventos de 2027 já tem data! O GP Turfe Gaúcho, no Hipódromo do Cristal, em Porto Alegre, terá apresentação dos animais e jantar para os interessados nos arremates no dia 15 de janeiro, eliminatórias no dia 16 e a grande final no dia 17, nos eletrizantes 700 metros em linha reta. Foram compradas 30 cotas por pelo menos 25 criadores e proprietários, e o Haras Rio Iguassu chega como tricampeão da prova, título mais recente com Twist do Iguassu!',
+    fonte: 'Raia Leve',
+  },
+  {
     id: 'henderson-fernandes-tres-vitorias-noturna-gavea-28-dezembro',
     data: '2026-12-29',
     titulo: 'Henderson Fernandes brilha na noturna da Gávea e vence três páreos na segunda-feira',
@@ -72,38 +104,6 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     titulo: 'Calendário Clássico 2027 da Gávea: janeiro abre com Tríplice Coroa e seletiva para o Latinoamericano',
     texto:
       'Prepare a agenda, turfista, porque 2027 já começa pegando fogo na Gávea! No dia 3 de janeiro acontecem os GPs Roger Guedon e José Buarque de Macedo (G3), nos 1.600 metros de grama; no dia 24, o GP Prefeitura da Cidade do Rio de Janeiro (G3), em 1.900 metros na areia, vale vaga para o GP Latinoamericano, em Palermo, Buenos Aires, no dia 6 de março. E no dia 31 de janeiro, a emoção máxima: GP Estado do Rio de Janeiro e GP Henrique Possolo, ambos de Grupo 1, abrindo as Tríplices Coroas de produtos e potrancas!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'bernardo-pinheiro-hat-trick-jebel-ali-aiglemont-sensatiable-awesome-fleet',
-    data: '2026-12-27',
-    titulo: 'Bernardo Pinheiro faz hat trick em Jebel Ali com Aiglemont, Sensatiable e Awesome Fleet',
-    texto:
-      'Tarde de gala do Brasil nos Emirados Árabes! Neste sábado (26), o jóquei brasileiro Bernardo Pinheiro levantou três páreos no hipódromo de Jebel Ali, em Dubai, defendendo a farda do Sheikh Hamdan bin Mohammed: abriu a série com Aiglemont na Al Huzaifa Cup, nos 1.000 metros (59s90), seguiu com a égua Sensatiable nos 1.600 metros (1min40s26) e fechou a trinca com Awesome Fleet, também nos 1.600 (1min38s98). É o turfe brasileiro brilhando no deserto!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'havana-cigar-bravefield-vence-handicap-sha-tin-hong-kong',
-    data: '2026-12-27',
-    titulo: 'Brasileiro Havana Cigar (Bravefield) vence handicap de US$ 400 mil em Sha Tin, Hong Kong',
-    texto:
-      'Tem brasileiro vencendo do outro lado do mundo! Havana Cigar — ganhador do GP Derby Paulista (G1) de 2025 e que em Hong Kong corre com o nome de Bravefield — conquistou neste sábado (26) a sua primeira vitória no turfe asiático: levou o Erica Handicap, classe 2, nos 2.000 metros de grama de Sha Tin, com dotação de US$ 400 mil. Com a joqueta Hollie Doyle, o filho de Can The Man, criação do Haras Old Friends, atropelou por dentro e bateu o favorito Seraph Gabriel por um corpo, em 2min01s25. O próximo alvo é ainda maior: o Hong Kong Derby de 2027!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'haras-sweet-carol-oferta-total-plantel-93-lotes-janeiro-2027',
-    data: '2026-12-27',
-    titulo: 'Haras Sweet Carol faz oferta total do plantel com 93 lotes em 13 e 14 de janeiro de 2027',
-    texto:
-      'Oportunidade rara para quem quer sangue de campeão! O Haras Sweet Carol realiza a oferta total do seu plantel nos dias 13 e 14 de janeiro de 2027, a partir das 20h: serão 93 lotes — reprodutoras, geração 2026, geração 2025 e animais em treinamento — com a genética de craques como London Moon e Chronnos. Organização da APPS, pré-lances a partir de 7 de janeiro, pagamento em 15 parcelas sem juros ou 6% de desconto à vista, com transmissão pela TV Turfe, TV Jockey e internet!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'joao-victor-22-montarias-ultima-semana-2026-gavea',
-    data: '2026-12-27',
-    titulo: 'João Victor é o jóquei mais requisitado da última semana de 2026 na Gávea: 22 montarias',
-    texto:
-      'Ninguém vai trabalhar mais que ele no fechamento do ano! O pernambucano João Victor, terceiro colocado da estatística da Gávea com 43 vitórias e campeão da temporada 2024/2025, assinou 22 montarias nos 25 páreos da última semana de 2026 — domingo (27), segunda (28) e terça (29) —, o mais requisitado entre todos os pilotos do Rio. Logo atrás vem o vice-líder Wilkley Xavier, com 21 compromissos. A Gávea se despede de 2026 em ritmo forte!',
     fonte: 'Jockey Club Brasileiro',
   },
 ];

@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'pick-7-ultimo-2026-turfista-curitiba-66-mil-gavea',
+    data: '2026-12-31',
+    titulo: 'Último Pick 7 de 2026 paga R$ 66.621,75 a turfista de Curitiba que apostou R$ 1.080 na Gávea',
+    texto:
+      'Vai ter Ano Novo com bolso cheio em Curitiba! Um turfista que apostou R$ 1.080 na Agência Derby Club, na capital paranaense, acertou sozinho o Pick 7 da reunião de terça-feira (29) na Gávea e faturou R$ 66.621,75. A combinação vencedora passou por True Religion, Queen Bold, Nikoon — beneficiado pela desclassificação de Topázio —, Mark Rohtko, a favoritaça Bitte Bitte, Apsara e Maluma, que atropelou nos metros finais para fechar o ano do Jockey Club Brasileiro em festa!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'henderson-fernandes-lider-estatistica-gavea-71-pontos-fecha-2026',
+    data: '2026-12-31',
+    titulo: 'Henderson Fernandes vira o ano líder da Gávea com 71 pontos; Cardoso também vence quatro na última semana',
+    texto:
+      'A estatística carioca tem dono na virada do ano! Nos 25 páreos disputados entre domingo (27) e terça-feira (29), Henderson Fernandes venceu quatro provas — Olympic Peñarol, Ozark, Quarterback Boy e Pura Energia —, somou 71 pontos e manteve a liderança que segura desde o início do ano hípico, em julho, mesmo montando só em dois dos três dias. Wesley da Silva Cardoso também brilhou com quatro vitórias na semana e chegou a 42 pontos, em quinto, enquanto Wilkley Xavier, com 65, segue na vice-liderança e João Victor, com 46, é o terceiro!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'bernardo-pinheiro-hat-trick-jebel-ali-dubai-lider-emirados',
+    data: '2026-12-31',
+    titulo: 'Bernardo Pinheiro faz hat-trick em Jebel Ali, em Dubai, e chega a 18 vitórias na liderança dos Emirados',
+    texto:
+      'Show brasileiro em Dubai! No dia 26 de dezembro, no Hipódromo de Jebel Ali, Bernardo Pinheiro venceu três páreos na mesma reunião, todos em parceria com o treinador Salem bin Ghadayer: abriu com Aiglemont, nos 1.000 metros de areia em 59s90, seguiu com Sensatiable, na milha em 1min40s26, e fechou com Awesome Fleet, também na milha, em 1min38s98. Com o hat-trick e mais dois terceiros lugares na jornada, o brasileiro chegou a 18 êxitos e consolidou a liderança da estatística de jóqueis da temporada nos Emirados!',
+    fonte: 'ABCPCC',
+  },
+  {
+    id: 'tbs-renova-patrocinio-copa-precocidade-velocidade-abcpcc-2027',
+    data: '2026-12-31',
+    titulo: 'TBS International renova patrocínio da Copa Precocidade e Velocidade ABCPCC para 2027',
+    texto:
+      'Parceria forte confirmada para a nova temporada! A TBS International renovou o patrocínio à Copa Precocidade e Velocidade ABCPCC em 2027, prova apontada como a de maior dotação para produtos de 2 anos em toda a América do Sul. Parceira do projeto desde os primeiros movimentos, a agência — fundada em 1984 e referência em leilões de Puro-Sangue Inglês no Brasil e no exterior — segue ao lado da prova que revela os velocistas mais precoces da geração!',
+    fonte: 'ABCPCC',
+  },
+  {
     id: 'gavea-29-dezembro-cardoso-xavier-dobradinhas-encerramento-2026',
     data: '2026-12-30',
     titulo: 'Gávea fecha 2026 com dobradinhas de W.S. Cardoso e W. Xavier na reunião de terça-feira',
@@ -73,37 +105,5 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     texto:
       'A temporada 2027 já tem os seus primeiros protagonistas! O Jockey Club Brasileiro divulgou os campos das duas provas de Grupo 3 que abrem o ano na Gávea, no domingo, 3 de janeiro, ambas em 1.600 metros na grama e preparatórias para as Tríplices Coroas. No GP Roger Guedon, nove potrancas foram inscritas, entre elas Umami, Seductora, Now Go e Joy Forever. No GP José Buarque de Macedo, cinco produtos medem forças, com destaque para Persano, líder da geração e já vencedor de Grupo 1. O domingo ainda divide a programação com a segunda-feira (4), totalizando 16 páreos no primeiro fim de semana do ano!',
     fonte: 'Raia Leve',
-  },
-  {
-    id: 'amor-profundo-invicto-grama-terceira-vitoria-gavea-27-dezembro',
-    data: '2026-12-28',
-    titulo: 'Amor Profundo segue invicto na grama e emenda a terceira vitória seguida na Gávea',
-    texto:
-      'Que fase espetacular! Amor Profundo, do Stud JIFE, venceu neste domingo (27) a melhor prova do dia na Gávea, um Handicap em 1.000 metros na grama leve, e manteve a invencibilidade no gramado: já são quatro apresentações na grama e quatro vitórias. O alazão de 4 anos, filho de Tiger Heart, criação do Stud Eterno Amor, brigou pela ponta desde a largada, embalou por fora nos metros finais com Antônio Queiroz e bateu Outdistance por diferença mínima, em 55s88 — terceira vitória consecutiva, a sexta da campanha, com o treinador Lucas Dantas Reis, líder da estatística!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'urgent-matter-vence-abre-domingo-grama-gavea',
-    data: '2026-12-28',
-    titulo: 'Urgent Matter abre o domingo de grama na Gávea com vitória no Prêmio Ombudsman',
-    texto:
-      'A festa de domingo (27) na Gávea começou em alto nível! Urgent Matter, potranca de 3 anos do Stud Red Rafa — criação e propriedade da mesma farda —, levou o Prêmio Ombudsman, nos 1.000 metros de grama, com direção de J. Aparecido e preparo de Luiz Esteves. A filha de Can The Man cruzou o disco em 56s40, com um corpo e um quarto de vantagem sobre Nix Et Lux, abrindo uma tarde de oito páreos todos na grama carioca!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'joao-victor-dobradinha-vitality-olympic-qualify-gavea-27-dezembro',
-    data: '2026-12-28',
-    titulo: 'João Victor faz dobradinha na Gávea com Vitality e Olympic Qualify; Luiz Esteves vence três',
-    texto:
-      'Domingo de brilho para João Victor na Gávea! O jóquei venceu duas provas neste domingo (27): passeou com Vitality, que ganhou por quatro corpos nos 1.500 metros em 1min29s16, e depois sofreu e vibrou com Olympic Qualify, vencedora por pescoço nos mesmos 1.500 metros, em 1min29s46. Os dois ganhadores, mais Urgent Matter, saíram da cocheira de Luiz Esteves, treinador com três vitórias na reunião — tarde completa para a dupla!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'calendario-classico-2027-gavea-janeiro-triplice-coroa-latinoamericano',
-    data: '2026-12-28',
-    titulo: 'Calendário Clássico 2027 da Gávea: janeiro abre com Tríplice Coroa e seletiva para o Latinoamericano',
-    texto:
-      'Prepare a agenda, turfista, porque 2027 já começa pegando fogo na Gávea! No dia 3 de janeiro acontecem os GPs Roger Guedon e José Buarque de Macedo (G3), nos 1.600 metros de grama; no dia 24, o GP Prefeitura da Cidade do Rio de Janeiro (G3), em 1.900 metros na areia, vale vaga para o GP Latinoamericano, em Palermo, Buenos Aires, no dia 6 de março. E no dia 31 de janeiro, a emoção máxima: GP Estado do Rio de Janeiro e GP Henrique Possolo, ambos de Grupo 1, abrindo as Tríplices Coroas de produtos e potrancas!',
-    fonte: 'Jockey Club Brasileiro',
   },
 ];

@@ -11,6 +11,38 @@ export interface NoticiaTurfe {
 // adicionar no topo desta lista, sempre com a fonte.
 export const NOTICIAS_TURFE: NoticiaTurfe[] = [
   {
+    id: 'preparatorias-gavea-abrem-2027-16-pareos-triplices-coroas',
+    data: '2027-01-01',
+    titulo: 'Gávea abre 2027 com 16 páreos e as preparatórias das Tríplices Coroas no domingo (3)',
+    texto:
+      'Feliz Ano Novo, turfista — e o turfe já volta a galope! O primeiro conjunto de programas de 2027 na Gávea terá 16 páreos, oito no domingo (3) e oito na segunda-feira (4), com dois Grupos 3 em 1.600 metros na grama como grandes atrações. Entre os potros, Persano, do Haras Legacy, lidera o campo do GP José Buarque de Macedo, teste para o GP Estado do Rio de Janeiro (G1) de 31 de janeiro. Entre as potrancas, nove nomes disputam o GP Roger Guedon, entre elas Umami, Seductora, Now Go, Abitofgold e Joy Forever, de olho no GP Henrique Possolo (G1), também no dia 31!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
+    id: 'havana-cigar-bravefield-primeira-vitoria-sha-tin-hong-kong',
+    data: '2027-01-01',
+    titulo: 'Brasileiro Havana Cigar, hoje Bravefield, vence pela primeira vez em Sha Tin, Hong Kong',
+    texto:
+      'Tem criação brasileira brilhando do outro lado do mundo! Havana Cigar, ganhador do GP Derby Paulista (G1) de 2025 e criação do Haras Old Friends, conquistou no sábado (26) sua primeira vitória em Hong Kong, onde corre como Bravefield: venceu o Erica Handicap, em Sha Tin, nos 2.000 metros de grama em 2min01s25, com um corpo de vantagem, conduzido por Hollie Doyle. Foi a quinta apresentação do filho de Can The Man no turfe asiático, e agora a mira do treinador Danny Shum é a Classic Cup, em 1.800 metros, antes do Derby local!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'haras-belmont-leilao-sem-reservas-11-fevereiro-geracoes-2025-2026',
+    data: '2027-01-01',
+    titulo: 'Haras Belmont fará grande leilão sem reservas em 11 de fevereiro, com gerações 2025 e 2026 e todas as reprodutoras',
+    texto:
+      'Anote essa data, criador e proprietário! O Haras Belmont, de 82 anos de tradição e dono de 10 vitórias de Grupo 1 nos últimos 30 meses, colocará todo o seu plantel à venda, sem reservas, no dia 11 de fevereiro, às 20h, com transmissão pela TV e internet. Serão apresentados todos os produtos das gerações 2025 e 2026 e todas as reprodutoras, inclusive ganhadoras e mães de ganhadoras de Grupo 1 — e até a lendária Rainha Pioneira, maior ganhadora clássica do Uruguai. O pré-lance abre em 3 de fevereiro, a live da TBS será no dia 7 e o catálogo circula já no início de janeiro!',
+    fonte: 'Raia Leve',
+  },
+  {
+    id: 'jorge-ricardo-gp-ramirez-6-janeiro-maronas-maior-caravana-brasileira',
+    data: '2027-01-01',
+    titulo: 'Jorge Ricardo monta no festival do GP Ramírez, dia 6 de janeiro em Maroñas, com a maior caravana brasileira',
+    texto:
+      'O turfe brasileiro vai invadir o Uruguai na próxima semana! O campeão Jorge Ricardo, ao lado de Altair Domingos, abrilhanta o festival do Grande Prêmio Ramírez, marcado para 6 de janeiro no Hipódromo de Maroñas, em Montevidéu. Segundo os bastidores da Gávea, a caravana brasileira deste ano deve ser a maior de todos os tempos, com muitos animais brasileiros anotados nas melhores provas do festival. É o Esporte dos Reis abrindo 2027 em grande estilo, dentro e fora do Brasil!',
+    fonte: 'Jockey Club Brasileiro',
+  },
+  {
     id: 'pick-7-ultimo-2026-turfista-curitiba-66-mil-gavea',
     data: '2026-12-31',
     titulo: 'Último Pick 7 de 2026 paga R$ 66.621,75 a turfista de Curitiba que apostou R$ 1.080 na Gávea',
@@ -72,38 +104,6 @@ export const NOTICIAS_TURFE: NoticiaTurfe[] = [
     titulo: 'GP Turfe Gaúcho abre 2027 no Cristal: apresentação dia 15, eliminatórias dia 16 e final dia 17 de janeiro',
     texto:
       'Anote na agenda, turfista: um dos primeiros grandes eventos de 2027 já tem data! O GP Turfe Gaúcho, no Hipódromo do Cristal, em Porto Alegre, terá apresentação dos animais e jantar para os interessados nos arremates no dia 15 de janeiro, eliminatórias no dia 16 e a grande final no dia 17, nos eletrizantes 700 metros em linha reta. Foram compradas 30 cotas por pelo menos 25 criadores e proprietários, e o Haras Rio Iguassu chega como tricampeão da prova, título mais recente com Twist do Iguassu!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'henderson-fernandes-tres-vitorias-noturna-gavea-28-dezembro',
-    data: '2026-12-29',
-    titulo: 'Henderson Fernandes brilha na noturna da Gávea e vence três páreos na segunda-feira',
-    texto:
-      'Noite de gala para o líder da estatística carioca! Henderson Fernandes venceu três dos nove páreos da reunião noturna desta segunda-feira (28) na Gávea: abriu a série com Ozark, nos 1.000 metros de grama, em 56s30; seguiu com o favorito Quarterback Boy, nos 1.300 metros de areia, em 1min19s99; e fechou a trinca com Pura Energia, que passeou por quatro corpos nos 1.400 metros, em 1min22s95. O treinador Ad. Menegolo também fez dobradinha na noite, com Ozark e com Zulu Dance, do Haras Doce Vale, vencedora do segundo páreo!',
-    fonte: 'Jockey Club Brasileiro',
-  },
-  {
-    id: 'vip-na-balada-vendida-estados-unidos-haras-valentin',
-    data: '2026-12-29',
-    titulo: 'Vip Na Balada, craque do Haras Valentin, é vendida e vai correr nos Estados Unidos',
-    texto:
-      'Mais um talento da criação brasileira de malas prontas para o exterior! Vip Na Balada, uma das melhores potrancas da geração 2023, foi adquirida por proprietários norte-americanos junto ao Haras Valentin e seguirá campanha nos Estados Unidos, em negociação intermediada pela Lopes Bloodstock. A filha de Drosselmeyer, criação do Haras Figueira do Lago, venceu cinco das sete corridas que disputou — quatro em provas de Grupo —, com destaque para o GP Barão de Piracicaba (G1), a primeira prova da quádrupla coroa paulista de potrancas. É a décima ganhadora de prova da quádrupla coroa de São Paulo vendida para o exterior nos últimos dez anos!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'vagner-leal-91-vitorias-divide-lideranca-maronas-uruguai',
-    data: '2026-12-29',
-    titulo: 'Gaúcho Vagner Leal fecha 2026 com 91 vitórias e divide a liderança da estatística de Maroñas',
-    texto:
-      'Tem brasileiro no topo do turfe uruguaio! O jóquei Vagner Leal, natural de Pelotas (RS), somou 91 vitórias em 2026 e dividiu a liderança da estatística do Hipódromo de Maroñas com o uruguaio Pablo Rodríguez, que só alcançou o empate no último páreo do domingo (27), vencendo de ponta a ponta com Leopardo VIP. Leal tem currículo de respeito: venceu o GP Brasil (G1) de 2007 com L’Amico Steve e o GP Latinoamericano (G1) de 2021 com Aero Trem, justamente em Maroñas, onde está radicado desde 2018!',
-    fonte: 'Raia Leve',
-  },
-  {
-    id: 'campos-gps-roger-guedon-jose-buarque-macedo-gavea-3-janeiro',
-    data: '2026-12-29',
-    titulo: 'JCB divulga os campos dos GPs Roger Guedon e José Buarque de Macedo, dia 3 de janeiro na Gávea',
-    texto:
-      'A temporada 2027 já tem os seus primeiros protagonistas! O Jockey Club Brasileiro divulgou os campos das duas provas de Grupo 3 que abrem o ano na Gávea, no domingo, 3 de janeiro, ambas em 1.600 metros na grama e preparatórias para as Tríplices Coroas. No GP Roger Guedon, nove potrancas foram inscritas, entre elas Umami, Seductora, Now Go e Joy Forever. No GP José Buarque de Macedo, cinco produtos medem forças, com destaque para Persano, líder da geração e já vencedor de Grupo 1. O domingo ainda divide a programação com a segunda-feira (4), totalizando 16 páreos no primeiro fim de semana do ano!',
     fonte: 'Raia Leve',
   },
 ];
